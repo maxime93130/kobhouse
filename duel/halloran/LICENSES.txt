@@ -1,0 +1,5 @@
+This page uses:
+- Stockfish 19 (lite, single-threaded WebAssembly build from the "stockfish" npm package 19.0.1), unmodified.
+  Licence: GNU General Public License v3. Source code: https://github.com/nmrugg/stockfish.js and https://github.com/official-stockfish/Stockfish
+- chess.js 0.10.3 by Jeff Hlywa. Licence: BSD 2-Clause. Source: https://github.com/jhlywa/chess.js
+The page's own scripts (index.html, halloran.js) are served unminified.
