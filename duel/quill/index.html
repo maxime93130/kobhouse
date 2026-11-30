@@ -138,9 +138,9 @@ var SPRITE=['.....000000.....','....01111110....','...0111111110...','...0133333
 var TONE={'0':'#141416','1':'#6b6d72','2':'#c4c6ca','3':'#ffffff'};
 var cx=document.getElementById('sprite').getContext('2d');
 SPRITE.forEach(function(row,y){for(var x=0;x<16;x++){var c=row[x];if(TONE[c]){cx.fillStyle=TONE[c];cx.fillRect(x*6,y*6,6,6);}}});
-var SET={oak:{name:'Oak',fen:'4k3/8/8/8/8/8/8/R3K2R w - - 0 1',limit:20,seal:'BELL',what:'a king and two rooks'},
-         iron:{name:'Iron',fen:'4k3/8/8/8/8/8/8/3QK3 w - - 0 1',limit:20,seal:'NAVE',what:'a king and a queen'},
-         crown:{name:'Crown',fen:'4k3/8/8/8/8/8/8/4K2R w - - 0 1',limit:30,seal:'HYMN',what:'a king and one rook'}};
+var SET={oak:{name:'Oak',fen:'8/8/8/4k3/8/8/8/R3K2R w - - 0 1',limit:20,seal:'BELL',what:'a king and two rooks'},
+         iron:{name:'Iron',fen:'8/8/8/4k3/8/8/8/3QK3 w - - 0 1',limit:20,seal:'NAVE',what:'a king and a queen'},
+         crown:{name:'Crown',fen:'8/8/8/4k3/8/8/8/4K2R w - - 0 1',limit:30,seal:'HYMN',what:'a king and one rook'}};
 var GLYPH={oak:'..k..|.kkk.|.kkk.|kkkkk|..k..',iron:'..k..|.kkk.|kk.kk|k...k|k...k',crown:'.k.k.|kkkkk|.k.k.|kkkkk|.k.k.'};
 var UNI={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
 var NAME={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen'};
