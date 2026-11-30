@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE READING · Blunder Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* One visual world: the black and white print of the book, four tones plus one signal colour for what you can tap. Layout: one column, board first on phones, board left and desk right on wide screens. */
+  --ink:#141416; --mid:#6b6d72; --pale:#c4c6ca; --paper:#eceef0; --white:#ffffff; --signal:#ffd23f;
+  --display:"Silkscreen","Courier New",monospace; --body:"Nunito","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:4px solid var(--ink);padding-bottom:10px}
+h1{font-family:var(--display);font-size:22px;margin:0;letter-spacing:1px;text-wrap:balance}
+.eyebrow{font-family:var(--display);font-size:12px;color:var(--mid)}
+.px{background:var(--white);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:14px}
+.master{display:flex;gap:14px;align-items:flex-start}
+.master canvas{flex:none;image-rendering:pixelated;background:var(--pale);border:4px solid var(--ink)}
+.say{flex:1;min-width:0}
+.say b{font-family:var(--display);font-size:13px;display:block;margin-bottom:4px}
+.say p{margin:0;min-height:3em}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media (min-width:820px){.main{grid-template-columns:minmax(0,500px) minmax(0,1fr);align-items:start}}
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);width:100%;max-width:500px;background:var(--ink)}
+.sq{appearance:none;border:0;margin:0;padding:0;min-width:0;width:100%;height:0;padding:0 0 100%;overflow:hidden;position:relative;display:block;font-size:inherit;line-height:1;cursor:pointer;font-family:"DejaVu Sans","Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols",sans-serif;color:var(--ink)}
+.sq>span{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.sq.l{background:var(--white)} .sq.d{background:var(--pale)}
+.sq.w{color:var(--white);-webkit-text-stroke:1.5px var(--ink);text-shadow:0 0 1px var(--ink)}
+.sq.last{box-shadow:inset 0 0 0 4px var(--mid)}
+.sq.sel{background:var(--signal)}
+.sq.tgt::after{content:"";position:absolute;left:37%;top:37%;width:26%;height:26%;box-sizing:border-box;background:var(--signal);border:3px solid var(--ink)}
+.sq:focus-visible{outline:4px solid var(--signal);outline-offset:-4px}
+.sq[disabled]{cursor:default}
+.desk{display:flex;flex-direction:column;gap:18px}
+h2{font-family:var(--display);font-size:15px;margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-weight:700}
+input[type=number]{font:inherit;width:110px;padding:8px;border:4px solid var(--ink);background:var(--white);color:var(--ink)}
+button.b{font-family:var(--display);font-size:13px;padding:10px 12px;border:4px solid var(--ink);background:var(--white);color:var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+button.b:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+button.b:focus-visible,input:focus-visible{outline:4px solid var(--signal);outline-offset:2px}
+button.b.on{background:var(--ink);color:var(--white)}
+button.b.go{background:var(--signal)}
+.chairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.chairs small{display:block;font-family:var(--body);font-weight:700;font-size:12px;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{border:4px solid var(--ink);background:var(--white);padding:8px;text-align:center}
+.stat span{display:block;font-family:var(--display);font-size:20px;font-variant-numeric:tabular-nums}
+.stat em{font-style:normal;font-size:12px;font-weight:700;color:var(--mid)}
+.seal{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.seal .word{font-family:var(--display);font-size:40px;letter-spacing:6px;background:var(--ink);color:var(--white);padding:6px 14px}
+.glyph{display:grid;grid-template-columns:repeat(5,14px);grid-auto-rows:14px;border:4px solid var(--ink)}
+.glyph i{background:var(--white)} .glyph i.k{background:var(--ink)}
+.note{font-size:13px;color:var(--mid);margin:0}
+.hide{display:none!important}
+ul.rules{margin:0;padding-left:18px}
+footer{font-size:12px;color:var(--mid)}
+footer a{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){button.b:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>QUEST 2: THE READING</h1><span class="eyebrow">BLUNDER ACADEMY · HALL 03 · THE GATEHOUSE · PROTOTYPE</span></header>
+  <section class="px master" aria-live="polite">
+    <canvas id="sprite" width="96" height="144" aria-label="Porter Finch, pixel portrait"></canvas>
+    <div class="say"><b>PORTER FINCH</b><p id="say">Pick your card. Four moves, from memory. Five times in a row.</p></div>
+  </section>
+  <div class="main">
+    <div id="board" role="grid" aria-label="Chess board. You play White."></div>
+    <div class="desk">
+      <section class="px" id="cards"><h2>PICK YOUR CARD</h2><div class="row" id="cardrow"></div></section>
+      <section class="px" id="play">
+        <h2>THE READING</h2>
+        <div class="stats">
+          <div class="stat"><span id="s-a">0</span><em>readings</em></div>
+          <div class="stat"><span id="s-b">-</span><em>moves left</em></div>
+          <div class="stat"><span id="s-c">-</span><em>seconds left</em></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="b go hide" id="next" type="button">NEXT</button>
+          <button class="b go hide" id="retry" type="button">TRY AGAIN</button>
+          <button class="b" id="again" type="button">START OVER</button>
+        </div>
+        <p class="note" id="engnote" style="margin-top:10px"></p>
+      </section>
+      <section class="px hide" id="end"><h2>QUEST DONE</h2><p id="endtext" style="margin:0"></p></section>
+      <section class="px"><h2>HOW IT WORKS</h2><ul class="rules"><li>Pick your oath card, then play its four White moves from memory.</li><li>Black answers the way the card says.</li><li>Five readings in a row. One wrong move and the count starts again.</li></ul></section>
+    </div>
+  </div>
+  <footer>Prototype for testing. No account needed, nothing is saved: the book keeps the score. Engine: Stockfish 19 lite, GPL v3, <a href="https://github.com/nmrugg/stockfish.js">source</a>. Board rules: chess.js, BSD license.</footer>
+</div>
+
+<script src="../../duel/halloran/chess.js"></script>
+<script>
+(function(){
+var SPRITE=[".....000000.....","....01111110....","...0111221110...","...0111111110...","..000000000000..",".00000000000000.","..033333333330..","..030033330030..","..033333333330..","..033300003330..","..030000000030..","...0333333330...","....00333300....","...0110330110...","..011111211110..",".01111112111110.",".01121112111110.",".01111112111110.",".01121112111110.",".01111112111110.",".03301111110330.","..000111111000..","...0111111110...","...0000000000..."], CFG={"name":"Porter Finch","hall":"HALL 03 · THE GATEHOUSE","title":"THE READING","intro":"Pick your card. Four moves, from memory. Five times in a row.","need":5,"unit":"readings","streak":true,"cards":{"CLASSIC":"e4 e5 Nf3 Nc6 Bc4 Bc5 O-O","BUILDER":"d4 d5 Bf4 Nf6 e3 e6 Nf3","TRICKSTER":"e4 e5 Nf3 Nc6 d4 exd4 Bc4"},"stages":[]}, START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+
+var TONE={'0':'#141416','1':'#6b6d72','2':'#c4c6ca','3':'#ffffff'};
+var cx=document.getElementById('sprite').getContext('2d');
+SPRITE.forEach(function(row,y){for(var x=0;x<16;x++){var c=row[x];if(TONE[c]){cx.fillStyle=TONE[c];cx.fillRect(x*6,y*6,6,6);}}});
+var GLYPH={oak:'..k..|.kkk.|kkkkk|..k..|.kkk.',iron:'kkkkk|.kkk.|..k..|.kkk.|kkkkk',crown:'k.k.k|k.k.k|kkkkk|kkkkk|.kkk.'};
+var UNI={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+var NAME={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'};
+var CN={oak:'Oak',iron:'Iron',crown:'Crown'};
+var $=function(id){return document.getElementById(id);};
+var game=new Chess(), chair='iron', picked=false, sel=null, last=null, boardEl=$('board'), sqEls={};
+function build(){boardEl.innerHTML='';for(var r=8;r>=1;r--)for(var f=0;f<8;f++){var n='abcdefgh'[f]+r,b=document.createElement('button');
+  b.type='button';b.id='sq-'+n;b.className='sq '+(((f+r)%2)?'l':'d');b.dataset.sq=n;b.appendChild(document.createElement('span'));b.addEventListener('click',tap);boardEl.appendChild(b);sqEls[n]=b;}fit();}
+function fit(){var w=boardEl.clientWidth/8;if(w>0)boardEl.style.fontSize=Math.round(w*0.78)+'px';}
+window.addEventListener('resize',fit);
+function paint(){var tg={};if(sel)game.moves({square:sel,verbose:true}).forEach(function(m){tg[m.to]=1;});
+  Object.keys(sqEls).forEach(function(n){var b=sqEls[n],p=game.get(n),dark=b.classList.contains('d');
+    b.className='sq '+(dark?'d':'l')+(p&&p.color==='w'?' w':'')+(n===sel?' sel':'')+(tg[n]?' tgt':'')+(last&&(n===last.from||n===last.to)?' last':'');
+    b.firstChild.textContent=p?UNI[p.type]:'';b.setAttribute('aria-label',n+(p?' '+(p.color==='w'?'white ':'black ')+NAME[p.type]:''));});}
+function say(t){$('say').textContent=t;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function sealOn(word){$('sealbox').classList.remove('hide');$('sealword').textContent=word;var g=$('glyph');g.innerHTML='';GLYPH[chair].replace(/\|/g,'').split('').forEach(function(ch){var i=document.createElement('i');if(ch==='k')i.className='k';g.appendChild(i);});}
+
+var sf=null, sfReady=false, sfWait=null, sfBest=null;
+try{sf=new Worker('../../duel/halloran/stockfish-19-lite-single.js');
+  sf.onmessage=function(ev){var l=String(ev.data);if(l==='uciok'||l==='readyok'){sfReady=true;$('engnote').textContent='';}
+    if(l.indexOf('bestmove')===0&&sfWait){var f=sfWait;sfWait=null;f(l.split(' ')[1]);}};
+  sf.onerror=function(){sf=null;sfReady=false;};sf.postMessage('uci');sf.postMessage('isready');}catch(e){sf=null;}
+function best(fen,depth){return new Promise(function(res){if(!sf||!sfReady){res(null);return;}
+  var done=false,t=setTimeout(function(){if(!done){done=true;sfWait=null;res(null);}},5000);
+  sfWait=function(u){if(done)return;done=true;clearTimeout(t);res(u);};sf.postMessage('setoption name MultiPV value 1');sf.postMessage('position fen '+fen);sf.postMessage('go depth '+depth);});}
+
+var V={p:1,n:3,b:3,r:5,q:9,k:0};
+function mat(c){var s=0,b=game.board();for(var r=0;r<8;r++)for(var f=0;f<8;f++){var p=b[r][f];if(p&&p.color===c)s+=V[p.type];}return s;}
+var idx=0, done=0, played=0, live=false, busy=false, left=0, tick=null, started=false, base=0, line=null;
+function st(){return CFG.stages[Math.min(idx,CFG.stages.length-1)];}
+function draw(){paint();var S=st();$('s-a').textContent=done+'/'+CFG.need;
+  $('s-b').textContent=S.limit?Math.max(0,S.limit-played):(S.type==='gain'?Math.max(0,S.moves-played):(S.type==='line'?(line.length+1)/2-played:'-'));$('s-c').textContent=S.clock?left:'-';}
+function stopClock(){if(tick){clearInterval(tick);tick=null;}}
+function load(){stopClock();var S=st();game=new Chess(S.fen||START);sel=null;last=null;played=0;live=true;busy=false;started=false;left=S.clock||0;base=mat('w')-mat('b');line=S.line||null;
+  $('next').classList.add('hide');$('retry').classList.add('hide');say(S.say||CFG.intro);draw();if(game.turn()==='b'){busy=true;setTimeout(bossTurn,600);}}
+function tap(e){if(!live||busy||game.turn()!=='w')return;var n=e.currentTarget.dataset.sq,p=game.get(n);
+  if(sel){var mv=game.moves({square:sel,verbose:true}).filter(function(m){return m.to===n;})[0];
+    if(mv){var S=st();last=game.move({from:mv.from,to:mv.to,promotion:'q'});sel=null;
+      if(S.type==='line'){if(last.san.replace(/[+#]/g,'')!==line[played*2]){draw();fail('Not on your card. The move was '+line[played*2]+'.');return;}
+        played++;draw();if(played*2>=line.length){ok('Four moves. Dressed and out of the door.');return;}
+        busy=true;setTimeout(function(){last=game.move(line[played*2-1]);busy=false;draw();},350);return;}
+      played++;if(S.clock&&!started){started=true;tick=setInterval(function(){left--;draw();if(left<=0){stopClock();fail('Time. The bell has gone.');}},1000);}
+      draw();if(check())return;busy=true;setTimeout(bossTurn,CFG.instant?60:350);return;}}
+  sel=(p&&p.color==='w')?(sel===n?null:n):null;draw();}
+function bossTurn(){var S=st(),weak=S.type==='game';
+  if(weak&&Math.random()<0.22){var ms=game.moves();last=game.move(pick(ms));busy=false;draw();check();return;}
+  best(game.fen(),weak?2:12).then(function(u){if(!live)return;var m=u&&game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m){m=game.move(pick(game.moves()));}
+  last=m;busy=false;draw();if(check())return;var S=st();
+  if(S.type==='gain'&&played>=S.moves){if(mat('w')-mat('b')-base>=S.gain){ok('The piece is yours. That is what the puzzle was for.');}else{fail('Four moves and nothing in your hand. Look at the puzzle again.');}return;}
+  if(S.limit&&played>=S.limit){fail('Out of moves.');}});}
+function check(){if(!game.game_over()){var S=st();if(S.type==='gain'&&played>=S.moves&&game.turn()==='w'){return false;}return false;}
+  if(game.in_checkmate()&&game.turn()==='b'){ok(st().clock?'Mate, with '+left+' seconds left.':'Checkmate in '+played+' moves.');}
+  else if(game.in_checkmate()){fail('Checkmate. That was not the plan.');}else if(game.in_stalemate()){fail('Stalemate. That does not count.');}else{fail('A draw. That does not count.');}return true;}
+function ok(t){live=false;stopClock();done++;idx++;draw();
+  if(done>=CFG.need){say(t+' Quest done. Fill in your circles in the book.');$('end').classList.remove('hide');$('endtext').textContent=CFG.title+': '+done+' '+CFG.unit+'. Go back to the book, fill in the circles and write your debrief.';$('end').scrollIntoView({block:'nearest'});}
+  else{say(t+' '+(CFG.need-done)+' to go.');$('next').classList.remove('hide');}}
+function fail(t){live=false;stopClock();if(CFG.streak){done=0;idx=0;}say(t+(CFG.streak?' The count starts again.':' Try again.'));draw();$('retry').classList.remove('hide');}
+function begin(){idx=0;done=0;$('end').classList.add('hide');$('cards').classList.add('hide');$('play').classList.remove('hide');load();}
+$('next').addEventListener('click',load);$('retry').addEventListener('click',load);
+$('again').addEventListener('click',function(){if(CFG.cards){live=false;stopClock();$('play').classList.add('hide');$('cards').classList.remove('hide');$('end').classList.add('hide');}else{begin();}});
+if(CFG.cards){Object.keys(CFG.cards).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='b';b.textContent=k;b.addEventListener('click',function(){var l=CFG.cards[k].split(' '),a=[];for(var i=0;i<CFG.need;i++)a.push({type:'line',line:l,say:'The '+k.charAt(0)+k.slice(1).toLowerCase()+'. Reading '+(i+1)+'.'});CFG.stages=a;begin();});$('cardrow').appendChild(b);});}
+window.__drill={game:function(){return game;},state:function(){return {idx:idx,done:done,played:played,live:live,busy:busy,left:left};}};
+build();if(CFG.cards){game=new Chess();paint();$('play').classList.add('hide');}else{$('cards').classList.add('hide');begin();}
+})();
+</script>
+</body>
+</html>
