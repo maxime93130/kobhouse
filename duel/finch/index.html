@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porter Finch Boss Duel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* One visual world: the black and white print of the book, four tones plus one signal colour for what you can tap. Layout: one column, board first on phones, board left and desk right on wide screens. */
+  --ink:#141416; --mid:#6b6d72; --pale:#c4c6ca; --paper:#eceef0; --white:#ffffff; --signal:#ffd23f;
+  --display:"Silkscreen","Courier New",monospace; --body:"Nunito","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:4px solid var(--ink);padding-bottom:10px}
+h1{font-family:var(--display);font-size:22px;margin:0;letter-spacing:1px;text-wrap:balance}
+.eyebrow{font-family:var(--display);font-size:12px;color:var(--mid)}
+.px{background:var(--white);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:14px}
+.master{display:flex;gap:14px;align-items:flex-start}
+.master canvas{flex:none;image-rendering:pixelated;background:var(--pale);border:4px solid var(--ink)}
+.say{flex:1;min-width:0}
+.say b{font-family:var(--display);font-size:13px;display:block;margin-bottom:4px}
+.say p{margin:0;min-height:3em}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media (min-width:820px){.main{grid-template-columns:minmax(0,500px) minmax(0,1fr);align-items:start}}
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);width:100%;max-width:500px;background:var(--ink)}
+.sq{appearance:none;border:0;margin:0;padding:0;min-width:0;width:100%;height:0;padding:0 0 100%;overflow:hidden;position:relative;display:block;font-size:inherit;line-height:1;cursor:pointer;font-family:"DejaVu Sans","Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols",sans-serif;color:var(--ink)}
+.sq>span{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.sq.l{background:var(--white)} .sq.d{background:var(--pale)}
+.sq.w{color:var(--white);-webkit-text-stroke:1.5px var(--ink);text-shadow:0 0 1px var(--ink)}
+.sq.last{box-shadow:inset 0 0 0 4px var(--mid)}
+.sq.sel{background:var(--signal)}
+.sq.tgt::after{content:"";position:absolute;left:37%;top:37%;width:26%;height:26%;box-sizing:border-box;background:var(--signal);border:3px solid var(--ink)}
+.sq:focus-visible{outline:4px solid var(--signal);outline-offset:-4px}
+.sq[disabled]{cursor:default}
+.desk{display:flex;flex-direction:column;gap:18px}
+h2{font-family:var(--display);font-size:15px;margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-weight:700}
+input[type=number]{font:inherit;width:110px;padding:8px;border:4px solid var(--ink);background:var(--white);color:var(--ink)}
+button.b{font-family:var(--display);font-size:13px;padding:10px 12px;border:4px solid var(--ink);background:var(--white);color:var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+button.b:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+button.b:focus-visible,input:focus-visible{outline:4px solid var(--signal);outline-offset:2px}
+button.b.on{background:var(--ink);color:var(--white)}
+button.b.go{background:var(--signal)}
+.chairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.chairs small{display:block;font-family:var(--body);font-weight:700;font-size:12px;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{border:4px solid var(--ink);background:var(--white);padding:8px;text-align:center}
+.stat span{display:block;font-family:var(--display);font-size:20px;font-variant-numeric:tabular-nums}
+.stat em{font-style:normal;font-size:12px;font-weight:700;color:var(--mid)}
+.seal{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.seal .word{font-family:var(--display);font-size:40px;letter-spacing:6px;background:var(--ink);color:var(--white);padding:6px 14px}
+.glyph{display:grid;grid-template-columns:repeat(5,14px);grid-auto-rows:14px;border:4px solid var(--ink)}
+.glyph i{background:var(--white)} .glyph i.k{background:var(--ink)}
+.note{font-size:13px;color:var(--mid);margin:0}
+.hide{display:none!important}
+ul.rules{margin:0;padding-left:18px}
+footer{font-size:12px;color:var(--mid)}
+footer a{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){button.b:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>BOSS DUEL: PORTER FINCH</h1>
+    <span class="eyebrow">BLUNDER ACADEMY · HALL 03 · THE GATEHOUSE · PROTOTYPE</span>
+  </header>
+
+  <section class="px master" aria-live="polite">
+    <canvas id="sprite" width="96" height="144" aria-label="Porter Finch, pixel portrait"></canvas>
+    <div class="say"><b>PORTER FINCH</b><p id="say">I set one trap at this gate. The same one, for everybody. It still works.</p></div>
+  </section>
+
+  <div class="main">
+    <div id="board" role="grid" aria-label="Chess board. You play White."></div>
+
+    <div class="desk">
+      <section class="px" id="setup">
+        <h2>1. PICK YOUR CHAIR</h2>
+        <div class="row"><label for="elo">Your rapid rating</label><input id="elo" type="number" min="100" max="2500" step="1" value="500" inputmode="numeric"></div>
+        <div class="chairs" id="chairs">
+          <button class="b" id="chair-oak" data-c="oak" type="button">OAK<small>up to 499</small></button>
+          <button class="b" id="chair-iron" data-c="iron" type="button">IRON<small>500 to 749</small></button>
+          <button class="b" id="chair-crown" data-c="crown" type="button">CROWN<small>750 and up</small></button>
+        </div>
+        <p class="note" id="chairnote">Your rating points to the Iron chair. Any chair is open. The seal you win names the chair you sat in.</p>
+        <div class="row" style="margin-top:12px"><button class="b go" id="start" type="button">SIT DOWN AND PLAY</button></div>
+      </section>
+
+      <section class="px hide" id="play">
+        <h2 id="playtitle">THE FIGHT</h2>
+        <p class="note" id="gate" style="margin:0 0 10px;font-weight:700;color:var(--ink)"></p>
+        <div class="stats">
+          <div class="stat"><span id="s-move">1</span><em>move</em></div>
+          <div class="stat"><span id="s-cas">NO</span><em>castled</em></div>
+          <div class="stat"><span id="s-out">0/4</span><em>knights and bishops moved</em></div>
+          <div class="stat"><span id="s-mat">0</span><em>material, you minus him</em></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="b" id="resign" type="button">RESIGN</button>
+          <button class="b" id="again" type="button">NEW FIGHT</button>
+        </div>
+        <p class="note" id="engnote" style="margin-top:10px"></p>
+      </section>
+
+      <section class="px hide" id="end">
+        <h2 id="endtitle">SEAL OF THE GATEHOUSE</h2>
+        <div class="seal hide" id="sealbox"><div class="word" id="sealword">MOSS</div><div class="glyph" id="glyph"></div></div>
+        <p id="endtext" style="margin:10px 0 0"></p>
+      </section>
+
+      <section class="px">
+        <h2>HOUSE RULES</h2>
+        <ul class="rules">
+          <li>You play White. Tap a piece, then tap a square. Pawns promote to a queen.</li>
+          <li>The gate check comes after ten moves each: you have castled, at least three of your knights and bishops have moved, and you are not behind in material.</li>
+          <li>Oak chair: an open gate wins. Iron chair: open gate, and not behind in material after twenty moves. Crown chair: open gate, then checkmate him.</li>
+          <li>He opens with one of three traps. After that he plays quietly.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <footer>Prototype for testing. Nobody checks the seal: the book runs on honor. Engine: Stockfish 19 lite, GPL v3, <a href="https://github.com/nmrugg/stockfish.js">source</a>. Board rules: chess.js, BSD licence.</footer>
+</div>
+
+<script src="../halloran/chess.js"></script>
+<script src="../halloran/halloran.js"></script>
+<script>
+(function(){
+var SPRITE=['.....000000.....','....01111110....','...0111221110...','...0111111110...','..000000000000..','.00000000000000.','..033333333330..','..030033330030..','..033333333330..','..033300003330..','..030000000030..','...0333333330...','....00333300....','...0110330110...','..011111211110..','.01111112111110.','.01121112111110.','.01111112111110.','.01121112111110.','.01111112111110.','.03301111110330.','..000111111000..','...0111111110...','...0000000000...'];
+var TONE={'0':'#141416','1':'#6b6d72','2':'#c4c6ca','3':'#ffffff'};
+var cx=document.getElementById('sprite').getContext('2d');
+SPRITE.forEach(function(row,y){for(var x=0;x<16;x++){var c=row[x];if(TONE[c]){cx.fillStyle=TONE[c];cx.fillRect(x*6,y*6,6,6);}}});
+var GLYPH={oak:'..k..|.kkk.|kkkkk|..k..|.kkk.',iron:'kkkkk|.kkk.|..k..|.kkk.|kkkkk',crown:'k.k.k|k.k.k|kkkkk|kkkkk|.kkk.'};
+var SEAL={oak:'LAMP',iron:'KEYS',crown:'DAWN'};
+var BOOK={"shilling":{"e4":"e5","e4 e5 Nf3":"Nc6","e4 e5 Nf3 Nc6 Bc4":"Nd4","e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5":"Qg5","e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7":"Qxg2","e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1":"Qxe4+","e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+ Be2":"Nf3#","e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Bxf7+":"Ke7","e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Bxf7+ Ke7 O-O":"Qxe5","e4 e5 Nf3 Nc6 Bb5":"Nd4"},"stafford":{"e4":"e5","e4 e5 Nf3":"Nf6","e4 e5 Nf3 Nf6 Nxe5":"Nc6","e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6":"dxc6","e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3":"Bc5","e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Bg5":"Nxe4","e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Bg5 Nxe4 Bxd8":"Bxf2+","e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Bg5 Nxe4 Bxd8 Bxf2+ Ke2":"Bg4#","e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5":"Ne4","e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 d3":"Bc5","e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 d3 Bc5 dxe4":"Bxf2+","e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 d3 Bc5 dxe4 Bxf2+ Ke2":"Bg4+","e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 Nc3":"Bc5","e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2":"h5","e4 e5 Nf3 Nf6 Nc3":"Nc6"},"englund":{"d4":"e5","d4 e5 dxe5":"Nc6","d4 e5 dxe5 Nc6 Nf3":"Qe7","d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4":"Qb4+","d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2":"Qxb2","d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3":"Bb4","d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Qd2":"Bxc3","d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Qd2 Bxc3 Qxc3":"Qc1#","d4 e5 dxe5 Nc6 Nf3 Qe7 Bg5":"Qb4+","d4 e5 dxe5 Nc6 Bf4":"Qe7"}};
+var TRAPNAME={shilling:'the knight on d4',stafford:'the Stafford',englund:'the Englund'};
+var UNI={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+var NAME={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen'};
+var $=function(id){return document.getElementById(id);};
+var game=new Chess(), chair='iron', picked=false, sel=null, busy=false, over=true, last=null, trap=null, inBook=true, gate=null;
+var boardEl=$('board'), sqEls={};
+var HOME={b1:'n',g1:'n',c1:'b',f1:'b'};
+function status(){var h=game.history({verbose:true}),cas=false,out={};
+  h.forEach(function(m){if(m.color!=='w')return;if(m.flags.indexOf('k')>=0||m.flags.indexOf('q')>=0)cas=true;if(HOME[m.from]===m.piece&&!out[m.from+m.piece]){out[m.from]=1;}});
+  return {castled:cas,out:Object.keys(out).filter(function(k){return k.length===2;}).length,mat:material(game,'w')-material(game,'b')};}
+
+/* ---------- engine: Stockfish in a worker, with a small built-in fallback ---------- */
+var sf=null, sfReady=false, sfWait=null, sfLines=[];
+try{
+  sf=new Worker('../halloran/stockfish-19-lite-single.js');
+  sf.onmessage=function(ev){var l=String(ev.data);
+    if(l==='uciok'||l==='readyok'){sfReady=true;note();}
+    if(l.indexOf('info depth')===0)sfLines.push(l);
+    if(l.indexOf('bestmove')===0&&sfWait){var f=sfWait;sfWait=null;f(sfLines);}
+  };
+  sf.onerror=function(){sf=null;sfReady=false;note();};
+  sf.postMessage('uci');sf.postMessage('isready');
+}catch(e){sf=null;}
+function note(){$('engnote').textContent=sfReady?'':'Practice engine in use: the full engine did not load on this device, so Finch is weaker than intended.';}
+function askEngine(fen,C){return new Promise(function(res){
+  if(!sf||!sfReady){res(null);return;}
+  var done=false,t=setTimeout(function(){if(!done){done=true;sfWait=null;res(null);}},6000);
+  sfLines=[];sfWait=function(ls){if(done)return;done=true;clearTimeout(t);
+    var top=0,by={};ls.forEach(function(l){var p=parseInfo(l);if(p&&p.depth>top)top=p.depth;});
+    ls.forEach(function(l){var p=parseInfo(l);if(p&&p.depth===top)by[p.idx]=p;});
+    res(Object.keys(by).map(function(k){return by[k];}).sort(function(a,b){return b.cp-a.cp;}));};
+  sf.postMessage('setoption name MultiPV value '+C.multipv);sf.postMessage('position fen '+fen);sf.postMessage('go depth '+C.depth);
+});}
+/* fallback: one move deep with capture search, scores from Black's side */
+var V={p:100,n:320,b:330,r:500,q:900,k:0};
+function ev(g){var s=0,b=g.board();for(var r=0;r<8;r++)for(var f=0;f<8;f++){var p=b[r][f];if(p)s+=(p.color==='w'?1:-1)*V[p.type];}return g.turn()==='w'?s:-s;}
+function qs(g,a,b,d){if(g.in_checkmate())return -99999;var st=ev(g);if(d===0)return st;if(st>=b)return b;if(st>a)a=st;
+  var ms=g.moves({verbose:true});for(var i=0;i<ms.length;i++){if(!ms[i].captured)continue;g.move(ms[i]);var sc=-qs(g,-b,-a,d-1);g.undo();if(sc>=b)return b;if(sc>a)a=sc;}return a;}
+function fallback(g){return g.moves({verbose:true}).map(function(m){g.move(m);var mate=g.in_checkmate();var sc=mate?99999:-qs(g,-200000,200000,3);g.undo();
+  return {uci:m.from+m.to+(m.promotion||''),cp:sc,mate:mate?1:0};}).sort(function(a,b){return b.cp-a.cp;});}
+
+/* ---------- board ---------- */
+function build(){boardEl.innerHTML='';for(var r=8;r>=1;r--)for(var f=0;f<8;f++){var n='abcdefgh'[f]+r,b=document.createElement('button');
+  b.type='button';b.id='sq-'+n;b.className='sq '+(((f+r)%2)?'l':'d');b.dataset.sq=n;b.appendChild(document.createElement('span'));b.addEventListener('click',tap);boardEl.appendChild(b);sqEls[n]=b;}fit();}
+function fit(){var w=boardEl.clientWidth/8;if(w>0)boardEl.style.fontSize=Math.round(w*0.78)+'px';}
+window.addEventListener('resize',fit);
+function draw(){var tg={};if(sel)game.moves({square:sel,verbose:true}).forEach(function(m){tg[m.to]=1;});
+  Object.keys(sqEls).forEach(function(n){var b=sqEls[n],p=game.get(n),dark=b.classList.contains('d');
+    b.className='sq '+(dark?'d':'l')+(p&&p.color==='w'?' w':'')+(n===sel?' sel':'')+(tg[n]?' tgt':'')+(last&&(n===last.from||n===last.to)?' last':'');
+    b.firstChild.textContent=p?UNI[p.type]:'';b.setAttribute('aria-label',n+(p?' '+(p.color==='w'?'white ':'black ')+(NAME[p.type]||'king'):''));});
+  $('s-move').textContent=Math.floor(game.history().length/2)+1;var st=status();$('s-cas').textContent=st.castled?'YES':'NO';$('s-out').textContent=st.out+'/4';
+  var d=material(game,'w')-material(game,'b');$('s-mat').textContent=(d>0?'+':'')+d;}
+function say(t){$('say').textContent=t;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+
+function tap(e){if(over||busy||game.turn()!=='w')return;var n=e.currentTarget.dataset.sq,p=game.get(n);
+  if(sel){var mv=game.moves({square:sel,verbose:true}).filter(function(m){return m.to===n;})[0];
+    if(mv){playerMove(mv);return;}}
+  sel=(p&&p.color==='w')?(sel===n?null:n):null;draw();}
+function playerMove(mv){var m=game.move({from:mv.from,to:mv.to,promotion:'q'});sel=null;last=m;
+  if(game.history().length===1){trap=m.san==='e4'?pick(['shilling','stafford']):(m.san==='d4'?'englund':null);}
+  draw();if(finish())return;busy=true;setTimeout(bossTurn,350);}
+function reply(mv,fromBook){var m=game.move(mv);last=m;busy=false;
+  if(fromBook&&game.history().length>2&&Math.random()<0.6){say(pick(['Take it. Go on. It is free.','Everybody takes that one.','Mind the step.','Nothing to see here. Carry on.']));}
+  else if(m.captured&&m.captured!=='p'){say(pick(['Your '+NAME[m.captured]+' left the house without a coat.','One '+NAME[m.captured]+', lost property. Collect it never.']));}
+  else if(game.in_check()){say('Check. You were warned about the step.');}
+  else if(!fromBook&&Math.random()<0.3){var st=status();say(!st.castled?'Your king is still standing in the doorway.':(st.out<3?'Which piece has not moved yet? Move that one.':pick(['Dressed, are we? Good.','I am in no hurry. The gate is not going anywhere.'])));}
+  draw();if(finish())return;checkpoints();}
+function bossTurn(){var C=CHAIRS[chair],t0=Date.now(),key=game.history().join(' ');
+  var bm=inBook&&trap&&BOOK[trap][key];
+  if(bm){setTimeout(function(){if(over)return;var ok=game.moves().indexOf(bm)>=0;if(ok){reply(bm,true);}else{inBook=false;bossTurn();}},650);return;}
+  if(inBook&&trap&&game.history().length>2){inBook=false;}
+  askEngine(game.fen(),C).then(function(c){if(over)return;if(!c||!c.length)c=fallback(game);
+    var mv=chooseMove(game,c,chair);var wait=Math.max(0,650-(Date.now()-t0));
+    setTimeout(function(){if(over)return;reply(mv,false);},wait);});}
+function checkpoints(){var n=game.history().length,st=status();
+  if(n===20){var why=[];if(!st.castled)why.push('you have not castled');if(st.out<3)why.push('only '+st.out+' of your knights and bishops have moved');if(st.mat<0)why.push('you are behind in material');
+    if(why.length){gate=false;lose('THE GATE STAYS SHUT','After ten moves, '+why.join(', and ')+'. No seal today. Knock again when you are ready.','Half dressed. Back to your room.');return;}
+    gate=true;$('gate').textContent='GATE OPEN after ten moves.';
+    if(chair==='oak'){win('Castled, '+st.out+' pieces out, nothing missing after ten moves.');return;}
+    say(chair==='iron'?'Castled. Pieces out. Nothing missing. The gate is open. Now stay level until move twenty.':'The gate is open. That was the easy half. Now beat me.');}
+  if(n===40&&chair==='iron'&&gate){if(st.mat>=0){win('Gate open after ten moves, and not behind in material after twenty.');}else{lose('LOST ON THE ROAD','The gate was open, but after twenty moves you are behind in material. No seal today.','You left dressed and came back without your coat.');}}}
+function win(text){over=true;busy=false;$('end').classList.remove('hide');$('endtitle').textContent='SEAL OF THE GATEHOUSE';$('sealbox').classList.remove('hide');$('sealword').textContent=SEAL[chair];
+  var g=$('glyph');g.innerHTML='';GLYPH[chair].replace(/\|/g,'').split('').forEach(function(ch){var i=document.createElement('i');if(ch==='k')i.className='k';g.appendChild(i);});
+  var moves=Math.ceil(game.history().length/2);
+  $('endtext').textContent=text+' You passed from the '+CHAIRS[chair].name+' chair'+(trap?', against '+TRAPNAME[trap]:'')+'. Copy the word and the mark into your book, on the boss page.'+(chair==='crown'&&moves<=40?' Won in '+moves+' moves: that is the Gold Pin.':'');
+  say('Go on, then. Through you go. Mind the step on the other side.');$('end').scrollIntoView({block:'nearest'});}
+function lose(title,text,line){over=true;busy=false;$('end').classList.remove('hide');$('sealbox').classList.add('hide');$('endtitle').textContent=title;$('endtext').textContent=text;say(line);$('end').scrollIntoView({block:'nearest'});}
+function finish(){if(!game.game_over())return false;
+  if(game.in_checkmate()&&game.turn()==='b'){win(gate?'Gate open, and checkmate.':'Checkmate before the gate check: he never got the chance to look at your collar.');}
+  else if(game.in_checkmate()){lose('FINCH WINS','Checkmate in '+Math.ceil(game.history().length/2)+' moves'+(trap&&inBook?'. That was '+TRAPNAME[trap]+', and you walked into it':'')+'. No seal today. Knock again when you are ready.','Same trap. Twenty years. Mind the step next time.');}
+  else{lose('A DRAW','Draw. No seal for a draw. Knock again when you are ready.','A draw. The gate neither opens nor shuts. Come back tomorrow.');}
+  return true;}
+
+/* ---------- setup ---------- */
+function suggest(){var v=parseInt($('elo').value,10)||0;return v<500?'oak':(v<750?'iron':'crown');}
+function chairUI(){var s=suggest();if(!picked)chair=s;['oak','iron','crown'].forEach(function(k){$('chair-'+k).classList.toggle('on',k===chair);$('chair-'+k).setAttribute('aria-pressed',k===chair);});
+  $('chairnote').textContent='Your rating points to the '+CHAIRS[s].name+' chair.'+(chair!==s?' You picked '+CHAIRS[chair].name+'.':'')+' Any chair is open. The seal you win names the chair you sat in.';}
+$('elo').addEventListener('input',chairUI);
+['oak','iron','crown'].forEach(function(k){$('chair-'+k).addEventListener('click',function(){picked=true;chair=k;chairUI();});});
+function reset(){game=new Chess();sel=null;last=null;trap=null;inBook=true;gate=null;$('gate').textContent='';}
+function start(){reset();over=false;busy=false;
+  $('setup').classList.add('hide');$('play').classList.remove('hide');$('end').classList.add('hide');$('playtitle').textContent='THE FIGHT · '+CHAIRS[chair].name.toUpperCase()+' CHAIR';
+  say('You have White. Ten moves. Castle, bring three pieces out, lose nothing. I will be in your way.');note();draw();}
+$('start').addEventListener('click',start);
+$('again').addEventListener('click',function(){over=true;busy=false;$('play').classList.add('hide');$('end').classList.add('hide');$('setup').classList.remove('hide');reset();draw();say('Back so soon? Pick a chair.');});
+$('resign').addEventListener('click',function(){if(over)return;lose('YOU RESIGNED','No seal today. Knock again when you are ready.','Gone back to bed, have we?');});
+window.__finch={game:function(){return game;},status:status,state:function(){return {trap:trap,inBook:inBook,gate:gate,over:over,busy:busy,chair:chair};}};
+build();chairUI();draw();
+})();
+</script>
+</body>
+</html>

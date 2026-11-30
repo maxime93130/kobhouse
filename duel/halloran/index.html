@@ -127,7 +127,7 @@ footer a{color:var(--ink)}
     </div>
   </div>
 
-  <footer>Prototype for testing. Nobody checks the seal: the book runs on honour. Engine: Stockfish 19 lite, GPL v3, <a href="https://github.com/nmrugg/stockfish.js">source</a>. Board rules: chess.js, BSD licence.</footer>
+  <footer>Prototype for testing. Nobody checks the seal: the book runs on honor. Engine: Stockfish 19 lite, GPL v3, <a href="https://github.com/nmrugg/stockfish.js">source</a>. Board rules: chess.js, BSD licence.</footer>
 </div>
 
 <script src="chess.js"></script>
@@ -211,7 +211,7 @@ function finish(){if(!game.game_over())return false;over=true;busy=false;$('end'
   var moves=Math.ceil(game.history().length/2);
   if(game.in_checkmate()&&game.turn()==='b'){$('endtitle').textContent='SEAL OF THE WATCHTOWER';$('sealbox').classList.remove('hide');$('sealword').textContent=C.seal;
     var g=$('glyph');g.innerHTML='';GLYPH[chair].replace(/\|/g,'').split('').forEach(function(ch){var i=document.createElement('i');if(ch==='k')i.className='k';g.appendChild(i);});
-    $('endtext').textContent='You beat Master Halloran from the '+C.name+' chair in '+moves+' moves, with '+fed+' piece'+(fed===1?'':'s')+' fed to him. Copy the word and the mark into your book, on the boss page.'+(fed===0?' Clean plate: you gave him nothing. Colour the star too.':'');
+    $('endtext').textContent='You beat Master Halloran from the '+C.name+' chair in '+moves+' moves, with '+fed+' piece'+(fed===1?'':'s')+' fed to him. Copy the word and the mark into your book, on the boss page.'+(fed===0?' Clean plate: you gave him nothing. Color the star too.':'');
     say(fed===0?'You left me nothing. Not one piece. I am almost proud.':'You left me a few gifts, and you won anyway. Next time, give me nothing.');}
   else if(game.in_checkmate()){$('endtitle').textContent='HALLORAN WINS';$('sealbox').classList.add('hide');
     $('endtext').textContent='Checkmate in '+moves+' moves. You fed him '+fed+' piece'+(fed===1?'':'s')+'. No seal today. Knock again when you are ready.';say('Thank you for the pieces. Come back when you have fewer to spare.');}
