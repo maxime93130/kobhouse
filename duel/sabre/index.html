@@ -163,7 +163,7 @@ function answer(mv){var B=set[bout];live=false;if(tick){clearInterval(tick);tick
   else{last=game.move({from:mv.from,to:mv.to,promotion:'q'});draw();later(function(){miss(false);},700);}}
 function miss(timeout){var B=set[bout];live=false;game=new Chess(B.prev);uci(B.last);last=uci(B.pv[0]);sel=null;draw();
   say((timeout?'Time. ':'Parried. ')+'The touch was '+B.san+': '+(B.motif==='pin'?'a pin.':'a fork.')+' Look at what it hits.');endBout();}
-function endBout(){bout++;if(bout<5){$('next').classList.remove('hide');}else{later(finish,900);}draw();}
+function endBout(){bout++;if(bout<5){$('next').classList.remove('hide');}else{later(finish,3200);}draw();}
 function finish(){var C=CH[chair];$('end').classList.remove('hide');
   if(touches>=C.need){$('endtitle').textContent='SEAL OF THE FENCING ROOM';$('sealbox').classList.remove('hide');$('sealword').textContent=C.seal;
     var g=$('glyph');g.innerHTML='';GLYPH[chair].replace(/\|/g,'').split('').forEach(function(ch){var i=document.createElement('i');if(ch==='k')i.className='k';g.appendChild(i);});
