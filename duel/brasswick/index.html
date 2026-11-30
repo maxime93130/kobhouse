@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foreman Brasswick Boss Duel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* One visual world: the black and white print of the book, four tones plus one signal colour for what you can tap. Layout: one column, board first on phones, board left and desk right on wide screens. */
+  --ink:#141416; --mid:#6b6d72; --pale:#c4c6ca; --paper:#eceef0; --white:#ffffff; --signal:#ffd23f;
+  --display:"Silkscreen","Courier New",monospace; --body:"Nunito","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:4px solid var(--ink);padding-bottom:10px}
+h1{font-family:var(--display);font-size:22px;margin:0;letter-spacing:1px;text-wrap:balance}
+.eyebrow{font-family:var(--display);font-size:12px;color:var(--mid)}
+.px{background:var(--white);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:14px}
+.master{display:flex;gap:14px;align-items:flex-start}
+.master canvas{flex:none;image-rendering:pixelated;background:var(--pale);border:4px solid var(--ink)}
+.say{flex:1;min-width:0}
+.say b{font-family:var(--display);font-size:13px;display:block;margin-bottom:4px}
+.say p{margin:0;min-height:3em}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media (min-width:820px){.main{grid-template-columns:minmax(0,500px) minmax(0,1fr);align-items:start}}
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);width:100%;max-width:500px;background:var(--ink)}
+.sq{appearance:none;border:0;margin:0;padding:0;min-width:0;width:100%;height:0;padding:0 0 100%;overflow:hidden;position:relative;display:block;font-size:inherit;line-height:1;cursor:pointer;font-family:"DejaVu Sans","Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols",sans-serif;color:var(--ink)}
+.sq>span{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.sq.l{background:var(--white)} .sq.d{background:var(--pale)}
+.sq.w{color:var(--white);-webkit-text-stroke:1.5px var(--ink);text-shadow:0 0 1px var(--ink)}
+.sq.last{box-shadow:inset 0 0 0 4px var(--mid)}
+.sq.sel{background:var(--signal)}
+.sq.tgt::after{content:"";position:absolute;left:37%;top:37%;width:26%;height:26%;box-sizing:border-box;background:var(--signal);border:3px solid var(--ink)}
+.sq:focus-visible{outline:4px solid var(--signal);outline-offset:-4px}
+.sq[disabled]{cursor:default}
+.desk{display:flex;flex-direction:column;gap:18px}
+h2{font-family:var(--display);font-size:15px;margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-weight:700}
+input[type=number]{font:inherit;width:110px;padding:8px;border:4px solid var(--ink);background:var(--white);color:var(--ink)}
+button.b{font-family:var(--display);font-size:13px;padding:10px 12px;border:4px solid var(--ink);background:var(--white);color:var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+button.b:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+button.b:focus-visible,input:focus-visible{outline:4px solid var(--signal);outline-offset:2px}
+button.b.on{background:var(--ink);color:var(--white)}
+button.b.go{background:var(--signal)}
+.chairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.chairs small{display:block;font-family:var(--body);font-weight:700;font-size:12px;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{border:4px solid var(--ink);background:var(--white);padding:8px;text-align:center}
+.stat span{display:block;font-family:var(--display);font-size:20px;font-variant-numeric:tabular-nums}
+.stat em{font-style:normal;font-size:12px;font-weight:700;color:var(--mid)}
+.seal{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.seal .word{font-family:var(--display);font-size:40px;letter-spacing:6px;background:var(--ink);color:var(--white);padding:6px 14px}
+.glyph{display:grid;grid-template-columns:repeat(5,14px);grid-auto-rows:14px;border:4px solid var(--ink)}
+.glyph i{background:var(--white)} .glyph i.k{background:var(--ink)}
+.note{font-size:13px;color:var(--mid);margin:0}
+.hide{display:none!important}
+ul.rules{margin:0;padding-left:18px}
+footer{font-size:12px;color:var(--mid)}
+footer a{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){button.b:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>BOSS DUEL: FOREMAN BRASSWICK</h1>
+    <span class="eyebrow">BLUNDER ACADEMY · HALL 05 · THE WORKSHOP · PROTOTYPE</span>
+  </header>
+  <section class="px master" aria-live="polite">
+    <canvas id="sprite" width="96" height="144" aria-label="Foreman Brasswick, pixel portrait"></canvas>
+    <div class="say"><b>FOREMAN BRASSWICK</b><p id="say">I line my big pieces up. Looks strong. Nobody ever checks what is behind them.</p></div>
+  </section>
+  <div class="main">
+    <div id="board" role="grid" aria-label="Chess board. You play White."></div>
+    <div class="desk">
+      <section class="px" id="setup">
+        <h2>1. PICK YOUR CHAIR</h2>
+        <div class="row"><label for="elo">Your rapid rating</label><input id="elo" type="number" min="100" max="2500" step="1" value="500" inputmode="numeric"></div>
+        <div class="chairs" id="chairs">
+          <button class="b" id="chair-oak" type="button">OAK<small>2 of 5, no clock</small></button>
+          <button class="b" id="chair-iron" type="button">IRON<small>3 of 5, 45 s</small></button>
+          <button class="b" id="chair-crown" type="button">CROWN<small>4 of 5, 20 s</small></button>
+        </div>
+        <p class="note" id="chairnote"></p>
+        <div class="row" style="margin-top:12px"><button class="b go" id="start" type="button">CLOCK IN</button></div>
+      </section>
+      <section class="px hide" id="play">
+        <h2 id="playtitle">THE FIGHT</h2>
+        <div class="stats">
+          <div class="stat"><span id="s-bout">1/5</span><em>job</em></div>
+          <div class="stat"><span id="s-touch">0</span><em>done right</em></div>
+          <div class="stat"><span id="s-clock">-</span><em>seconds</em></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="b go hide" id="next" type="button">NEXT JOB</button>
+          <button class="b" id="again" type="button">NEW FIGHT</button>
+        </div>
+      </section>
+      <section class="px hide" id="end">
+        <h2 id="endtitle">SEAL OF THE WORKSHOP</h2>
+        <div class="seal hide" id="sealbox"><div class="word" id="sealword">FOIL</div><div class="glyph" id="glyph"></div></div>
+        <p id="endtext" style="margin:10px 0 0"></p>
+      </section>
+      <section class="px">
+        <h2>HOUSE RULES</h2>
+        <ul class="rules">
+          <li>Five jobs. You play White. In each job he makes one move, then it is your turn.</li>
+          <li>You get one move: the skewer or the discovery that wins material. Tap a piece, then a square.</li>
+          <li>Look along every line, through the first piece it meets.</li>
+          <li>Miss, or run out of time, and he shows you the move that was there.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <footer>Prototype for testing. Nobody checks the seal: the book runs on honor. Positions checked with Stockfish. Board rules: chess.js, BSD license.</footer>
+</div>
+<script src="../halloran/chess.js"></script>
+<script>
+(function(){
+var SPRITE=["................","....00000000....","...0111111110...","..000000000000..","..033333333330..","..030033330030..","..033333333330..","..031111111130..","..011111111110..","..011100001110..","...0111111110...","....01111110....","...0000110000...","..022220022220..",".02220222202220.",".02220222202220.",".02033333333020.",".02033333333020.",".02033311333020.",".03033311333030.",".03033333333030.",".00033333333000.","...0333333330...","...0000000000..."];
+var TONE={'0':'#141416','1':'#6b6d72','2':'#c4c6ca','3':'#ffffff'};
+var cx=document.getElementById('sprite').getContext('2d');
+SPRITE.forEach(function(row,y){for(var x=0;x<16;x++){var c=row[x];if(TONE[c]){cx.fillStyle=TONE[c];cx.fillRect(x*6,y*6,6,6);}}});
+var POOL=[{"prev":"rn4r1/1b1kb2q/4ppp1/1p1p3p/p1pPPQ2/P1P3BP/1P3PPN/2RK1B1R b - - 1 25","last":"h7f7","pv":["f4c7","d7e8","c7b7"],"san":"Qc7+","motif":"skewer"},{"prev":"r2bk3/1bp2r2/5p1Q/4q3/P2NpN2/7P/6P1/3R1R1K b - - 0 34","last":"e5g5","pv":["h6h8","f7f8","h8f8"],"san":"Qh8+","motif":"skewer"},{"prev":"r1b1k2r/2p1npp1/p1R5/1B1P3p/PQ1pPq2/N4P1P/1P3P1R/4K3 b - - 0 22","last":"a8b8","pv":["c6c7","e8f8","b4e7"],"san":"Rxc7+","motif":"discovery"},{"prev":"4q3/pp4pp/3k4/8/8/8/PP4PP/R5K1 b - - 0 1","last":"d6e5","pv":["a1e1","e5d6","e1e8"],"san":"Re1+","motif":"skewer"},{"prev":"1r6/pp4pp/5k2/8/8/8/PP3BPP/6K1 b - - 0 1","last":"f6e5","pv":["f2g3","e5d4","g3b8"],"san":"Bg3+","motif":"skewer"},{"prev":"6k1/pp2qppp/8/8/8/3B4/PP3PPP/3R2K1 b - - 0 1","last":"e7d8","pv":["d3h7","g8h7","d1d8"],"san":"Bxh7+","motif":"discovery"},{"prev":"r1b1kbnr/pp3ppp/1q2p3/3pP3/3N4/3B4/PP3PPP/RNBQK2R b KQkq - 0 8","last":"b6d4","pv":["d3b5","c8d7","d1d4"],"san":"Bb5+","motif":"discovery"},{"prev":"rnbqkb1r/pppp1ppp/8/4N3/4n3/8/PPPPQPPP/RNB1KB1R b KQkq - 1 4","last":"e4f6","pv":["e5c6","f8e7","c6d8"],"san":"Nc6+","motif":"discovery"},{"prev":"8/p5pp/8/2k5/7q/8/P5PP/1R4K1 b - - 0 1","last":"c5d4","pv":["b1b4","d4c5","b4h4"],"san":"Rb4+","motif":"skewer"}];
+var CH={oak:{name:'Oak',need:2,clock:0,seal:'BOLT'},iron:{name:'Iron',need:3,clock:45,seal:'GEAR'},crown:{name:'Crown',need:4,clock:20,seal:'IRON'}};
+var GLYPH={oak:'..k..|.kkk.|kkkkk|..k..|.kkk.',iron:'kkkkk|.kkk.|..k..|.kkk.|kkkkk',crown:'k.k.k|k.k.k|kkkkk|kkkkk|.kkk.'};
+var UNI={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+var NAME={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'};
+var $=function(id){return document.getElementById(id);};
+var game=new Chess(), chair='iron', picked=false, sel=null, last=null, live=false, set=[], bout=0, touches=0, tick=null, left=0, timers=[];
+var boardEl=$('board'), sqEls={};
+function later(f,ms){timers.push(setTimeout(f,ms));}
+function clearAll(){timers.forEach(clearTimeout);timers=[];if(tick){clearInterval(tick);tick=null;}}
+function build(){boardEl.innerHTML='';for(var r=8;r>=1;r--)for(var f=0;f<8;f++){var n='abcdefgh'[f]+r,b=document.createElement('button');
+  b.type='button';b.id='sq-'+n;b.className='sq '+(((f+r)%2)?'l':'d');b.dataset.sq=n;b.appendChild(document.createElement('span'));b.addEventListener('click',tap);boardEl.appendChild(b);sqEls[n]=b;}fit();}
+function fit(){var w=boardEl.clientWidth/8;if(w>0)boardEl.style.fontSize=Math.round(w*0.78)+'px';}
+window.addEventListener('resize',fit);
+function draw(){var tg={};if(sel)game.moves({square:sel,verbose:true}).forEach(function(m){tg[m.to]=1;});
+  Object.keys(sqEls).forEach(function(n){var b=sqEls[n],p=game.get(n),dark=b.classList.contains('d');
+    b.className='sq '+(dark?'d':'l')+(p&&p.color==='w'?' w':'')+(n===sel?' sel':'')+(tg[n]?' tgt':'')+(last&&(n===last.from||n===last.to)?' last':'');
+    b.firstChild.textContent=p?UNI[p.type]:'';b.setAttribute('aria-label',n+(p?' '+(p.color==='w'?'white ':'black ')+NAME[p.type]:''));});
+  $('s-bout').textContent=Math.min(bout+1,5)+'/5';$('s-touch').textContent=touches;$('s-clock').textContent=CH[chair].clock?(live?left:'-'):'-';}
+function say(t){$('say').textContent=t;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function uci(u){return game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});}
+function startBout(){clearAll();var B=set[bout];game=new Chess(B.prev);sel=null;last=null;live=false;$('next').classList.add('hide');draw();
+  say('Job '+(bout+1)+'. '+pick(['Watch the line.','Mind your fingers.','Next one.','Eyes on the board.']));
+  later(function(){last=uci(B.last);draw();say(pick(['There. Solid as a girder.','Your turn. One move.','Nothing wrong with that. Is there?']));live=true;
+    if(CH[chair].clock){left=CH[chair].clock;draw();tick=setInterval(function(){left--;draw();if(left<=0){clearInterval(tick);tick=null;miss(true);}},1000);}},1100);}
+function tap(e){if(!live)return;var n=e.currentTarget.dataset.sq,p=game.get(n);
+  if(sel){var mv=game.moves({square:sel,verbose:true}).filter(function(m){return m.to===n;})[0];if(mv){answer(mv);return;}}
+  sel=(p&&p.color==='w')?(sel===n?null:n):null;draw();}
+function answer(mv){var B=set[bout];live=false;if(tick){clearInterval(tick);tick=null;}sel=null;
+  if(mv.from+mv.to===B.pv[0].slice(0,4)){last=uci(B.pv[0]);touches++;draw();say(pick(['That is the one.','Right through the line.','Good work.']));
+    later(function(){last=uci(B.pv[1]);draw();},900);later(function(){last=uci(B.pv[2]);draw();say('And you collect. '+(B.motif==='skewer'?'The big one stepped aside. You took what was behind.':'You opened the hatch. Two threats, one answer.'));endBout();},1800);}
+  else{last=game.move({from:mv.from,to:mv.to,promotion:'q'});draw();later(function(){miss(false);},700);}}
+function miss(timeout){var B=set[bout];live=false;game=new Chess(B.prev);uci(B.last);last=uci(B.pv[0]);sel=null;draw();
+  say((timeout?'Time. ':'Missed. ')+'The move was '+B.san+': '+(B.motif==='skewer'?'a skewer.':'a discovery.')+' Follow the line.');endBout();}
+function endBout(){bout++;if(bout<5){$('next').classList.remove('hide');}else{later(finish,3200);}draw();}
+function finish(){var C=CH[chair];$('end').classList.remove('hide');
+  if(touches>=C.need){$('endtitle').textContent='SEAL OF THE WORKSHOP';$('sealbox').classList.remove('hide');$('sealword').textContent=C.seal;
+    var g=$('glyph');g.innerHTML='';GLYPH[chair].replace(/\|/g,'').split('').forEach(function(ch){var i=document.createElement('i');if(ch==='k')i.className='k';g.appendChild(i);});
+    $('endtext').textContent=touches+' out of 5 from the '+C.name+' chair. Copy the word and the mark into your book, on the boss page.'+(chair==='crown'&&touches===5?' Five out of five: that is the Gold Pin.':'');
+    say(touches===5?'Five out of five. You can have my job.':'Good enough for the pin. Go back over the ones you missed.');}
+  else{$('endtitle').textContent='FOREMAN BRASSWICK WINS';$('sealbox').classList.add('hide');$('endtext').textContent=touches+' out of 5. The '+C.name+' chair needs '+C.need+'. No seal today. Clock in again when you are ready.';say('Look through the piece. Every line, every move. Again tomorrow.');}
+  $('end').scrollIntoView({block:'nearest'});}
+function suggest(){var v=parseInt($('elo').value,10)||0;return v<500?'oak':(v<750?'iron':'crown');}
+function chairUI(){var s=suggest();if(!picked)chair=s;['oak','iron','crown'].forEach(function(k){$('chair-'+k).classList.toggle('on',k===chair);$('chair-'+k).setAttribute('aria-pressed',k===chair);});
+  $('chairnote').textContent='Your rating points to the '+CH[s].name+' chair.'+(chair!==s?' You picked '+CH[chair].name+'.':'')+' Any chair is open. The seal you win names the chair you sat in.';}
+$('elo').addEventListener('input',chairUI);
+['oak','iron','crown'].forEach(function(k){$('chair-'+k).addEventListener('click',function(){picked=true;chair=k;chairUI();});});
+function start(){var p=POOL.slice();set=[];while(set.length<5){set.push(p.splice(Math.floor(Math.random()*p.length),1)[0]);}bout=0;touches=0;
+  $('setup').classList.add('hide');$('play').classList.remove('hide');$('end').classList.add('hide');$('playtitle').textContent='THE FIGHT · '+CH[chair].name.toUpperCase()+' CHAIR';startBout();}
+$('start').addEventListener('click',start);
+$('next').addEventListener('click',startBout);
+$('again').addEventListener('click',function(){clearAll();live=false;$('play').classList.add('hide');$('end').classList.add('hide');$('setup').classList.remove('hide');game=new Chess();last=null;sel=null;bout=0;touches=0;draw();say('Back so soon? Pick a chair.');});
+window.__boss={set:function(){return set;},state:function(){return {bout:bout,touches:touches,live:live,left:left,chair:chair};}};
+build();chairUI();draw();
+})();
+</script>
+</body>
+</html>
