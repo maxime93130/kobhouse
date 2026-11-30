@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Night Porter Boss Duel</title>
+<title>The Night Watchman Boss Duel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -70,12 +70,12 @@ footer a{color:var(--ink)}
 <body>
 <div class="wrap">
   <header>
-    <h1>BOSS DUEL: THE NIGHT PORTER</h1>
+    <h1>BOSS DUEL: THE NIGHT WATCHMAN</h1>
     <span class="eyebrow">BLUNDER ACADEMY · HALL 08 · THE LAST CORRIDOR · PROTOTYPE</span>
   </header>
   <section class="px master" aria-live="polite">
-    <canvas id="sprite" width="96" height="144" aria-label="The Night Porter, pixel portrait"></canvas>
-    <div class="say"><b>THE NIGHT PORTER</b><p id="say">Three doors. I will defend each one perfectly. Open two.</p></div>
+    <canvas id="sprite" width="96" height="144" aria-label="The Night Watchman, pixel portrait"></canvas>
+    <div class="say"><b>THE NIGHT WATCHMAN</b><p id="say">Three doors. I will defend each one perfectly. Open two.</p></div>
   </section>
   <div class="main">
     <div id="board" role="grid" aria-label="Chess board. You play White."></div>
@@ -121,7 +121,7 @@ footer a{color:var(--ink)}
 
 <script>
 (function(){
-var SPRITE=["......0000......","....00111100....","...0111111110...","..011111111110..","..011000000110..",".01100000000110.",".01103300330110.",".01100000000110.",".01100000000110.","..011000000110..","..011100001110..","..011111111110..",".01111111111110.",".01111111111110.",".01111111111100.",".01111111111030.",".01111111111030.",".01111111110330.",".01111111110330.",".01111111111000.",".01111111111110.",".01111111111110.",".00111111111100.","..000000000000.."], CFG={"key":"nightporter","upper":"THE NIGHT PORTER","sealtitle":"SEAL OF THE LAST CORRIDOR","instant":false,"depth":14,"need":{"oak":2,"iron":2,"crown":2},"seals":{"oak":"WICK","iron":"LOCK","crown":"MOON"},"stages":{"oak":[{"fen":"8/8/8/4k3/8/8/8/3QK3 w - - 0 1","limit":25,"clock":0,"say":"Door one. A queen. You did this in the Chapel."},{"fen":"8/8/4k3/8/8/3PP3/4K3/8 w - - 0 1","limit":45,"clock":0,"say":"Door two. Two pawns, side by side. Keep them together."},{"fen":"4k3/8/4K3/4P3/8/8/8/8 w - - 0 1","limit":30,"clock":0,"say":"Door three. One pawn, and your king already in front of it."}],"iron":[{"fen":"8/8/8/4k3/8/8/8/4K2R w - - 0 1","limit":35,"clock":0,"say":"Door one. A rook."},{"fen":"8/4k3/8/4K3/4P3/8/8/8 b - - 0 1","limit":35,"clock":0,"say":"Door two. Face to face, and it is my move. I do not like it."},{"fen":"8/8/4k3/8/8/2P3P1/4K3/8 w - - 0 1","limit":45,"clock":0,"say":"Door three. Two pawns, far apart. I cannot watch both."}],"crown":[{"fen":"5k2/8/3K4/5P2/8/8/8/8 w - - 0 1","limit":40,"clock":0,"say":"One move wins here. Every other move draws."},{"fen":"8/8/8/3k4/8/4P1K1/8/8 w - - 0 1","limit":40,"clock":0,"say":"One move wins here. Every other move draws."},{"fen":"8/8/8/5k2/8/2P5/8/3K4 w - - 0 1","limit":40,"clock":0,"say":"One move wins here. Every other move draws."}]},"lines":{"start":"King first.","took":"That pawn was the door. It is gone.","chat":["King first. Then the pawn.","I am in no hurry. I have the night shift.","Count the squares."],"win":["The door opens.","Through you go. Quietly."],"time":"Time.","stalemate":"Stalemate. I have nowhere to go, and neither have you. The door stays shut.","draw":"A draw. The door stays shut.","moves":"Too many moves. The candle is out. The door stays shut.","mated":"Checkmate."}};
+var SPRITE=["................","...00000000.....","..0111221110....",".000000000000...",".033333333330...",".030033330030...",".033333333330...",".033300003330...",".011111111110...","..0111111110....",".00111111100....","011111111110....","011111111110....","011111111110....","0111111111133...","011111111110.00.","0111111111100000","0111111111100330","0111111111100330","0111111111100000","011111111110....","011111111110....","001111111100....",".0000000000....."], CFG={"key":"nightporter","upper":"THE NIGHT WATCHMAN","sealtitle":"SEAL OF THE LAST CORRIDOR","instant":false,"depth":14,"need":{"oak":2,"iron":2,"crown":2},"seals":{"oak":"WICK","iron":"LOCK","crown":"MOON"},"stages":{"oak":[{"fen":"8/8/8/4k3/8/8/8/3QK3 w - - 0 1","limit":25,"clock":0,"say":"Door one. A queen. You did this in the Chapel."},{"fen":"8/8/4k3/8/8/3PP3/4K3/8 w - - 0 1","limit":45,"clock":0,"say":"Door two. Two pawns, side by side. Keep them together."},{"fen":"4k3/8/4K3/4P3/8/8/8/8 w - - 0 1","limit":30,"clock":0,"say":"Door three. One pawn, and your king already in front of it."}],"iron":[{"fen":"8/8/8/4k3/8/8/8/4K2R w - - 0 1","limit":35,"clock":0,"say":"Door one. A rook."},{"fen":"8/4k3/8/4K3/4P3/8/8/8 b - - 0 1","limit":35,"clock":0,"say":"Door two. Face to face, and it is my move. I do not like it."},{"fen":"8/8/4k3/8/8/2P3P1/4K3/8 w - - 0 1","limit":45,"clock":0,"say":"Door three. Two pawns, far apart. I cannot watch both."}],"crown":[{"fen":"5k2/8/3K4/5P2/8/8/8/8 w - - 0 1","limit":40,"clock":0,"say":"One move wins here. Every other move draws."},{"fen":"8/8/8/3k4/8/4P1K1/8/8 w - - 0 1","limit":40,"clock":0,"say":"One move wins here. Every other move draws."},{"fen":"8/8/8/5k2/8/2P5/8/3K4 w - - 0 1","limit":40,"clock":0,"say":"One move wins here. Every other move draws."}]},"lines":{"start":"King first.","took":"That pawn was the door. It is gone.","chat":["King first. Then the pawn.","I am in no hurry. I have the night shift.","Count the squares."],"win":["The door opens.","Through you go. Quietly."],"time":"Time.","stalemate":"Stalemate. I have nowhere to go, and neither have you. The door stays shut.","draw":"A draw. The door stays shut.","moves":"Too many moves. The candle is out. The door stays shut.","mated":"Checkmate."}};
 
 var TONE={'0':'#141416','1':'#6b6d72','2':'#c4c6ca','3':'#ffffff'};
 var cx=document.getElementById('sprite').getContext('2d');
