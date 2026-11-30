@@ -181,7 +181,7 @@ function win(){live=false;stopClock();wins++;say(pick(CFG.lines.win));after('won
 function lose(why){live=false;stopClock();say(CFG.lines[why]||CFG.lines.draw);after(why);}
 function after(res){var n=CFG.stages[chair].length;idx++;var need=CFG.need[chair],leftStages=n-idx;
   if(wins>=need||wins+leftStages<need||idx>=n){setTimeout(function(){finish(res);},n>1?1600:300);}else{$('next').classList.remove('hide');}
-  idx=Math.min(idx,n-1);paint();}
+  idx=Math.min(idx,n-1);paint();if(n>1&&!st().clock)$('s-c').textContent=wins;}
 function finish(res){$('end').classList.remove('hide');var n=CFG.stages[chair].length;
   if(wins>=CFG.need[chair]){$('endtitle').textContent=CFG.sealtitle;sealOn(CFG.seals[chair]);
     $('endtext').textContent=(n>1?wins+' out of '+n+' from the '+CN[chair]+' chair.':'Checkmate from the '+CN[chair]+' chair'+(st().clock?' with '+left+' seconds left.':' in '+played+' moves.'))+' Copy the word and the mark into your book, on the boss page.';}
