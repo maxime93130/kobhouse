@@ -461,8 +461,8 @@ MM_BG, MM_ACC, MM_SHADE = '#0F7B5F', '#CDB8F5', '#0B5A45'
 MM_ASIN = 'B0HL6LYHMQ'
 MM_BUY = '<a class="btn light" data-amazon="auto" data-asin="%s" data-q="Murder Mate India Kob House" href="#">%%s Buy on <span class="mk">Amazon</span></a>' % MM_ASIN
 FA_WHEN = 'Out now'  # set to 'Out now' with the ASIN
-US_WHEN = 'Out this week'  # set to 'Out now' with the ASIN
-US_ASIN = ''  # Murder Mate: USA, submitted 13/10/2026 (KDP EH2KHXZBE59), ASIN to come
+US_WHEN = 'Out now'
+US_ASIN = 'B0HMYR86ZJ'  # Murder Mate: USA, live since 19/10/2026
 MM_SERIES = [('india', 'India', 'Udaipur · 1932', 'The weapon is the mate', 'Out now'),
              ('uzbekistan', 'Uzbekistan', 'Samarkand · 1403', 'Promotion: the impostor pawn', 'Out now'),
              ('persia', 'Persia', 'Isfahan · 1611', 'Discovered check: the accomplice', FA_WHEN),
