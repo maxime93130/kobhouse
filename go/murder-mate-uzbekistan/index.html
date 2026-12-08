@@ -173,8 +173,13 @@ var FIXED=document.body.getAttribute("data-host");
 var host=FIXED||HOSTS[(Q.get("m")||"").toLowerCase()]||langHost();
 var PRICES={"mate": {"amazon.com": "$11.99", "amazon.co.uk": "£10.99"}, "map": {"amazon.com": "$13.99", "amazon.co.uk": "£11.99"}, "matefr": {"amazon.fr": "moins de 12 €"}};
 var label=host.replace("amazon","Amazon");
+/* Amazon Attribution : tags appliqués seulement au trafic venu de la pub Meta (utm_source=meta, gardé pour la session) */
+var ATTR={"amazon.co.uk":{q:"maas=maas_adg_3795F67471E536320D6C6250B34ABE00_afap_abs&ref_=aa_maas&tag=maas",asins:["B0HL6LYHMQ","B0HLXFT9VK","B0HM5JGK2Y","B0HMYR86ZJ"]},"amazon.fr":{q:"maas=maas_adg_1720BA3194C9CA7E66180DC9E85BC70A_afap_abs&ref_=aa_maas&tag=maas",asins:["B0HQS48C8X","B0HQTLWZDM"]}};
+var fromMeta=(Q.get("utm_source")||"").toLowerCase()==="meta";
+try{if(fromMeta)sessionStorage.setItem("kh_src","meta");else fromMeta=sessionStorage.getItem("kh_src")==="meta";}catch(e){}
+function attrQ(asin){var t=ATTR[host];return (fromMeta&&t&&t.asins.indexOf(asin)>-1)?"?"+t.q:"";}
 document.querySelectorAll("[data-asin]").forEach(function(a){
-  a.href="https://www."+host+"/dp/"+a.getAttribute("data-asin");
+  a.href="https://www."+host+"/dp/"+a.getAttribute("data-asin")+attrQ(a.getAttribute("data-asin"));
   a.rel="noopener";
   var mk=a.querySelector(".mk"); if(mk)mk.textContent=label;
   a.addEventListener("click",function(ev){
