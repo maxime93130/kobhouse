@@ -11,13 +11,16 @@ URL parameters, to match the ad the visitor clicked:
   ?m=uk | us | fr | de | ca | au | se | ie | nl | be | es | it | pl   force the Amazon marketplace (default: browser language)
 Example ad URL: https://kobhouse.com/go/murder-mate-india/?v=gift&m=uk&utm_source=meta&utm_campaign=xmas
 
-Tracking: every Amazon button fires fbq('trackCustom','AmazonClick') and gtag('event','amazon_click')
-only if those tags exist on the page. No pixel is installed here (needs a consent banner first).
+Tracking: Meta pixel PIXEL_ID, loaded ONLY after the visitor accepts the cookie banner (choice kept 6 months
+in localStorage, reopened from the footer link). Events: PageView + ViewContent on load, AmazonClick (custom)
+on every Amazon button. Refused or no choice: nothing is loaded, nothing is sent.
 """
 import os, json, html
 
 H = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
+
+PIXEL_ID = '1480439317584432'  # Kob House Pixel (Meta, portefeuille Kob House, created 08/12/2026)
 
 FROG = '''<svg viewBox="0 0 120 100" aria-hidden="true"><g fill="currentColor"><circle cx="34" cy="26" r="22"/><circle cx="86" cy="26" r="22"/><path d="M6 46 Q60 14 114 46 L114 66 Q114 96 60 96 Q6 96 6 66 Z"/></g><g fill="#fff"><circle cx="34" cy="26" r="11"/><circle cx="86" cy="26" r="11"/></g><g fill="currentColor"><circle cx="38" cy="28" r="6"/><circle cx="90" cy="28" r="6"/></g><path d="M28 70 Q60 92 92 70" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></svg>'''
 CART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l2.4 12.5a2 2 0 0 0 2 1.5h8.6a2 2 0 0 0 2-1.5L22 7H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>'
@@ -226,6 +229,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
  .buy .btn{width:100%}
  section.s{padding:44px 0}
 }
+.ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:620px;margin:0 auto;background:#fff;color:#000;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:16px 18px;font-size:14.5px;line-height:1.45}
+.ck p{margin:0 0 12px}
+.ck a{color:#000}
+.ck .r{display:flex;gap:10px;flex-wrap:wrap}
+.ck button{flex:1;min-width:130px;min-height:44px;font:700 15px 'Nunito',system-ui,sans-serif;border:3px solid #000;background:#fff;color:#000;cursor:pointer;padding:8px 12px}
+.ck button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.cklink{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 '''
 
@@ -249,15 +259,36 @@ document.querySelectorAll("[data-asin]").forEach(function(a){
   a.href="https://www."+host+"/dp/"+a.getAttribute("data-asin");
   a.rel="noopener";
   var mk=a.querySelector(".mk"); if(mk)mk.textContent=label;
-  a.addEventListener("click",function(){
+  a.addEventListener("click",function(ev){
     var p={book:a.getAttribute("data-book")||"",market:host,variant:Q.get("v")||"default",place:a.getAttribute("data-place")||""};
-    try{if(window.fbq)fbq("trackCustom","AmazonClick",p);}catch(e){}
+    var sent=false;
+    try{if(window.fbq){fbq("trackCustom","AmazonClick",p);sent=true;}}catch(e){}
     try{if(window.gtag)gtag("event","amazon_click",p);}catch(e){}
+    if(sent&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&ev.button===0){ev.preventDefault();var u=a.href;setTimeout(function(){location.href=u;},250);}
   });
 });
 document.querySelectorAll("[data-price]").forEach(function(s){
   var t=(PRICES[s.getAttribute("data-price")]||{})[host]; s.textContent=t||"";
 });
+/* consent + Meta pixel */
+var PID="@PIXEL@", KEY="kh_consent", ck=document.getElementById("ck");
+function getC(){try{var c=JSON.parse(localStorage.getItem(KEY)||"null");if(c&&Date.now()-c.t<15552e6)return c.v;}catch(e){}return null;}
+function setC(v){try{localStorage.setItem(KEY,JSON.stringify({v:v,t:Date.now()}));}catch(e){}}
+function pixel(){
+  if(window.fbq)return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init",PID);fbq("track","PageView");
+  var be=document.querySelector("[data-book]"),bk=be?be.getAttribute("data-book"):"";
+  fbq("track","ViewContent",{content_name:bk||"",content_category:"book",variant:Q.get("v")||"default",market:host});
+}
+function show(){if(ck)ck.hidden=false;}
+function choose(v){setC(v);if(ck)ck.hidden=true;if(v==="yes")pixel();else if(window.fbq){location.reload();}}
+if(ck){
+  ck.querySelector("[data-ck=yes]").addEventListener("click",function(){choose("yes");});
+  ck.querySelector("[data-ck=no]").addEventListener("click",function(){choose("no");});
+}
+document.querySelectorAll(".cklink").forEach(function(b){b.addEventListener("click",show);});
+var c0=getC(); if(c0==="yes")pixel(); else if(c0===null)show();
 var bar=document.querySelector(".bar"), hb=document.querySelector(".hero .btn");
 if(bar&&hb&&"IntersectionObserver" in window){
   new IntersectionObserver(function(e){bar.classList.toggle("on",!e[0].isIntersecting);}).observe(hb);
@@ -307,7 +338,7 @@ def doc(lang, title, desc, url, image, bg, acc, fg, body, variants, host='', alt
 </body>
 </html>
 ''' % (lang, E(title), E(desc), E(title), E(desc), image, url, bg, url, alt, preload or image, HEAD_JS, css,
-       (' data-host="%s"' % host) if host else '', body, JS.replace('@PRICES@', json.dumps(PRICES, ensure_ascii=False)))
+       (' data-host="%s"' % host) if host else '', body + consent(lang), JS.replace('@PRICES@', json.dumps(PRICES, ensure_ascii=False)).replace('@PIXEL@', PIXEL_ID))
 
 
 def top(fg_cta, asin, book, lang):
@@ -372,10 +403,18 @@ def bar(cover, name, sub, asin, book, lang):
     return '<div class="bar" aria-hidden="false"><img src="%s" width="38" height="57" alt=""><div class="t"><b>%s</b><span>%s</span></div><a class="btn" data-asin="%s" data-book="%s" data-place="bar" href="https://www.%s/dp/%s">%s</a></div>' % (cover, E(name), sub, asin, book, dom, asin, lab)
 
 
+def consent(lang):
+    if lang == 'fr':
+        return ('<div class="ck" id="ck" role="region" aria-label="Cookies" hidden><p>Avec votre accord, nous utilisons le pixel Meta (cookies) pour mesurer quelles publicités vous ont amené ici et lesquelles mènent vers Amazon. Sans accord, rien n\'est déposé. <a href="/legal.html">En savoir plus</a></p>'
+                '<div class="r"><button type="button" data-ck="no">Refuser</button><button type="button" data-ck="yes">Accepter</button></div></div>')
+    return ('<div class="ck" id="ck" role="region" aria-label="Cookies" hidden><p>With your consent we use the Meta pixel (cookies) to measure which ads brought you here and which ones lead to Amazon. Without it, nothing is stored. <a href="/legal.html">Learn more</a></p>'
+            '<div class="r"><button type="button" data-ck="no">Decline</button><button type="button" data-ck="yes">Accept</button></div></div>')
+
+
 def footer(lang):
     if lang == 'fr':
-        return '<footer><div class="wrap"><div>© 2026 Kob House · Livres-jeux à résoudre au stylo, une seule solution.</div><div><a href="/legal.html">Mentions légales</a> · <a href="mailto:contact@kobhouse.com">contact@kobhouse.com</a></div></div></footer>'
-    return '<footer><div class="wrap"><div>© 2026 Kob House · Pen-and-paper mysteries with exactly one solution.</div><div><a href="/legal.html">Legal notice</a> · <a href="mailto:contact@kobhouse.com">contact@kobhouse.com</a></div></div></footer>'
+        return '<footer><div class="wrap"><div>© 2026 Kob House · Livres-jeux à résoudre au stylo, une seule solution.</div><div><a href="/legal.html">Mentions légales</a> · <button type="button" class="cklink">Cookies</button> · <a href="mailto:contact@kobhouse.com">contact@kobhouse.com</a></div></div></footer>'
+    return '<footer><div class="wrap"><div>© 2026 Kob House · Pen-and-paper mysteries with exactly one solution.</div><div><a href="/legal.html">Legal notice</a> · <button type="button" class="cklink">Cookies</button> · <a href="mailto:contact@kobhouse.com">contact@kobhouse.com</a></div></div></footer>'
 
 
 def write(path, content):
