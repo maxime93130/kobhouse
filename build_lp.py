@@ -248,6 +248,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .vpts b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:21px;letter-spacing:.3px}
 .vnote{font-size:13px;opacity:.75;margin:6px 0 0}
 @media(max-width:860px){.vid .vidin{grid-template-columns:1fr;gap:28px}.vidbox{max-width:300px;margin:0 auto}}
+.proof{margin-top:48px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:14px 12px;text-align:center}
+.stat b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:46px;line-height:1;color:var(--bg);-webkit-text-stroke:1.5px #000}
+.stat span{display:block;font-family:'Space Mono',monospace;font-weight:700;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;margin-top:8px}
+.badges{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.badges li{border:2px solid #000;background:var(--acc);padding:8px 12px 7px;font-weight:700;font-size:14px}
+.badges li:before{content:'\\2713\\00a0';font-weight:700}
+.badges a{text-decoration:underline}
+@media(max-width:860px){.stats{grid-template-columns:1fr 1fr}.stat b{font-size:38px}.proof{margin-top:34px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 '''
 
@@ -389,7 +399,7 @@ def hero(eyebrow, variants, tags, asin, book, pkey, cover, cover_alt, sticker, n
 </div></section>''' % (E(eyebrow), hs, '', tg, buy_btn(asin, book, 'hero', lang), pkey, note, ' bare' if bare else '', E(sticker), cover, 422 if bare else 640, 572 if bare else 960, E(cover_alt))
 
 
-def video_block(kind, lang, note=''):
+def video_block(kind, lang, note='', addresses=''):
     """Real footage of the book (TikTok POV, cut before the 'link in bio' card). Loads only when scrolled into view."""
     src = '/assets/lp/video-%s.mp4' % kind
     poster = '/assets/lp/video-%s-poster.webp' % kind
@@ -410,7 +420,23 @@ def video_block(kind, lang, note=''):
             '<div class="vidbox"><video data-src="%s" poster="%s" muted loop playsinline preload="none" width="540" height="960" aria-label="%s"></video>'
             '<button type="button" class="snd">%s</button></div>'
             '<div><span class="mono kick">%s</span><h2 class="d">%s</h2><ul class="vpts">%s</ul>%s</div>'
-            '</div></div></section>') % (src, poster, E(title), snd, E(kick), E(title), lis, ('<p class="vnote">%s</p>' % E(note)) if note else '')
+            '</div>%s</div></section>') % (src, poster, E(title), snd, E(kick), E(title), lis, ('<p class="vnote">%s</p>' % E(note)) if note else '', proof(kind, lang, addresses))
+
+
+def proof(kind, lang, addresses=''):
+    """True figures and reassurance badges only. No reviews or sales counts until they are real."""
+    if lang == 'fr':
+        stats = [('40', 'meurtres par livre'), ('2', 'livres en français'), ('1', 'seule solution par affaire'), ('1800+', 'Elo pour les affaires les plus dures')]
+        badges = ['Imprimé et livré par Amazon', 'Solutions complètes à la fin', 'Pas besoin d\'échiquier']
+    elif kind == 'mate':
+        stats = [('40', 'murders per book'), ('4', 'countries to investigate'), ('1', 'solution per case'), ('1800+', 'Elo for the hardest cases')]
+        badges = ['Printed and shipped by Amazon', 'Full solutions at the back', 'No chessboard needed', '<a href="/murder-mate/free-case/">Try a free case first</a>']
+    else:
+        stats = [('3', 'murders per book'), ('2 h', 'of play per case'), (addresses, 'real addresses'), ('1', 'door left at the end')]
+        badges = ['Printed and shipped by Amazon', 'Full solutions at the back', 'Just you and a pen']
+    st = ''.join('<div class="stat"><b>%s</b><span>%s</span></div>' % (E(a), E(b)) for a, b in stats)
+    bd = ''.join('<li>%s</li>' % (b if b.startswith('<a') else E(b)) for b in badges)
+    return '<div class="proof"><div class="stats">%s</div><ul class="badges">%s</ul></div>' % (st, bd)
 
 
 def cards(items, cls='grid3', numbered=False, extra=''):
@@ -666,7 +692,7 @@ def map_page(key):
     body = top('', b['asin'], book, 'en')
     body += hero('Murder Map · %s · deduction puzzle book' % b['city'], variants, b['tags'], b['asin'], book, 'map', b['cover'],
                  'Murder Map: %s cover' % b['city'], 'About 2 hours per case', 'Paperback · printed and shipped by Amazon · no knowledge of %s needed' % b['city'], 'en')
-    body += video_block('map', 'en', '' if key == 'paris' else 'Filmed with Murder Map: Paris. Every city works the same way.')
+    body += video_block('map', 'en', '' if key == 'paris' else 'Filmed with Murder Map: Paris. Every city works the same way.', b['addresses'])
     body += section(head2('How it works', 'Read. Hatch. Cross out. One door is left.', 'You will know the rules in two minutes. You will need about two hours per case.') + cards(MAP_STEPS, 'grid4', numbered=True), white=True)
     body += section(head2('The real city', 'The real %s, door by door.' % b['city']) + '<div class="fig"><img src="%s" width="1400" height="866" alt="The real map of %s used in the book" loading="lazy"></div>' % (b['real'], b['city']))
     if b['twist']:
