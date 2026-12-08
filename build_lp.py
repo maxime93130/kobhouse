@@ -394,16 +394,16 @@ def video_block(kind, lang, note=''):
     src = '/assets/lp/video-%s.mp4' % kind
     poster = '/assets/lp/video-%s-poster.webp' % kind
     if lang == 'fr':
-        kick, title = 'Le vrai livre', 'Voilà à quoi ressemble une affaire.'
-        pts = [('Filmé sur un vrai exemplaire', 'Pas de maquette : le livre broché, tel qu\'il arrive chez vous.'), ('Un stylo, un surligneur', 'L\'échiquier est imprimé sur la page, vous écrivez votre verdict dessous.'), ('Du plateau au coupable', 'En 20 secondes, une affaire de bout en bout.')]
+        kick, title = 'Murder Mate', 'Progressez aux échecs en menant l\'enquête.'
+        pts = [('40 meurtres à résoudre', 'Du mat en un à 1800 Elo : des heures de jeu, une affaire à la fois.'), ('Pas besoin d\'échiquier', 'Chaque affaire s\'ouvre sur votre téléphone grâce à un QR code, ou se joue sur un vrai plateau.'), ('Le cadeau idéal', 'Pour le joueur d\'échecs qui a déjà tous les livres : une histoire, des suspects et un témoin qui ment.')]
         snd = 'Activer le son'
     elif kind == 'mate':
-        kick, title = 'The real book', 'This is what a case looks like.'
-        pts = [('Filmed on a real copy', 'No mock-up: the paperback exactly as it arrives at your door.'), ('A pen and a highlighter', 'The board is printed on the page. You write your verdict underneath.'), ('From board to killer', 'One full case, start to finish, in 20 seconds.')]
+        kick, title = 'Murder Mate', 'Get better at chess while you solve murders.'
+        pts = [('40 murders to solve', 'From mate in one to 1800+. Hours of play, one case at a time.'), ('No board needed', 'Every case opens on your phone with a QR code, or play it on a real set.'), ('The perfect chess gift', 'Not another tactics manual: a story, suspects and one lying witness.')]
         snd = 'Tap for sound'
     else:
-        kick, title = 'The real book', 'One case, one pen, one door.'
-        pts = [('Filmed on a real copy', 'No mock-up: the paperback exactly as it arrives at your door.'), ('Highlight, then strike out', 'Districts, then streets, then doors, until a single address is left.'), ('Screen-free', 'Everything happens on paper. The video is the only screen involved.')]
+        kick, title = 'Murder Map', 'One city. One killer. Your pen.'
+        pts = [('3 cases, 2 hours each', 'Long, satisfying deduction, not a ten-minute puzzle.'), ('A real city map', 'Thousands of real addresses. Cross them out until one door is left.'), ('The screen-free gift', 'For puzzle lovers who finish everything too fast.')]
         snd = 'Tap for sound'
     lis = ''.join('<li><b>%s</b>%s</li>' % (E(a), E(b)) for a, b in pts)
     return ('<section class="s vid"><div class="wrap"><div class="vidin">'
