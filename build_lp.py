@@ -161,7 +161,9 @@ a{color:inherit}
 .hero .d{font-size:clamp(40px,7.4vw,76px)}
 .hero .d span{display:block}
 .hero .d .b{color:var(--acc);text-shadow:3px 3px 0 #000}
-.hero .sub{font-size:19px;max-width:560px;margin:18px 0 22px}
+.hero .sub{font-size:19px;max-width:560px;margin:18px 0 16px}
+.what{background:#fff;color:#000;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:12px 14px;font-size:17px;line-height:1.4;max-width:560px;margin:18px 0 0;transform:rotate(-.6deg)}
+.what b{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.4px;font-size:18px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
 .tags li{background:#fff;color:#000;border:2px solid #000;font-family:'Space Mono',monospace;font-weight:700;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 9px 4px}
 .buy{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
@@ -224,6 +226,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
  .sticker span{font-size:9px;padding:5px 7px;left:-30px;bottom:14px;max-width:120px}
  .hero .d{font-size:41px}
  .hero .sub{font-size:17px}
+ .what{font-size:15.5px}
  .grid3,.grid4{grid-template-columns:1fr}
  .series{grid-template-columns:1fr 1fr}
  .buy .btn{width:100%}
@@ -353,20 +356,20 @@ def buy_btn(asin, book, place, lang, ink=False):
     return '<a class="btn%s" data-asin="%s" data-book="%s" data-place="%s" href="https://www.%s/dp/%s">%s %s <span class="mk">Amazon</span></a>' % (' ink' if ink else '', asin, book, place, dom, asin, CART, lab)
 
 
-def hero(eyebrow, variants, tags, asin, book, pkey, cover, cover_alt, sticker, note, lang, bare=False):
+def hero(eyebrow, variants, tags, asin, book, pkey, cover, cover_alt, sticker, note, lang, bare=False, what=''):
     """variants: list of (key, line1, line2, sub); first one is the default ('d')."""
     hs = ''
     for i, (k, l1, l2, sub) in enumerate(variants):
         key = 'd' if i == 0 else k
         tag = 'h1' if i == 0 else 'p'
-        hs += '<div data-show="%s"><%s class="d"><span>%s</span><span class="b">%s</span></%s><p class="sub">%s</p></div>' % (key, tag, E(l1), E(l2), tag, sub)
+        hs += '<div data-show="%s"><%s class="d"><span>%s</span><span class="b">%s</span></%s>%s<p class="sub">%s</p></div>' % (key, tag, E(l1), E(l2), tag, ('<p class="what">%s</p>' % what) if what else '', sub)
     tg = ''.join('<li>%s</li>' % E(t) for t in tags)
     return '''<section class="hero"><div class="wrap">
-<div><span class="mono eyebrow">%s</span>%s<ul class="tags">%s</ul>
+<div><span class="mono eyebrow">%s</span>%s%s<ul class="tags">%s</ul>
 <div class="buy">%s<span class="price" data-price="%s"></span></div>
 <p class="note">%s</p></div>
 <div class="cover sticker%s"><span>%s</span><img src="%s" width="%s" height="%s" alt="%s" fetchpriority="high"></div>
-</div></section>''' % (E(eyebrow), hs, tg, buy_btn(asin, book, 'hero', lang), pkey, note, ' bare' if bare else '', E(sticker), cover, 422 if bare else 640, 572 if bare else 960, E(cover_alt))
+</div></section>''' % (E(eyebrow), hs, '', tg, buy_btn(asin, book, 'hero', lang), pkey, note, ' bare' if bare else '', E(sticker), cover, 422 if bare else 640, 572 if bare else 960, E(cover_alt))
 
 
 def cards(items, cls='grid3', numbered=False, extra=''):
@@ -424,6 +427,9 @@ def write(path, content):
     return path
 
 # ------------------------------------------------------------------ Murder Mate EN
+WHAT_EN = '<b>A murder mystery played on a chessboard.</b> The chess pieces are the suspects, the black king is the victim. Find the killing move, then use the witness statements to unmask the one who did it.'
+WHAT_FR = '<b>Un polar qui se joue sur un échiquier.</b> Les pièces sont les suspects, le roi noir est la victime. Trouvez le coup fatal, puis servez-vous des témoignages pour démasquer le coupable.'
+
 MATE_STEPS = [('Set up the board', 'On a real chessboard, or scan the QR code on the case: the position opens on your phone, ready to play, with no engine.'),
               ('Find every mate', 'Only one white piece gives mate, whatever Black tries. Several suspects can still pull it off. List them all.'),
               ('Read the witnesses', 'The staff saw who went where. Each statement is one of three precise sentences. From Chief Inspector on, one witness is lying.'),
@@ -451,10 +457,10 @@ def mate_page(key):
     b = MATE[key]
     book = 'mate-' + key
     slug = '/go/murder-mate-%s/' % key
-    variants = [('d', b['hook'][0], b['hook'][1], E(b['blurb'])),
-                ('chess', 'Mate in two is the easy part.', 'Then the witnesses talk.', 'Forty murder cases built on real chess positions. Several suspects can give mate, the witness statements tell you which one did. From mate in one to 1800+.'),
-                ('gift', 'The gift for the chess player', 'who has every chess book.', 'Forty murder cases solved with real chess, from mate in one to 1800+. No board needed: every case opens on the phone with a QR code. Paperback, printed and shipped by Amazon.'),
-                ('mystery', 'A murder mystery', 'where the weapon is checkmate.', 'If you know how the pieces move, you can solve the first case tonight. Then the witnesses start lying, and it gets hard.')]
+    variants = [('d', 'The Cluedo', 'of chess.', '%s: 40 cases, from mate in one to 1800+. If you know how the pieces move, you can solve the first one tonight.' % E(b['setting'])),
+                ('chess', 'It\'s not a blunder.', 'It\'s murder.', 'Forty cases built on real chess positions. Several suspects can give mate, the witnesses tell you which one did. From mate in one to 1800+.'),
+                ('gift', 'The gift for the chess player', 'who has everything.', 'Forty cases, from mate in one to 1800+. No board needed: every case opens on the phone with a QR code. Paperback, printed and shipped by Amazon.'),
+                ('mystery', 'Whodunit', 'meets checkmate.', 'If you know how the pieces move, you can solve the first case tonight. Then the witnesses start lying, and it gets hard.')]
     others = [k for k in MATE if k != key]
     series = ''.join('<a class="vol" href="/go/murder-mate-%s/"><img src="%s" width="640" height="960" alt="Murder Mate: %s cover" loading="lazy"><b>%s</b><span>%s</span><em>%s</em></a>' % (k, MATE[k]['cover'], MATE[k]['name'], MATE[k]['name'], MATE[k]['setting'], E(MATE[k]['rule'])) for k in others)
     tw = b['twist']
@@ -462,9 +468,10 @@ def mate_page(key):
     body += hero('Murder Mate · %s · %s' % (b['name'], b['setting']), variants,
                  ['40 cases', 'Mate in 1 to 3', '4 levels', 'Full solutions', 'Scan to play'],
                  b['asin'], book, 'mate', b['cover'], 'Murder Mate: %s cover' % b['name'], '40 murders inside',
-                 'Paperback · printed and shipped by Amazon · <a href="/murder-mate/free-case/">try a free case first</a>', 'en')
+                 'Paperback · printed and shipped by Amazon · <a href="/murder-mate/free-case/">try a free case first</a>', 'en', what=WHAT_EN)
     body += section(head2('How a case works', 'The board is the crime scene. The black king is the victim.', 'Every case is a real chess position, and every square belongs to a room. The white pieces are the suspects, and all of them had a reason.') + cards(MATE_STEPS, 'grid4', numbered=True), white=True)
     body += section(head2('Inside the book', 'Two pages, one murder.', 'The crime and the board on the left, the suspects, the witnesses and your verdict on the right.') + '<div class="fig"><img src="%s" width="1400" height="866" alt="A Murder Mate case, explained in seven points" loading="lazy"></div>' % b['anatomy'])
+    body += section(head2('The story', b['setting'], E(b['blurb'])))
     body += section(head2(tw[0], tw[1]) + cards(tw[2], 'grid3', numbered=True), white=True)
     body += section(head2('Four levels, one book', 'Start easy. End at 1800.', 'You only need to know how the pieces move.') + levels(b['levels'], 'en'))
     body += section(head2('Who it is for', 'Made for three kinds of people.') + cards(mate_who('mate'), 'grid3'), white=True)
@@ -485,17 +492,17 @@ def mate_series():
     book = 'mate-series'
     slug = '/go/murder-mate/'
     first = MATE['india']
-    variants = [('d', 'Four countries. 160 murders.', 'One chess rule per crime.', 'Murder Mate is a series of chess murder mysteries. Every case is a real position: several suspects can give mate, the witnesses tell you which one did. Each book stands alone.'),
-                ('gift', 'The gift for the chess player', 'who has every chess book.', 'Chess murder mysteries, from mate in one to 1800+. No board needed: every case opens on the phone with a QR code. Paperbacks, printed and shipped by Amazon.'),
-                ('chess', 'Mate in two is the easy part.', 'Then the witnesses talk.', 'Four books, 160 cases built on real chess positions, four levels in each. Start anywhere.'),
-                ('mystery', 'Murder mysteries', 'where the weapon is checkmate.', 'If you know how the pieces move, you can solve the first case tonight. Then it gets hard.')]
+    variants = [('d', 'The Cluedo', 'of chess.', 'Four books, four countries, 160 cases, from mate in one to 1800+. Each book stands alone.'),
+                ('gift', 'The gift for the chess player', 'who has everything.', 'Chess murder mysteries, from mate in one to 1800+. No board needed: every case opens on the phone with a QR code. Paperbacks, printed and shipped by Amazon.'),
+                ('chess', 'It\'s not a blunder.', 'It\'s murder.', 'Four books, 160 cases built on real chess positions, four levels in each. Start anywhere.'),
+                ('mystery', 'The Cluedo of chess.', 'Whodunit meets checkmate.', 'Four books, 160 cases. If you know how the pieces move, you can solve the first one tonight. Then it gets hard.')]
     vols = ''
     for k, b in MATE.items():
         vols += '<div class="card" style="padding:14px"><a href="/go/murder-mate-%s/"><img src="%s" width="640" height="960" alt="Murder Mate: %s cover" loading="lazy" style="border:3px solid #000;margin-bottom:12px"></a><h3>%s</h3><p><b>%s</b><br>%s</p><p style="margin-top:12px"><a class="btn sm" data-asin="%s" data-book="mate-%s" data-place="series" href="https://www.amazon.com/dp/%s">%s Buy</a></p></div>' % (k, b['cover'], b['name'], b['name'], b['setting'], E(b['rule']), b['asin'], k, b['asin'], CART)
     body = top('', first['asin'], 'mate-india', 'en')
     body += hero('Murder Mate · chess murder mysteries', variants, ['4 books', '40 cases each', 'Mate in 1 to 3', 'Each book stands alone'],
                  first['asin'], 'mate-india', 'mate', first['cover'], 'Murder Mate: India cover', 'Start with India: the classic rules.',
-                 'Paperback · printed and shipped by Amazon · <a href="/murder-mate/free-case/">try a free case first</a>', 'en')
+                 'Paperback · printed and shipped by Amazon · <a href="/murder-mate/free-case/">try a free case first</a>', 'en', what=WHAT_EN)
     body += section(head2('How a case works', 'The board is the crime scene. The black king is the victim.') + cards(MATE_STEPS, 'grid4', numbered=True), white=True)
     body += section(head2('The four books', 'Pick a country. Each adds one chess rule.', 'India is the classic. Uzbekistan hides an impostor pawn, Persia an accomplice, the USA a pawn that runs past. The USA is the hardest.') + '<div class="grid4">%s</div>' % vols)
     body += section(head2('Inside the book', 'Two pages, one murder.') + '<div class="fig"><img src="%s" width="1400" height="866" alt="A Murder Mate case, explained in seven points" loading="lazy"></div>' % first['anatomy'], white=True)
@@ -527,10 +534,10 @@ def mate_fr_page(key):
     b = MATE_FR[key]
     book = 'mate-fr-' + key
     slug = '/fr/go/murder-mate-%s/' % key
-    variants = [('d', b['hook'][0], b['hook'][1], E(b['blurb'])),
+    variants = [('d', 'Le Cluedo', 'des échecs.', '%s : 40 affaires, du mat en un à 1800 Elo. Si vous connaissez la marche des pièces, vous résolvez la première ce soir.' % E(b['setting'])),
                 ('cadeau', 'Le cadeau pour le joueur d\'échecs', 'qui a déjà tous les livres.', '40 affaires criminelles qui se résolvent aux échecs, du mat en un à 1800 Elo. Pas besoin d\'échiquier : chaque affaire s\'ouvre sur le téléphone grâce à un QR code. Livre broché, imprimé et livré par Amazon.'),
-                ('enquete', 'Une enquête', 'où l\'arme du crime est le mat.', 'Si vous connaissez la marche des pièces, vous résolvez la première affaire ce soir. Ensuite les témoins se mettent à mentir, et ça se corse.'),
-                ('chess', 'Le mat en deux, c\'est la partie facile.', 'Ensuite, les témoins parlent.', 'Quarante affaires bâties sur de vraies positions d\'échecs. Plusieurs suspects peuvent mater, les témoignages désignent le seul coupable.')]
+                ('enquete', 'Le roi est mort.', 'Trouvez qui l\'a tué.', 'Si vous connaissez la marche des pièces, vous résolvez la première affaire ce soir. Ensuite les témoins se mettent à mentir, et ça se corse.'),
+                ('chess', 'Ce n\'est pas une gaffe.', 'C\'est un meurtre.', 'Quarante affaires bâties sur de vraies positions d\'échecs. Plusieurs suspects peuvent mater, les témoignages désignent le seul coupable.')]
     others = [k for k in MATE_FR if k != key]
     series = ''.join('<a class="vol" href="/fr/go/murder-mate-%s/"><img src="%s" width="422" height="572" alt="Couverture de Murder Mate : %s" loading="lazy" style="border:0;box-shadow:none"><b>%s</b><span>%s</span><em>%s</em></a>' % (k, MATE_FR[k]['cover'], MATE_FR[k]['name'], MATE_FR[k]['name'], MATE_FR[k]['setting'], E(MATE_FR[k]['rule'])) for k in others)
     tw = b['twist']
@@ -538,9 +545,10 @@ def mate_fr_page(key):
     body += hero('Murder Mate · %s · %s' % (b['name'], b['setting']), variants,
                  ['40 affaires', 'Mat en 1 à 3', '4 niveaux', 'Solutions complètes', 'En français'],
                  b['asin'], book, 'matefr', b['cover'], 'Couverture de Murder Mate : %s' % b['name'], '40 meurtres à résoudre',
-                 'Livre broché · imprimé et livré par Amazon', 'fr', bare=True)
+                 'Livre broché · imprimé et livré par Amazon', 'fr', bare=True, what=WHAT_FR)
     body += section(head2('Comment ça marche', 'L\'échiquier est la scène de crime. Le roi noir est la victime.', 'Chaque affaire est une vraie position d\'échecs, et chaque case appartient à une pièce du palais. Les pièces blanches sont les suspects, et tous avaient une raison.') + cards(MATE_STEPS_FR, 'grid4', numbered=True), white=True)
     body += section(head2('Dans le livre', 'Deux pages, une affaire.', 'Le crime et l\'échiquier à gauche, les suspects, les témoins et votre verdict à droite.') + '<div class="fig"><img src="%s" width="970" height="600" alt="Une affaire de Murder Mate expliquée en sept points" loading="lazy"></div>' % b['anatomy'])
+    body += section(head2('L\'histoire', b['setting'], E(b['blurb'])))
     body += section(head2(tw[0], tw[1]) + cards(tw[2], 'grid3', numbered=True), white=True)
     body += section(head2('Quatre niveaux, un seul livre', 'Commencez par votre premier mat. Finissez à 1800.', 'Il suffit de connaître la marche des pièces.') + levels(b['levels'], 'fr'))
     body += section(head2('Pour qui', 'Fait pour trois sortes de gens.') + cards(WHO_FR, 'grid3'), white=True)
@@ -557,16 +565,16 @@ def mate_fr_page(key):
 def mate_fr_series():
     slug = '/fr/go/murder-mate/'
     first = MATE_FR['inde']
-    variants = [('d', 'Le roi est mort.', 'Quelle pièce a tué ?', 'Murder Mate, ce sont des enquêtes criminelles aux échecs. Chaque affaire est une vraie position : plusieurs suspects peuvent donner le mat, les témoins désignent le seul coupable. Deux livres en français, chacun se lit seul.'),
+    variants = [('d', 'Le Cluedo', 'des échecs.', 'Deux livres en français, 80 affaires, du mat en un à 1800 Elo. Chaque livre se lit seul.'),
                 ('cadeau', 'Le cadeau pour le joueur d\'échecs', 'qui a déjà tous les livres.', 'Deux livres, 80 affaires criminelles qui se résolvent aux échecs, du mat en un à 1800 Elo. Pas besoin d\'échiquier : chaque affaire s\'ouvre sur le téléphone. Imprimés et livrés par Amazon.'),
-                ('enquete', 'Des enquêtes', 'où l\'arme du crime est le mat.', 'Si vous connaissez la marche des pièces, vous résolvez la première affaire ce soir. Ensuite, ça se corse.')]
+                ('enquete', 'Le Cluedo', 'des échecs.', 'Deux livres en français, 80 affaires. Si vous connaissez la marche des pièces, vous résolvez la première ce soir. Ensuite, ça se corse.')]
     vols = ''
     for k, b in MATE_FR.items():
         vols += '<div class="card" style="padding:14px;background:%s;color:#fff"><a href="/fr/go/murder-mate-%s/"><img src="%s" width="422" height="572" alt="Couverture de Murder Mate : %s" loading="lazy" style="margin:0 auto 10px;max-width:260px"></a><h3>%s</h3><p><b>%s</b><br>%s</p><p style="margin-top:12px"><a class="btn sm" data-asin="%s" data-book="mate-fr-%s" data-place="series" href="https://www.amazon.fr/dp/%s">%s Commander</a></p></div>' % (b['bg'], k, b['cover'], b['name'], b['name'], b['setting'], E(b['rule']), b['asin'], k, b['asin'], CART)
     body = top('', first['asin'], 'mate-fr-inde', 'fr')
     body += hero('Murder Mate · enquêtes criminelles aux échecs', variants, ['2 livres en français', '40 affaires chacun', 'Mat en 1 à 3', 'Solutions complètes'],
                  first['asin'], 'mate-fr-inde', 'matefr', first['cover'], 'Couverture de Murder Mate : Inde', 'Commencez par l\'Inde : les règles classiques.',
-                 'Livres brochés · imprimés et livrés par Amazon', 'fr', bare=True)
+                 'Livres brochés · imprimés et livrés par Amazon', 'fr', bare=True, what=WHAT_FR)
     body += section(head2('Comment ça marche', 'L\'échiquier est la scène de crime. Le roi noir est la victime.') + cards(MATE_STEPS_FR, 'grid4', numbered=True), white=True)
     body += section(head2('Les deux livres', 'Choisissez votre pays.', 'L\'Inde reprend les règles classiques. En Ouzbékistan, un pion imposteur se cache parmi les gardes.') + '<div class="grid3" style="grid-template-columns:repeat(2,1fr)">%s</div>' % vols)
     body += section(head2('Dans le livre', 'Deux pages, une affaire.') + '<div class="fig"><img src="%s" width="970" height="600" alt="Une affaire de Murder Mate expliquée en sept points" loading="lazy"></div>' % first['anatomy'], white=True)
