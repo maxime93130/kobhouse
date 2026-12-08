@@ -131,13 +131,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 <script>
 (function(){
 var Q=new URLSearchParams(location.search);
-var HOSTS={us:"amazon.com",uk:"amazon.co.uk",gb:"amazon.co.uk",fr:"amazon.fr",de:"amazon.de",ca:"amazon.ca",au:"amazon.com.au"};
+var HOSTS={us:"amazon.com",uk:"amazon.co.uk",gb:"amazon.co.uk",fr:"amazon.fr",de:"amazon.de",ca:"amazon.ca",au:"amazon.com.au",se:"amazon.se",ie:"amazon.ie",nl:"amazon.nl",be:"amazon.com.be",es:"amazon.es",it:"amazon.it",pl:"amazon.pl"};
 function langHost(){
   var l=(navigator.language||"en").toLowerCase();
   if(l==="en-gb"||l==="en-ie")return "amazon.co.uk";
   if(l==="en-ca"||l==="fr-ca")return "amazon.ca";
   if(l==="en-au")return "amazon.com.au";
-  var M={fr:"amazon.fr",de:"amazon.de",it:"amazon.it",es:"amazon.es",nl:"amazon.nl"};
+  var M={fr:"amazon.fr",de:"amazon.de",it:"amazon.it",es:"amazon.es",nl:"amazon.nl",sv:"amazon.se",pl:"amazon.pl"};
   return M[l.split("-")[0]]||"amazon.com";
 }
 var FIXED=document.body.getAttribute("data-host");

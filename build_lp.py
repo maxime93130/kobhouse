@@ -8,7 +8,7 @@ URL parameters, to match the ad the visitor clicked:
   ?v=gift | chess | mystery          Murder Mate hero variants (default: the book's own hook)
   ?v=gift | slow | city              Murder Map hero variants
   ?v=cadeau | enquete                French Murder Mate variants
-  ?m=uk | us | fr | de | ca | au     force the Amazon marketplace (default: browser language)
+  ?m=uk | us | fr | de | ca | au | se | ie | nl | be | es | it | pl   force the Amazon marketplace (default: browser language)
 Example ad URL: https://kobhouse.com/go/murder-mate-india/?v=gift&m=uk&utm_source=meta&utm_campaign=xmas
 
 Tracking: every Amazon button fires fbq('trackCustom','AmazonClick') and gtag('event','amazon_click')
@@ -232,13 +232,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 JS = r'''
 (function(){
 var Q=new URLSearchParams(location.search);
-var HOSTS={us:"amazon.com",uk:"amazon.co.uk",gb:"amazon.co.uk",fr:"amazon.fr",de:"amazon.de",ca:"amazon.ca",au:"amazon.com.au"};
+var HOSTS={us:"amazon.com",uk:"amazon.co.uk",gb:"amazon.co.uk",fr:"amazon.fr",de:"amazon.de",ca:"amazon.ca",au:"amazon.com.au",se:"amazon.se",ie:"amazon.ie",nl:"amazon.nl",be:"amazon.com.be",es:"amazon.es",it:"amazon.it",pl:"amazon.pl"};
 function langHost(){
   var l=(navigator.language||"en").toLowerCase();
   if(l==="en-gb"||l==="en-ie")return "amazon.co.uk";
   if(l==="en-ca"||l==="fr-ca")return "amazon.ca";
   if(l==="en-au")return "amazon.com.au";
-  var M={fr:"amazon.fr",de:"amazon.de",it:"amazon.it",es:"amazon.es",nl:"amazon.nl"};
+  var M={fr:"amazon.fr",de:"amazon.de",it:"amazon.it",es:"amazon.es",nl:"amazon.nl",sv:"amazon.se",pl:"amazon.pl"};
   return M[l.split("-")[0]]||"amazon.com";
 }
 var FIXED=document.body.getAttribute("data-host");
@@ -312,12 +312,14 @@ def doc(lang, title, desc, url, image, bg, acc, fg, body, variants, host='', alt
 
 def top(fg_cta, asin, book, lang):
     lab = 'Acheter' if lang == 'fr' else 'Buy'
-    return '<div class="top"><div class="wrap"><a class="logo" href="/" aria-label="Kob House"><span class="k">K%sB</span><span class="h">HOUSE</span></a><a class="btn sm" data-asin="%s" data-book="%s" data-place="top" href="https://www.amazon.com/dp/%s">%s %s</a></div></div>' % (FROG, asin, book, asin, CART, lab)
+    dom = 'amazon.fr' if lang == 'fr' else 'amazon.com'
+    return '<div class="top"><div class="wrap"><a class="logo" href="/" aria-label="Kob House"><span class="k">K%sB</span><span class="h">HOUSE</span></a><a class="btn sm" data-asin="%s" data-book="%s" data-place="top" href="https://www.%s/dp/%s">%s %s</a></div></div>' % (FROG, asin, book, dom, asin, CART, lab)
 
 
 def buy_btn(asin, book, place, lang, ink=False):
     lab = 'Commander sur' if lang == 'fr' else 'Buy on'
-    return '<a class="btn%s" data-asin="%s" data-book="%s" data-place="%s" href="https://www.amazon.com/dp/%s">%s %s <span class="mk">Amazon</span></a>' % (' ink' if ink else '', asin, book, place, asin, CART, lab)
+    dom = 'amazon.fr' if lang == 'fr' else 'amazon.com'
+    return '<a class="btn%s" data-asin="%s" data-book="%s" data-place="%s" href="https://www.%s/dp/%s">%s %s <span class="mk">Amazon</span></a>' % (' ink' if ink else '', asin, book, place, dom, asin, CART, lab)
 
 
 def hero(eyebrow, variants, tags, asin, book, pkey, cover, cover_alt, sticker, note, lang, bare=False):
@@ -366,7 +368,8 @@ def levels(lv, lang):
 
 def bar(cover, name, sub, asin, book, lang):
     lab = 'Commander' if lang == 'fr' else 'Buy'
-    return '<div class="bar" aria-hidden="false"><img src="%s" width="38" height="57" alt=""><div class="t"><b>%s</b><span>%s</span></div><a class="btn" data-asin="%s" data-book="%s" data-place="bar" href="https://www.amazon.com/dp/%s">%s</a></div>' % (cover, E(name), sub, asin, book, asin, lab)
+    dom = 'amazon.fr' if lang == 'fr' else 'amazon.com'
+    return '<div class="bar" aria-hidden="false"><img src="%s" width="38" height="57" alt=""><div class="t"><b>%s</b><span>%s</span></div><a class="btn" data-asin="%s" data-book="%s" data-place="bar" href="https://www.%s/dp/%s">%s</a></div>' % (cover, E(name), sub, asin, book, dom, asin, lab)
 
 
 def footer(lang):
