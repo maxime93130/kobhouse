@@ -239,6 +239,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .ck button{flex:1;min-width:130px;min-height:44px;font:700 15px 'Nunito',system-ui,sans-serif;border:3px solid #000;background:#fff;color:#000;cursor:pointer;padding:8px 12px}
 .ck button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .cklink{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.vid .vidin{display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center}
+.vidbox{position:relative;border:3px solid #000;box-shadow:10px 10px 0 #000;background:#000;transform:rotate(-1.5deg)}
+.vidbox video{display:block;width:100%;height:auto;aspect-ratio:9/16}
+.snd{position:absolute;left:12px;bottom:12px;background:#fff;color:#000;border:3px solid #000;font-family:'Space Mono',monospace;font-weight:700;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:7px 10px;cursor:pointer;box-shadow:3px 3px 0 #000}
+.vpts{list-style:none;padding:0;margin:18px 0 0}
+.vpts li{border-left:6px solid var(--bg);padding:4px 0 4px 14px;margin-bottom:14px;font-size:16.5px}
+.vpts b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:21px;letter-spacing:.3px}
+.vnote{font-size:13px;opacity:.75;margin:6px 0 0}
+@media(max-width:860px){.vid .vidin{grid-template-columns:1fr;gap:28px}.vidbox{max-width:300px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 '''
 
@@ -296,6 +305,14 @@ var bar=document.querySelector(".bar"), hb=document.querySelector(".hero .btn");
 if(bar&&hb&&"IntersectionObserver" in window){
   new IntersectionObserver(function(e){bar.classList.toggle("on",!e[0].isIntersecting);}).observe(hb);
 }
+
+document.querySelectorAll('.vidbox').forEach(function(b){
+  var v=b.querySelector('video'), btn=b.querySelector('.snd');
+  function load(){ if(!v.src){ v.src=v.getAttribute('data-src'); } var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(e){ e.forEach(function(x){ if(x.isIntersecting)load(); else if(v.src)v.pause(); }); },{threshold:.35}).observe(v); } else { load(); }
+  btn.addEventListener('click',function(){ load(); v.muted=!v.muted; if(!v.muted){v.currentTime=0;} btn.textContent=v.muted?btn.getAttribute('data-on'):btn.getAttribute('data-off'); });
+  btn.setAttribute('data-on',btn.textContent); btn.setAttribute('data-off', document.documentElement.lang==='fr'?'Couper le son':'Mute');
+});
 })();
 '''
 
@@ -370,6 +387,30 @@ def hero(eyebrow, variants, tags, asin, book, pkey, cover, cover_alt, sticker, n
 <p class="note">%s</p></div>
 <div class="cover sticker%s"><span>%s</span><img src="%s" width="%s" height="%s" alt="%s" fetchpriority="high"></div>
 </div></section>''' % (E(eyebrow), hs, '', tg, buy_btn(asin, book, 'hero', lang), pkey, note, ' bare' if bare else '', E(sticker), cover, 422 if bare else 640, 572 if bare else 960, E(cover_alt))
+
+
+def video_block(kind, lang, note=''):
+    """Real footage of the book (TikTok POV, cut before the 'link in bio' card). Loads only when scrolled into view."""
+    src = '/assets/lp/video-%s.mp4' % kind
+    poster = '/assets/lp/video-%s-poster.webp' % kind
+    if lang == 'fr':
+        kick, title = 'Le vrai livre', 'Voilà à quoi ressemble une affaire.'
+        pts = [('Filmé sur un vrai exemplaire', 'Pas de maquette : le livre broché, tel qu\'il arrive chez vous.'), ('Un stylo, un surligneur', 'L\'échiquier est imprimé sur la page, vous écrivez votre verdict dessous.'), ('Du plateau au coupable', 'En 20 secondes, une affaire de bout en bout.')]
+        snd = 'Activer le son'
+    elif kind == 'mate':
+        kick, title = 'The real book', 'This is what a case looks like.'
+        pts = [('Filmed on a real copy', 'No mock-up: the paperback exactly as it arrives at your door.'), ('A pen and a highlighter', 'The board is printed on the page. You write your verdict underneath.'), ('From board to killer', 'One full case, start to finish, in 20 seconds.')]
+        snd = 'Tap for sound'
+    else:
+        kick, title = 'The real book', 'One case, one pen, one door.'
+        pts = [('Filmed on a real copy', 'No mock-up: the paperback exactly as it arrives at your door.'), ('Highlight, then strike out', 'Districts, then streets, then doors, until a single address is left.'), ('Screen-free', 'Everything happens on paper. The video is the only screen involved.')]
+        snd = 'Tap for sound'
+    lis = ''.join('<li><b>%s</b>%s</li>' % (E(a), E(b)) for a, b in pts)
+    return ('<section class="s vid"><div class="wrap"><div class="vidin">'
+            '<div class="vidbox"><video data-src="%s" poster="%s" muted loop playsinline preload="none" width="540" height="960" aria-label="%s"></video>'
+            '<button type="button" class="snd">%s</button></div>'
+            '<div><span class="mono kick">%s</span><h2 class="d">%s</h2><ul class="vpts">%s</ul>%s</div>'
+            '</div></div></section>') % (src, poster, E(title), snd, E(kick), E(title), lis, ('<p class="vnote">%s</p>' % E(note)) if note else '')
 
 
 def cards(items, cls='grid3', numbered=False, extra=''):
@@ -469,6 +510,7 @@ def mate_page(key):
                  ['40 cases', 'Mate in 1 to 3', '4 levels', 'Full solutions', 'Scan to play'],
                  b['asin'], book, 'mate', b['cover'], 'Murder Mate: %s cover' % b['name'], '40 murders inside',
                  'Paperback · printed and shipped by Amazon · <a href="/murder-mate/free-case/">try a free case first</a>', 'en', what=WHAT_EN)
+    body += video_block('mate', 'en')
     body += section(head2('How a case works', 'The board is the crime scene. The black king is the victim.', 'Every case is a real chess position, and every square belongs to a room. The white pieces are the suspects, and all of them had a reason.') + cards(MATE_STEPS, 'grid4', numbered=True), white=True)
     body += section(head2('Inside the book', 'Two pages, one murder.', 'The crime and the board on the left, the suspects, the witnesses and your verdict on the right.') + '<div class="fig"><img src="%s" width="1400" height="866" alt="A Murder Mate case, explained in seven points" loading="lazy"></div>' % b['anatomy'])
     body += section(head2('The story', b['setting'], E(b['blurb'])))
@@ -503,6 +545,7 @@ def mate_series():
     body += hero('Murder Mate · chess murder mysteries', variants, ['4 books', '40 cases each', 'Mate in 1 to 3', 'Each book stands alone'],
                  first['asin'], 'mate-india', 'mate', first['cover'], 'Murder Mate: India cover', 'Start with India: the classic rules.',
                  'Paperback · printed and shipped by Amazon · <a href="/murder-mate/free-case/">try a free case first</a>', 'en', what=WHAT_EN)
+    body += video_block('mate', 'en')
     body += section(head2('How a case works', 'The board is the crime scene. The black king is the victim.') + cards(MATE_STEPS, 'grid4', numbered=True), white=True)
     body += section(head2('The four books', 'Pick a country. Each adds one chess rule.', 'India is the classic. Uzbekistan hides an impostor pawn, Persia an accomplice, the USA a pawn that runs past. The USA is the hardest.') + '<div class="grid4">%s</div>' % vols)
     body += section(head2('Inside the book', 'Two pages, one murder.') + '<div class="fig"><img src="%s" width="1400" height="866" alt="A Murder Mate case, explained in seven points" loading="lazy"></div>' % first['anatomy'], white=True)
@@ -546,6 +589,7 @@ def mate_fr_page(key):
                  ['40 affaires', 'Mat en 1 à 3', '4 niveaux', 'Solutions complètes', 'En français'],
                  b['asin'], book, 'matefr', b['cover'], 'Couverture de Murder Mate : %s' % b['name'], '40 meurtres à résoudre',
                  'Livre broché · imprimé et livré par Amazon', 'fr', bare=True, what=WHAT_FR)
+    body += video_block('mate', 'fr', 'Vidéo tournée avec l\'édition anglaise : l\'édition française a la même mise en page, entièrement en français.')
     body += section(head2('Comment ça marche', 'L\'échiquier est la scène de crime. Le roi noir est la victime.', 'Chaque affaire est une vraie position d\'échecs, et chaque case appartient à une pièce du palais. Les pièces blanches sont les suspects, et tous avaient une raison.') + cards(MATE_STEPS_FR, 'grid4', numbered=True), white=True)
     body += section(head2('Dans le livre', 'Deux pages, une affaire.', 'Le crime et l\'échiquier à gauche, les suspects, les témoins et votre verdict à droite.') + '<div class="fig"><img src="%s" width="970" height="600" alt="Une affaire de Murder Mate expliquée en sept points" loading="lazy"></div>' % b['anatomy'])
     body += section(head2('L\'histoire', b['setting'], E(b['blurb'])))
@@ -575,6 +619,7 @@ def mate_fr_series():
     body += hero('Murder Mate · enquêtes criminelles aux échecs', variants, ['2 livres en français', '40 affaires chacun', 'Mat en 1 à 3', 'Solutions complètes'],
                  first['asin'], 'mate-fr-inde', 'matefr', first['cover'], 'Couverture de Murder Mate : Inde', 'Commencez par l\'Inde : les règles classiques.',
                  'Livres brochés · imprimés et livrés par Amazon', 'fr', bare=True, what=WHAT_FR)
+    body += video_block('mate', 'fr', 'Vidéo tournée avec l\'édition anglaise : l\'édition française a la même mise en page, entièrement en français.')
     body += section(head2('Comment ça marche', 'L\'échiquier est la scène de crime. Le roi noir est la victime.') + cards(MATE_STEPS_FR, 'grid4', numbered=True), white=True)
     body += section(head2('Les deux livres', 'Choisissez votre pays.', 'L\'Inde reprend les règles classiques. En Ouzbékistan, un pion imposteur se cache parmi les gardes.') + '<div class="grid3" style="grid-template-columns:repeat(2,1fr)">%s</div>' % vols)
     body += section(head2('Dans le livre', 'Deux pages, une affaire.') + '<div class="fig"><img src="%s" width="970" height="600" alt="Une affaire de Murder Mate expliquée en sept points" loading="lazy"></div>' % first['anatomy'], white=True)
@@ -621,6 +666,7 @@ def map_page(key):
     body = top('', b['asin'], book, 'en')
     body += hero('Murder Map · %s · deduction puzzle book' % b['city'], variants, b['tags'], b['asin'], book, 'map', b['cover'],
                  'Murder Map: %s cover' % b['city'], 'About 2 hours per case', 'Paperback · printed and shipped by Amazon · no knowledge of %s needed' % b['city'], 'en')
+    body += video_block('map', 'en', '' if key == 'paris' else 'Filmed with Murder Map: Paris. Every city works the same way.')
     body += section(head2('How it works', 'Read. Hatch. Cross out. One door is left.', 'You will know the rules in two minutes. You will need about two hours per case.') + cards(MAP_STEPS, 'grid4', numbered=True), white=True)
     body += section(head2('The real city', 'The real %s, door by door.' % b['city']) + '<div class="fig"><img src="%s" width="1400" height="866" alt="The real map of %s used in the book" loading="lazy"></div>' % (b['real'], b['city']))
     if b['twist']:
