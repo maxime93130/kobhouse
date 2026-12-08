@@ -394,11 +394,11 @@ def video_block(kind, lang, note=''):
     src = '/assets/lp/video-%s.mp4' % kind
     poster = '/assets/lp/video-%s-poster.webp' % kind
     if lang == 'fr':
-        kick, title = 'Murder Mate', 'Le Cluedo des échecs, en action.'
+        kick, title = 'Murder Mate', 'Progressez aux échecs en menant l\'enquête.'
         pts = [('40 meurtres à résoudre', 'Du mat en un à 1800 Elo : des heures de jeu, une affaire à la fois.'), ('Pas besoin d\'échiquier', 'Chaque affaire s\'ouvre sur votre téléphone grâce à un QR code, ou se joue sur un vrai plateau.'), ('Le cadeau idéal', 'Pour le joueur d\'échecs qui a déjà tous les livres : une histoire, des suspects et un témoin qui ment.')]
         snd = 'Activer le son'
     elif kind == 'mate':
-        kick, title = 'Murder Mate', 'The Cluedo of chess, in action.'
+        kick, title = 'Murder Mate', 'Get better at chess while you solve murders.'
         pts = [('40 murders to solve', 'From mate in one to 1800+. Hours of play, one case at a time.'), ('No board needed', 'Every case opens on your phone with a QR code, or play it on a real set.'), ('The perfect chess gift', 'Not another tactics manual: a story, suspects and one lying witness.')]
         snd = 'Tap for sound'
     else:
