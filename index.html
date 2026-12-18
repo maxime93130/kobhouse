@@ -246,20 +246,33 @@ footer a{color:#fff}
 .atlascard b{font-family:'Atlas Display',sans-serif;text-transform:none;font-size:34px}
 .atlascard>span:not(.mono):not(.atl-sw):not(.atl-new){font-family:'DM Sans',sans-serif}
 .atl-sw{display:flex;height:12px;margin-top:6px}.atl-sw i{flex:1}
-.atl-new{position:absolute;right:14px;top:-14px;font-family:'Space Mono',monospace;font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#D8261C;border:3px solid #D8261C;background:#F6EEDC;padding:6px 9px;transform:rotate(5deg)}
-.atlband{background:#F6EEDC;border-top:4px solid #000;border-bottom:4px solid #000;padding:0}
-.atlband .wrap{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;padding-top:56px}
-.atlband .wrap>div:first-child{padding-bottom:56px}
-.atlband h2{font-family:'Atlas Display',sans-serif;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;margin:12px 0 0;text-transform:none}
-.atl-prom{font-family:'Atlas Display',sans-serif;font-size:30px;color:#E4572E;margin:10px 0 0}
-.atlband .lead{font-family:'DM Sans',sans-serif}
-.atl-btn{margin-top:26px}
-.atl-strip{display:flex;align-items:flex-end;gap:2px;height:300px}
-.atl-strip .mini{height:100%;display:block;transition:transform .4s cubic-bezier(.22,.8,.18,1)}
-.atl-strip .mini img{height:100%;width:auto}
-.atl-strip .mini:hover{transform:translateY(-12px)}
-@media(max-width:900px){.atlband .wrap{grid-template-columns:1fr}.atlband .wrap>div:first-child{padding-bottom:0}.atl-strip{height:220px;padding-bottom:0}}
-@media(prefers-reduced-motion:reduce){.atl-strip .mini{transition:none}}
+.atl-new{position:absolute;right:14px;top:-14px;font-family:'Space Mono',monospace;font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#A81C2C;border:3px solid #A81C2C;background:#F6EEDC;padding:6px 9px;transform:rotate(5deg)}
+.atlhome{background:#1E2A78;color:#F6EEDC;border-top:4px solid #000;border-bottom:4px solid #000;padding:72px 0 80px}
+.atlh-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.atlh-k{font-family:'Space Mono',monospace;font-size:14px;letter-spacing:.06em;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.atlh-new{background:#E4572E;color:#1C1A17;font-weight:700;padding:5px 10px;border:3px solid #000}
+.atlhome h2{font-family:'Atlas Display',sans-serif;font-weight:400;text-transform:none;font-size:clamp(52px,7.4vw,108px);line-height:.95;margin:18px 0 0;letter-spacing:-.01em}
+.atlh-prom{font-family:'Atlas Display',sans-serif;font-size:clamp(28px,3vw,40px);color:#F4C542;margin:12px 0 0}
+.atlh-lead{color:#E9E0CC;font-family:'DM Sans',sans-serif;font-size:19px;line-height:1.55;max-width:34em;margin:22px 0 0}
+.atlh-pts{list-style:none;padding:0;margin:22px 0 0;font-family:'DM Sans',sans-serif;font-size:17px}
+.atlh-pts li{display:flex;align-items:center;gap:12px;margin:8px 0}.atlh-pts .ic{width:26px;height:26px;flex:none}
+.atlh-buy{display:flex;flex-wrap:wrap;align-items:center;gap:18px 22px;margin-top:30px}
+.atlh-btn{display:inline-block;background:#F4C542;color:#1C1A17;border:3px solid #000;text-decoration:none;font-family:'Space Mono',monospace;font-weight:700;font-size:17px;padding:18px 26px;box-shadow:7px 7px 0 #000;transition:transform .2s cubic-bezier(.22,.8,.18,1),box-shadow .2s cubic-bezier(.22,.8,.18,1)}
+.atlh-btn:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 #000}.atlh-btn:active{transform:translate(3px,3px);box-shadow:3px 3px 0 #000}
+.atlh-price{display:flex;flex-direction:column;font-family:'DM Sans',sans-serif;font-size:14px}.atlh-price b{font-family:'Atlas Display',sans-serif;font-weight:400;font-size:32px;line-height:1}
+.atlh-more{font-family:'DM Sans',sans-serif;font-size:16px;margin:22px 0 0}.atlh-more a{color:#F6EEDC;font-weight:700;text-underline-offset:4px}
+.atlh-hero{position:relative;display:block;border:4px solid #000;box-shadow:12px 12px 0 #F4C542;overflow:hidden}
+.atlh-hero img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .6s cubic-bezier(.22,.8,.18,1)}
+.atlh-hero:hover img{transform:scale(1.03)}
+.atlh-stk{position:absolute;top:22px;right:22px;background:#F4C542;color:#1C1A17;border:3px solid #000;font-family:'Atlas Display',sans-serif;font-size:24px;line-height:1.05;text-align:center;padding:12px 14px;transform:rotate(6deg)}
+.atlh-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:64px}
+.atlh-tiles a{box-shadow:8px 8px 0 #000;position:relative;display:flex;flex-direction:column;border:4px solid #000;overflow:hidden;color:#1C1A17;text-decoration:none;background:#fff}
+.atlh-tiles img{display:block;width:100%;height:380px;object-fit:cover;transition:transform .6s cubic-bezier(.22,.8,.18,1)}
+.atlh-tiles a:hover img{transform:scale(1.04)}
+.atlh-tiles span{display:block;flex:1;padding:14px 16px;font-family:'Atlas Display',sans-serif;font-size:22px;border-top:4px solid #000;background:#F6EEDC}
+@media(max-width:900px){.atlhome{padding:48px 0 56px}.atlh-top{grid-template-columns:1fr;gap:36px}.atlh-hero{max-width:520px;box-shadow:8px 8px 0 #F4C542}
+.atlh-tiles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-top:40px;padding-bottom:8px}.atlh-tiles a{flex:0 0 78%;scroll-snap-align:start}.atlh-tiles img{height:260px}}
+@media(prefers-reduced-motion:reduce){.atlh-btn,.atlh-hero img,.atlh-tiles img{transition:none}}
 </style>
 </head>
 <body>
@@ -278,6 +291,37 @@ footer a{color:#fff}
   </div>
   <div class="fan"><img src="/assets/paris/cover-sm.png" width="400" height="600" alt="Murder Map: Paris cover"><img src="/assets/newyork/cover-sm.png" width="400" height="600" alt="Murder Map: New York cover"><img src="/assets/murdermate/covers/india-sm.png" width="400" height="600" alt="Murder Mate: India cover"></div>
 </div></section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-lemon" viewBox="0 0 200 200"><path d="M38 112 C38 72 78 52 108 56 C148 60 172 90 168 118 C164 150 130 170 96 166 C62 162 38 144 38 112 Z M146 64 C154 40 178 30 194 34 C186 54 168 66 146 64 Z" fill-rule="evenodd" fill="currentColor"/></symbol><symbol id="i-cypress" viewBox="0 0 200 200"><path d="M100 14 C134 60 146 120 120 176 L112 196 L88 196 L80 176 C54 120 66 60 100 14 Z" fill-rule="evenodd" fill="currentColor"/></symbol><symbol id="i-crown" viewBox="0 0 200 200"><path d="M28 158 L36 66 L72 108 L100 44 L128 108 L164 66 L172 158 Z" fill-rule="evenodd" fill="currentColor"/></symbol><symbol id="i-sun" viewBox="0 0 200 200"><path d="M100.0 26.0 Q123.1 -1.4 132.1 33.3 Q164.8 18.7 157.9 53.9 Q193.7 54.9 172.1 83.5 Q204.0 100.0 172.1 116.5 Q193.7 145.1 157.9 146.1 Q164.8 181.3 132.1 166.7 Q123.1 201.4 100.0 174.0 Q76.9 201.4 67.9 166.7 Q35.2 181.3 42.1 146.1 Q6.3 145.1 27.9 116.5 Q-4.0 100.0 27.9 83.5 Q6.3 54.9 42.1 53.9 Q35.2 18.7 67.9 33.3 Q76.9 -1.4 100.0 26.0 Z" fill-rule="evenodd" fill="currentColor"/></symbol><symbol id="i-sparkle" viewBox="0 0 200 200"><path d="M100.0 6.0 L115.6 84.4 L194.0 100.0 L115.6 115.6 L100.0 194.0 L84.4 115.6 L6.0 100.0 L84.4 84.4 Z" fill-rule="evenodd" fill="currentColor"/></symbol><symbol id="i-flower" viewBox="0 0 200 200"><path d="M100.0 72.0 Q159.0 -2.2 124.2 86.0 Q218.0 100.0 124.2 114.0 Q159.0 202.2 100.0 128.0 Q41.0 202.2 75.8 114.0 Q-18.0 100.0 75.8 86.0 Q41.0 -2.2 100.0 72.0 Z" fill-rule="evenodd" fill="currentColor"/></symbol><symbol id="i-rook" viewBox="0 0 200 200"><path d="M58 186 L142 186 L142 170 L130 164 L124 98 L138 88 L138 46 L120 46 L120 60 L109 60 L109 46 L91 46 L91 60 L80 60 L80 46 L62 46 L62 88 L76 98 L70 164 L58 170 Z" fill-rule="evenodd" fill="currentColor"/></symbol><symbol id="i-wave" viewBox="0 0 200 200"><path d="M6 104 C36 74 70 74 100 104 C130 134 164 134 194 104 L194 146 C164 176 130 176 100 146 C70 116 36 116 6 146 Z M6 44 C36 14 70 14 100 44 C130 74 164 74 194 44 L194 74 C164 104 130 104 100 74 C70 44 36 44 6 74 Z" fill-rule="evenodd" fill="currentColor"/></symbol><symbol id="i-moon" viewBox="0 0 200 200"><path d="M126 24 A80 80 0 1 0 178 150 A62 62 0 1 1 126 24 Z" fill-rule="evenodd" fill="currentColor"/></symbol><symbol id="i-pawn" viewBox="0 0 200 200"><path d="M74 52 A26 26 0 1 0 126 52 A26 26 0 1 0 74 52 Z M74 90 L126 90 L116 106 L124 150 L146 170 L146 186 L54 186 L54 170 L76 150 L84 106 Z" fill-rule="evenodd" fill="currentColor"/></symbol><symbol id="i-thistle" viewBox="0 0 200 200"><path d="M100.0 8.0 L117.9 44.8 L154.1 25.6 L146.9 65.9 L187.5 71.6 L158.0 100.0 L187.5 128.4 L146.9 134.1 L154.1 174.4 L117.9 155.2 L100.0 192.0 L82.1 155.2 L45.9 174.4 L53.1 134.1 L12.5 128.4 L42.0 100.0 L12.5 71.6 L53.1 65.9 L45.9 25.6 L82.1 44.8 Z" fill-rule="evenodd" fill="currentColor"/></symbol><symbol id="i-vienna" viewBox="0 0 200 200"><path d="M100.0 50.0 Q142.9 -3.5 135.4 64.6 Q203.5 57.1 150.0 100.0 Q203.5 142.9 135.4 135.4 Q142.9 203.5 100.0 150.0 Q57.1 203.5 64.6 135.4 Q-3.5 142.9 50.0 100.0 Q-3.5 57.1 64.6 64.6 Q57.1 -3.5 100.0 50.0 Z" fill-rule="evenodd" fill="currentColor"/></symbol><symbol id="i-shield" viewBox="0 0 200 200"><path d="M100 16 L172 40 L172 100 C172 146 140 174 100 190 C60 174 28 146 28 100 L28 40 Z M100 40 L100 166 C128 152 150 132 150 100 L150 56 Z" fill-rule="evenodd" fill="currentColor"/></symbol><symbol id="i-rooster" viewBox="0 0 200 200"><path d="M178 72 L160 64 L160 56 L154 58 L154 44 L146 54 L142 40 L136 54 L132 52 C128 62 130 76 134 88 C122 96 108 98 96 96 C90 76 76 50 56 32 C64 54 70 70 76 84 C64 74 48 64 30 60 C44 74 56 88 66 98 C54 100 40 104 28 112 C42 134 66 152 96 156 L98 180 L86 180 L86 188 L108 188 L108 158 C138 156 162 140 164 116 C166 104 162 96 156 90 L162 86 L158 80 L166 78 Z" fill-rule="evenodd" fill="currentColor"/></symbol><symbol id="i-elephant" viewBox="0 0 200 200"><path d="M34 158 L34 104 C34 74 60 58 94 58 L120 58 C140 44 168 52 174 80 C178 98 172 116 168 128 L168 160 C168 168 176 170 182 164 L188 170 C178 184 156 180 156 162 L156 134 L148 134 L148 178 L128 178 L128 142 L88 142 L88 178 L68 178 L68 142 C56 144 48 150 44 160 Z M118 70 C140 62 156 78 152 100 C150 114 136 120 124 112 C128 98 126 84 118 70 Z" fill-rule="evenodd" fill="currentColor"/></symbol><symbol id="i-staunton" viewBox="0 0 200 200"><path d="M58 188 L152 188 L152 172 L140 166 C140 142 148 124 152 102 C156 72 142 44 114 32 L108 18 L98 32 C78 38 62 56 52 78 L40 98 C38 108 44 114 52 112 L64 104 C70 106 78 104 84 98 C92 108 90 120 80 132 C70 144 66 156 70 166 L58 172 Z M92 52 C98 50 104 54 102 60 C100 66 92 66 90 60 C89 56 90 53 92 52 Z" fill-rule="evenodd" fill="currentColor"/></symbol><symbol id="i-coffee" viewBox="0 0 200 200"><path d="M42 80 L146 80 L138 140 C134 158 118 166 94 166 C70 166 54 158 50 140 Z M148 96 C174 92 182 120 162 134 L150 138 L150 124 L156 120 C164 114 162 104 150 106 Z M22 172 L178 172 C172 184 150 190 100 190 C50 190 28 184 22 172 Z M78 68 C68 56 88 48 78 30 C94 40 86 54 92 68 Z M108 68 C98 56 118 48 108 30 C124 40 116 54 122 68 Z" fill-rule="evenodd" fill="currentColor"/></symbol></svg><section id="opening-atlas" class="atlhome" aria-labelledby="atlh-t"><div class="wrap">
+  <div class="atlh-top">
+    <div class="atlh-txt">
+      <p class="atlh-k"><span class="atlh-new">New collection</span> 12 volumes · N° 01 out now</p>
+      <h2 id="atlh-t">The Opening Atlas</h2>
+      <p class="atlh-prom">One opening, one book.</p>
+      <p class="atlh-lead">Chess books made to be displayed. Each volume is one opening, with its own colours, its own symbol and its own story, and one system you can play tonight. The opening you play says who you are: put it on the shelf.</p>
+      <ul class="atlh-pts">
+        <li><svg class="ic" aria-hidden="true" style="color:#F4C542"><use href="#i-lemon"/></svg>A matte illustrated hardcover, 96 pages</li>
+        <li><svg class="ic" aria-hidden="true" style="color:#9FDCC0"><use href="#i-cypress"/></svg>Twelve openings, twelve colours, twelve symbols</li>
+        <li><svg class="ic" aria-hidden="true" style="color:#F2A7C3"><use href="#i-crown"/></svg>Line up all twelve and the spines draw a king</li>
+      </ul>
+      <div class="atlh-buy">
+        <a class="atlh-btn" data-atl-asin="B0HWK72MCD" href="https://www.amazon.com/dp/B0HWK72MCD" target="_blank" rel="noopener">Buy N° 01 on <span class="mk">Amazon</span></a>
+        <span class="atlh-price"><b data-atl-price></b><span>N° 01 Sicilian Defence, hardcover</span></span>
+      </div>
+      <p class="atlh-more"><a href="/opening-atlas/#you">Which opening are you?</a> · <a href="/opening-atlas/">See the 12 volumes</a></p>
+    </div>
+    <a class="atlh-hero" href="/opening-atlas/sicilian-defence/"><img src="/assets/atlas/r-duo.webp" width="1080" height="1350" alt="The Opening Atlas N° 01 Sicilian Defence and N° 02 Italian Game standing next to a white king" loading="lazy"><span class="atlh-stk">N° 01<br>Out now</span></a>
+  </div>
+  <div class="atlh-tiles">
+    <a href="/opening-atlas/"><img src="/assets/atlas/r-crown-sm.webp" width="540" height="675" alt="The twelve spines of The Opening Atlas lined up, drawing the crown of a king" loading="lazy"><span>Twelve spines, one king.</span></a>
+    <a href="/opening-atlas/sicilian-defence/"><img src="/assets/atlas/spread01.webp" width="1600" height="1150" alt="Inside N° 01: the story of the Sicilian and its first moves" loading="lazy"><span>Inside: the story, the moves, the traps.</span></a>
+    <a href="/opening-atlas/"><img src="/assets/atlas/r-desk-sm.webp" width="540" height="675" alt="N° 01 and N° 02 on a coral desk next to a plant and a white king" loading="lazy"><span>Made to be displayed.</span></a>
+  </div>
+</div></section>
+<script>(function(){var P={"amazon.com": "$24.99", "amazon.co.uk": "£19.99", "amazon.de": "€22.99", "amazon.fr": "€22.99", "amazon.es": "€22.99", "amazon.it": "€22.99", "amazon.nl": "€22.99"},OK=["amazon.com", "amazon.co.uk", "amazon.de", "amazon.fr", "amazon.es", "amazon.it", "amazon.nl"],MK={fr:"amazon.fr",de:"amazon.de",it:"amazon.it",es:"amazon.es",nl:"amazon.nl"};
+var l=(navigator.language||"en").toLowerCase(),m=(l==="en-gb"||l==="en-ie")?"amazon.co.uk":(MK[l.split("-")[0]]||"amazon.com");if(OK.indexOf(m)<0)m="amazon.com";
+document.querySelectorAll("[data-atl-asin]").forEach(function(a){a.href="https://www."+m+"/dp/"+a.getAttribute("data-atl-asin");var s=a.querySelector(".mk");if(s)s.textContent=m.replace("amazon","Amazon");});
+document.querySelectorAll("[data-atl-price]").forEach(function(s){s.textContent=P[m]||"";});})();</script>
 
 <div id="murder-mate" class="colband" style="--c:#0F7B5F;--a:#CDB8F5"><div class="wrap">
   <span class="mono">Four books · India, Uzbekistan, Persia, USA</span>
@@ -366,17 +410,6 @@ footer a{color:#fff}
 <div class="twist"><span class="tag inv">New York</span><h3>Count the blocks</h3><p>Manhattan on a lettered grid, avenues straight up the page. Witnesses tell you how far they walked, up, down or across, never diagonally.</p></div></div>
 </div></section>
 
-
-<section id="opening-atlas" class="atlband"><div class="wrap">
-  <div>
-    <span class="mono">New · 12 volumes · N° 01 out now</span>
-    <h2>The Opening Atlas</h2>
-    <p class="atl-prom">One opening, one book.</p>
-    <p class="lead">Small hardcover books about the chess openings that shaped the game: the story behind the name, one system to play tonight, the traps and the legendary games. Line up all twelve and the spines draw a king.</p>
-    <a class="btn atl-btn" href="/opening-atlas/">See the collection</a>
-  </div>
-  <a class="atl-strip" href="/opening-atlas/" aria-label="The Opening Atlas: see the twelve volumes"><span class="mini"><img src="/assets/atlas/spine01.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine02.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine03.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine04.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine05.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine06.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine07.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine08.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine09.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine10.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine11.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine12.webp" width="80" height="1920" alt="" loading="lazy"></span></a>
-</div></section>
 
 <section id="about" class="tint"><div class="wrap about">
   <div><div class="logo biglogo" style="pointer-events:none"><span class="k">K<svg viewBox="0 0 120 100" aria-hidden="true"><g fill="currentColor"><circle cx="34" cy="26" r="22"/><circle cx="86" cy="26" r="22"/><path d="M6 46 Q60 14 114 46 L114 66 Q114 96 60 96 Q6 96 6 66 Z"/></g><g fill="#fff"><circle cx="34" cy="26" r="11"/><circle cx="86" cy="26" r="11"/></g><g fill="currentColor"><circle cx="38" cy="28" r="6"/><circle cx="90" cy="28" r="6"/></g><path d="M28 70 Q60 92 92 70" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></svg>B</span><span class="h">HOUSE</span></div></div>

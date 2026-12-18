@@ -1055,7 +1055,7 @@ def _mm(html):
 exec(open(D + '/_atlas.txt').read())
 def _hub_with_atlas(h):
     for a, b in (('</div>\n    <div class="freecase">', ATLAS_HUB_CARD + '</div>\n    <div class="freecase">'),
-                 ('<section id="about"', ATLAS_HUB_BAND + '\n\n<section id="about"'),
+                 ('<div id="murder-mate" class="colband"', ATLAS_HUB_BAND + '\n\n<div id="murder-mate" class="colband"'),
                  ('<a href="/tokyo/">Tokyo</a></div>', '<a href="/tokyo/">Tokyo</a><a href="/opening-atlas/">The Opening Atlas</a></div>'),
                  ('</style>', '</style>' + ATLAS_HUB_CSS)):
         assert a in h, a
