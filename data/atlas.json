@@ -111,7 +111,22 @@
      "In 1617 he published Il gioco de gli scacchi (The Game of Chess), in eight books. It was the first book ever printed in Militello, made at the request of his patron, Francesco Branciforte. Among its openings: Black meeting 1.e4 with the c-pawn. The Sicilian was in print, written by a Sicilian, in Sicily."
     ]
    },
-   "kdp_subtitle": "An Illustrated Chess Opening Book for Beginners: The Story, the Moves, the Traps and the Legendary Games of the Sicilian Defense"
+   "kdp_subtitle": "An Illustrated Chess Opening Book for Beginners: The Story, the Moves, the Traps and the Legendary Games of the Sicilian Defense",
+   "shape": "lemon",
+   "gallery": [
+    [
+     "r-cover",
+     "The cover of N° 01 Sicilian Defence, close up"
+    ],
+    [
+     "r-edges",
+     "The spines of N° 01 and N° 02 stacked, with a white pawn on top"
+    ],
+    [
+     "r-duo",
+     "N° 01 Sicilian Defence and N° 02 Italian Game standing side by side next to a white king"
+    ]
+   ]
   },
   {
    "num": "02",
@@ -198,7 +213,22 @@
      "His favourite plan with White was simple: bishop to c4, pawn to c3, then smash the centre with d4. His games are short, cruel and full of traps."
     ]
    },
-   "kdp_subtitle": "An Illustrated Chess Opening Book for Beginners: The Story, the Moves, the Traps and the Legendary Games of the Giuoco Piano"
+   "kdp_subtitle": "An Illustrated Chess Opening Book for Beginners: The Story, the Moves, the Traps and the Legendary Games of the Giuoco Piano",
+   "shape": "cypress",
+   "gallery": [
+    [
+     "r-duo",
+     "N° 02 Italian Game and N° 01 Sicilian Defence standing side by side next to a white king"
+    ],
+    [
+     "r-edges",
+     "The spines of N° 01 and N° 02 stacked, with a white pawn on top"
+    ],
+    [
+     "r-desk",
+     "N° 01 and N° 02 lying on a coral desk next to a plant and a white king"
+    ]
+   ]
   },
   {
    "num": "03",
@@ -211,7 +241,8 @@
    "fg": "#F6EEDC",
    "ac": "#F4C542",
    "blurb": "White offers a pawn on move two. It is already in a chess manuscript written around 1500.",
-   "status": "soon"
+   "status": "soon",
+   "shape": "crown"
   },
   {
    "num": "04",
@@ -224,7 +255,8 @@
    "fg": "#D7322B",
    "ac": "#E4572E",
    "blurb": "Also called the Ruy Lopez, after the Spanish priest who wrote about it in 1561. Players still call its long squeeze the Spanish torture.",
-   "status": "soon"
+   "status": "soon",
+   "shape": "sun"
   },
   {
    "num": "05",
@@ -237,7 +269,8 @@
    "fg": "#1E2A78",
    "ac": "#F6EEDC",
    "blurb": "Named after Horatio Caro and Marcus Kann, who analysed it in the 1880s. Solid, patient, and very hard to break.",
-   "status": "soon"
+   "status": "soon",
+   "shape": "shield"
   },
   {
    "num": "06",
@@ -250,7 +283,8 @@
    "fg": "#F2A7C3",
    "ac": "#F4C542",
    "blurb": "It takes its name from a correspondence match between Paris and London in 1834, where the Paris players chose it.",
-   "status": "soon"
+   "status": "soon",
+   "shape": "rooster"
   },
   {
    "num": "07",
@@ -263,7 +297,8 @@
    "fg": "#F7C1B8",
    "ac": "#EE6A5B",
    "blurb": "Named after the London tournament of 1922. A century later, it is the system of choice for players who want a plan from move one.",
-   "status": "soon"
+   "status": "soon",
+   "shape": "rook"
   },
   {
    "num": "08",
@@ -276,7 +311,8 @@
    "fg": "#1E2A78",
    "ac": "#2B50C8",
    "blurb": "Black hits the centre on move one. It appears in one of the oldest recorded games of chess, played in the fifteenth century.",
-   "status": "soon"
+   "status": "soon",
+   "shape": "wave"
   },
   {
    "num": "09",
@@ -289,7 +325,8 @@
    "fg": "#F6EEDC",
    "ac": "#F4C542",
    "blurb": "Black lets White take the centre, then attacks it. A favourite weapon of Bobby Fischer and Garry Kasparov.",
-   "status": "soon"
+   "status": "soon",
+   "shape": "elephant"
   },
   {
    "num": "10",
@@ -302,7 +339,8 @@
    "fg": "#F4C542",
    "ac": "#F2A7C3",
    "blurb": "Named after Howard Staunton, the English champion who played it in his famous 1843 match against Saint-Amant.",
-   "status": "soon"
+   "status": "soon",
+   "shape": "staunton"
   },
   {
    "num": "11",
@@ -315,7 +353,8 @@
    "fg": "#3E7B4F",
    "ac": "#D7322B",
    "blurb": "Named after a correspondence match between Edinburgh and London in the 1820s. Kasparov brought it back to the top in 1990.",
-   "status": "soon"
+   "status": "soon",
+   "shape": "thistle"
   },
   {
    "num": "12",
@@ -328,7 +367,8 @@
    "fg": "#F6EEDC",
    "ac": "#F2A7C3",
    "blurb": "White develops the queen's knight before the king's knight. Viennese players made it popular in the nineteenth century.",
-   "status": "soon"
+   "status": "soon",
+   "shape": "coffee"
   }
  ]
 }

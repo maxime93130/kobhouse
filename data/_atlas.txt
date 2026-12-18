@@ -217,14 +217,14 @@ document.querySelectorAll("[data-price]").forEach(function(s){s.textContent=PRIC
 SHELF_JS = """
 (function(){
 var T=%s,shelf=document.getElementById("shelf");if(!shelf)return;
-var sps=[].slice.call(shelf.querySelectorAll(".sp")),cur=-1,img=document.getElementById("stImg"),meta=document.getElementById("stMeta"),nm=document.getElementById("stName"),line=document.getElementById("stLine");
+var sps=[].slice.call(shelf.querySelectorAll(".sp")),cur=-1,img=document.getElementById("stImg"),meta=document.getElementById("stMeta"),nm=document.getElementById("stNm"),nmw=document.getElementById("stName"),ic=document.getElementById("stIc"),line=document.getElementById("stLine");
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,warm=false;
 function warmup(){if(warm)return;warm=true;T.forEach(function(t){var i=new Image();i.src="/assets/atlas/cover"+t.n+".webp";});}
 function show(t){img.src="/assets/atlas/cover"+t.n+".webp";img.alt="The Opening Atlas N° "+t.n+", "+t.f+", cover";}
 function pick(i){
   if(i===cur||i<0)return;cur=i;var t=T[i];
   sps.forEach(function(b,k){b.setAttribute("aria-pressed",k===i?"true":"false");});
-  meta.textContent="N° "+t.n+" · "+t.p;nm.textContent=t.f;nm.style.color=t.c;
+  meta.textContent="N° "+t.n+" · "+t.p;nm.textContent=t.f;nmw.style.color=t.c;ic.setAttribute("href","#i-"+t.s);
   line.innerHTML=t.u?'<span class="chip out">Out now</span><a class="lnk" href="'+t.u+'">See the book</a>':'<span class="chip">Coming soon</span>';
   if(reduce||!img.complete){show(t);return;}
   img.classList.add("leave");
@@ -239,7 +239,7 @@ shelf.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="A
 if(matchMedia("(hover:none)").matches){var h=document.getElementById("hint");if(h)h.textContent="Tap or slide along the shelf to pull out a book. Twelve spines, one king.";}
 pick(0);
 })();
-""" % json.dumps([dict(n=t['num'], f=t['full'], p=t['place'], c=t['oc'], u=t['url'] if t['status'] == 'out' else '') for t in AT], ensure_ascii=False)
+""" % json.dumps([dict(n=t['num'], f=t['full'], p=t['place'], c=t['oc'], s=t['shape'], u=t['url'] if t['status'] == 'out' else '') for t in AT], ensure_ascii=False)
 
 def atlas_shell(title, desc, url, og, body, jsonld, js=''):
     nav = ''.join('<li><a href="%s"%s>%s</a></li>' % (h, ' class="on"' if on else '', t) for h, t, on in ATLAS_NAV)
@@ -269,13 +269,14 @@ def atlas_shell(title, desc, url, og, body, jsonld, js=''):
 %(ld)s
 </head>
 <body>
+%(sprite)s
 <header><div class="wrap"><nav>%(logo)s<ul>%(nav)s</ul></nav></div></header>
 <main>%(body)s</main>
 <footer><div class="wrap"><div>© 2026 Kob House · The Opening Atlas</div><div><a href="/legal.html">Legal notice</a> · <a href="mailto:contact@kobhouse.com">contact@kobhouse.com</a></div></div></footer>
 <script>%(js)s</script>
 </body>
 </html>
-''' % dict(t=_E(title), d=_E(desc), og=og, u=url, css=ATLAS_CSS, ld=ld, logo=LOGO, nav=nav, body=body, js=ATLAS_JS + js)
+''' % dict(t=_E(title), d=_E(desc), og=og, u=url, css=ATLAS_CSS, ld=ld, logo=LOGO, nav=nav, body=body, js=ATLAS_JS + js, sprite=ICON_SPRITE)
 
 def _chip(t):
     return '<span class="chip out">Out now</span>' if t['status'] == 'out' else '<span class="chip">Coming soon</span>'
@@ -316,6 +317,139 @@ FAQ = [
  ('When is the next volume out?', 'There is no date yet. We announce a volume when it is printed and checked, never before.'),
 ]
 
+# ---- iconography: the cut-paper symbols of the covers (paths taken from coll.dc.html) ----
+SHAPES = json.load(open(D + '/atlas_shapes.json'))
+ICON_SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">%s</svg>' % ''.join(
+    '<symbol id="i-%s" viewBox="0 0 200 200"><path d="%s" fill-rule="evenodd" fill="currentColor"/></symbol>' % (k, v) for k, v in SHAPES.items())
+def _ic(name, cls='ic', color=None):
+    return '<svg class="%s" aria-hidden="true"%s><use href="#i-%s"/></svg>' % (cls, (' style="color:%s"' % color) if color else '', name)
+for t in AT:
+    # body text on the volume colour: ink or cream, whichever passes AA (4.5:1)
+    t['txt'] = A_INK if _cr(A_INK, t['bg']) >= _cr(A_CREAM, t['bg']) else A_CREAM
+    t['acx'] = t['ac'] if _cr(t['ac'], A_INK) >= 4.5 else A_CREAM
+
+ATLAS_CSS += """
+/* ===== v2 (18/12): colour blocks, frames, icons ===== */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.12em;flex:none}
+.sec-k{display:inline-flex;align-items:center;gap:10px;font:500 13px/1 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;margin:0 0 18px}
+.sec-k .ic{font-size:26px}
+.frame{border:4px solid var(--ink);box-shadow:10px 10px 0 var(--sh,var(--ink))}
+.ink{background:var(--ink);color:var(--paper)}
+.ink .lead,.ink .muted{color:#E9E0CC}
+/* hero spacing */
+.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:40px}
+.shelfwrap{grid-template-columns:auto minmax(190px,236px);gap:56px}
+.shelf{--sw:22px}
+.stage{max-width:none}
+.stage .cv img{border:3px solid #000}
+.fbook .muted{color:var(--soft)}
+.st-name{display:flex;align-items:center;gap:10px}
+.st-name .ic{font-size:30px}
+/* on the shelf now, on ink */
+#out .feat{gap:40px}
+.fbook{background:var(--paper);color:var(--ink);border:4px solid #000;box-shadow:12px 12px 0 var(--bg);padding:22px;grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}
+.fbook .plate{position:relative;aspect-ratio:auto;padding:10% 12%}
+.badge{position:absolute;top:-16px;left:-16px;width:58px;height:58px;border:3px solid #000;background:var(--paper);display:flex;align-items:center;justify-content:center;font-size:34px}
+.fb-meta .side{background:var(--ink);color:var(--paper);padding:5px 8px}
+.ink .mk-row a{color:var(--ink)}
+/* statement band */
+.statement{background:#E4572E;color:var(--ink);padding:0!important;border-top:4px solid #000;border-bottom:4px solid #000}
+.statement .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:72px;padding-bottom:72px}
+.statement h2{font-size:clamp(44px,6vw,92px);line-height:.95}
+.statement p{font-size:19px;max-width:30em;margin:22px 0 0}
+.statement .ph{border:4px solid #000;box-shadow:12px 12px 0 #1C1A17;background:#000}
+.statement .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.statement .icons{display:flex;gap:10px;margin-top:28px;font-size:30px;flex-wrap:wrap}
+.statement .icons span{width:48px;height:48px;border:3px solid #000;display:flex;align-items:center;justify-content:center}
+/* grid of 12: framed cards */
+.grid{gap:48px 28px}
+.tome{border:4px solid #000;box-shadow:8px 8px 0 var(--bg);background:#FFFBF2;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.tome:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--bg)}
+.t-field{border-bottom:4px solid #000;position:relative}
+.t-body{padding:16px 16px 18px;flex:1;display:flex;flex-direction:column}
+.t-body .chip{align-self:flex-start;margin-top:auto}
+.t-num{font:500 12px/1 'DM Mono',monospace;background:var(--ink);color:var(--paper);padding:5px 7px}
+.t-ic{position:absolute;right:10px;bottom:-22px;width:44px;height:44px;border:3px solid #000;background:#FFFBF2;display:flex;align-items:center;justify-content:center;font-size:28px}
+.t-meta{align-items:center}
+/* inside, on night blue */
+.inside{background:#1E2A78;color:var(--paper)}
+.inside .lead{color:#E9E0CC}
+.inside .spread{border:4px solid #000;box-shadow:12px 12px 0 #F4C542}
+.inside .cap{color:#C9CFEA}
+.parts{border-top-color:rgba(246,238,220,.25)}
+.parts li{border-bottom-color:rgba(246,238,220,.25);grid-template-columns:44px 150px 1fr;align-items:center}
+.parts .ic{font-size:30px;color:#F4C542}
+.inside .chip{border-color:var(--paper)}
+/* gift + photos, on yellow */
+.gift{background:#F4C542}
+.gift .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px}
+.gift .photos figure{margin:0;border:4px solid #000;box-shadow:8px 8px 0 #1C1A17;background:#000}
+.gift .photos img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.gift .cols>div{background:var(--paper);border:4px solid #000;padding:22px}
+.gift .cols .ic{font-size:44px}
+.gift h3{margin-top:12px}
+/* faq */
+summary{align-items:center}
+summary .ic{font-size:24px;margin-right:12px}
+summary span{flex:1}
+/* final, on orange */
+.final.hot{background:#E4572E}
+.final.hot .btn{box-shadow:6px 6px 0 #F6EEDC}
+/* volume page */
+.vh{background:var(--bg);color:var(--txt);border-bottom:4px solid #000;position:relative;overflow:hidden}
+.vh .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.vh h1{color:var(--big);font-size:clamp(48px,6.4vw,88px)}
+.vh .crumb a,.vh .lnk{color:inherit}
+.vh .tagline{font-size:30px}
+.vh .chip{border-color:currentColor}
+.vh .muted{color:inherit}
+.vh .btn{background:#1C1A17;color:#F6EEDC;box-shadow:7px 7px 0 var(--acx)}
+.vh .mk-row a{color:inherit}
+.vcover{position:relative;max-width:440px;justify-self:center;width:100%}
+.vcover img{position:relative;border:4px solid #000;box-shadow:16px 16px 0 #1C1A17;z-index:1}
+.vcover .bigic{position:absolute;right:-90px;top:-70px;font-size:260px;color:var(--acx);opacity:.9;z-index:0}
+.vnum{display:inline-flex;align-items:center;gap:10px;font:500 13px/1 'DM Mono',monospace;letter-spacing:.08em;border:2px solid currentColor;padding:7px 10px;margin-bottom:18px}
+.vnum .ic{font-size:20px}
+.quote{background:var(--ink);color:var(--paper)}
+.quote .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center}
+.quote .ic{font-size:140px;color:var(--acx)}
+.quote .backq{color:var(--paper);max-width:28ch}
+.quote .backq-src{color:#C9C0AE}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.gal figure{margin:0;border:4px solid #000;box-shadow:8px 8px 0 var(--bg)}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.vspread .spread{border:4px solid #000;box-shadow:12px 12px 0 var(--bg)}
+.rulesec{background:var(--bg);color:var(--txt);border-top:4px solid #000;border-bottom:4px solid #000}
+.rulecards{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.rulecards li{background:var(--paper);color:var(--ink);border:4px solid #000;padding:18px;box-shadow:6px 6px 0 #1C1A17;display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:1.45}
+.rulecards .rn{background:var(--ink);color:var(--paper);width:44px;height:44px}
+.tocbox{border:4px solid #000;background:#FFFBF2;padding:24px 28px;box-shadow:10px 10px 0 var(--bg)}
+.tocbox .toc{margin-top:8px}
+.exbox{background:#FFFBF2;border:4px solid #000;box-shadow:10px 10px 0 var(--bg);padding:36px 40px;position:relative}
+.exbox .bigic{position:absolute;right:20px;top:-34px;font-size:72px;color:var(--bg);background:#FFFBF2;border:4px solid #000;width:96px;height:96px;display:flex;align-items:center;justify-content:center}
+.exbox .bigic .ic{font-size:64px}
+.two-col.v2{align-items:start}
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  .shelfwrap{gap:20px;grid-template-columns:minmax(0,1fr)}
+  .shelf{--sw:clamp(17px,5.6vw,22px)}
+  .fbook{grid-template-columns:minmax(0,1fr);padding:16px;box-shadow:8px 8px 0 var(--bg)}
+  .statement .wrap,.vh .wrap,.quote .wrap{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:56px;padding-bottom:56px}
+  .vh .wrap{padding-top:0;padding-bottom:0}
+  .gift .photos,.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:0 4px 14px}
+  .gift .photos figure,.gal figure{flex:0 0 74%;scroll-snap-align:start}
+  .parts li{grid-template-columns:40px minmax(0,1fr)}
+  .parts li span{grid-column:2}
+  .rulecards{grid-template-columns:minmax(0,1fr)}
+  .rulecards li{flex-direction:row;align-items:center}
+  .vcover{max-width:300px}
+  .vcover .bigic{font-size:170px;right:-50px;top:-46px}
+  .quote .ic{font-size:90px}
+  .exbox{padding:56px 22px 28px}
+  .t-ic{width:36px;height:36px;font-size:22px;bottom:-18px}
+}
+"""
+
 def atlas_collection():
     spines = ''.join('<button class="sp" type="button" style="--bg:%s" aria-label="N° %s %s, %s" aria-pressed="false"><img src="/assets/atlas/spine%s.webp" width="80" height="1920" alt=""></button>'
                      % (t['bg'], t['num'], _E(t['full']), 'out now' if t['status'] == 'out' else 'coming soon', t['num']) for t in AT)
@@ -325,22 +459,30 @@ def atlas_collection():
     for t in AT[:2]:
         link = t['url'] if t['status'] == 'out' else '#all'
         feat += '''<article class="fbook" style="--bg:%(bg)s;--oc:%(oc)s">
-  <a class="plate" href="%(link)s"><img src="/assets/atlas/cover%(num)s.webp" width="600" height="856" alt="The Opening Atlas N° %(num)s, %(ename)s, cover" loading="lazy"></a>
-  <div><p class="fb-meta"><span>N° %(num)s · YOU PLAY %(side)s</span><span>%(place)s</span></p>
+  <a class="plate" href="%(link)s"><span class="badge" style="color:%(bg)s">%(icon)s</span><img src="/assets/atlas/cover%(num)s-sm.webp" srcset="/assets/atlas/cover%(num)s-sm.webp 450w, /assets/atlas/cover%(num)s.webp 900w" sizes="(max-width:900px) 70vw, 240px" width="450" height="642" alt="The Opening Atlas N° %(num)s, %(ename)s, cover" loading="lazy"></a>
+  <div><p class="fb-meta"><span class="side">N° %(num)s · YOU PLAY %(side)s</span><span>%(place)s</span></p>
     <h3 class="fb-name">%(title)s</h3><p class="fb-moves">%(moves)s</p>
     <p class="fb-blurb">%(eblurb)s</p>%(buy)s</div>
-</article>''' % dict(t, link=link, ename=_E(t['name']), side=t['side'].upper(), eblurb=_E(t['blurb']), buy=_buy(t),
+</article>''' % dict(t, link=link, ename=_E(t['name']), side=t['side'].upper(), eblurb=_E(t['blurb']), buy=_buy(t), icon=_ic(t['shape']),
                      title=('<a href="%s">%s</a>' % (t['url'], _E(t['name']))) if t['status'] == 'out' else _E(t['name']))
     grid = ''
     for t in AT:
         out = t['status'] == 'out'
-        img = '<img src="/assets/atlas/cover%s-sm.webp" srcset="/assets/atlas/cover%s-sm.webp 300w, /assets/atlas/cover%s.webp 600w" sizes="(max-width:900px) 45vw, 260px" width="300" height="428" alt="The Opening Atlas N° %s, %s, cover" loading="lazy">' % (t['num'], t['num'], t['num'], t['num'], _E(t['full']))
-        field = '<a class="t-field" href="%s">%s</a>' % (t['url'], img) if out else '<div class="t-field">%s</div>' % img
+        img = '<img src="/assets/atlas/cover%s-sm.webp" srcset="/assets/atlas/cover%s-sm.webp 450w, /assets/atlas/cover%s.webp 900w" sizes="(max-width:900px) 45vw, 260px" width="450" height="642" alt="The Opening Atlas N° %s, %s, cover" loading="lazy">' % (t['num'], t['num'], t['num'], t['num'], _E(t['full']))
+        ic = '<span class="t-ic" style="color:%s">%s</span>' % (t['oc'], _ic(t['shape']))
+        field = '<a class="t-field" href="%s">%s%s</a>' % (t['url'], img, ic) if out else '<div class="t-field">%s%s</div>' % (img, ic)
         name = '<a href="%s">%s</a>' % (t['url'], _E(t['name'])) if out else _E(t['name'])
         foot = '<p class="t-buy"><span class="price" data-price></span><a class="lnk" href="%s">See the book</a></p>' % t['url'] if out else ''
-        grid += '''<article class="tome" style="--bg:%s;--oc:%s">%s<div class="t-body"><p class="t-meta"><span>N° %s</span><span>%s</span></p><h3 class="t-name">%s</h3>%s<p class="t-moves">%s</p><p class="t-blurb">%s</p>%s%s</div></article>''' % (
-            t['bg'], t['oc'], field, t['num'], t['place'], name, ('<p class="t-sub">%s</p>' % _E(t['sub'])) if t['sub'] else '', t['moves'], _E(t['blurb']), _chip(t), foot)
+        grid += '''<article class="tome" style="--bg:%s;--oc:%s">%s<div class="t-body"><p class="t-meta"><span class="t-num">N° %s</span><span>%s</span></p><h3 class="t-name">%s</h3>%s<p class="t-moves">%s</p><p class="t-blurb">%s</p>%s%s</div></article>''' % (
+            t['bg'], t['oc'], field, t['num'], t['place'], name, ('<p class="t-sub">%s</p>' % _E(t['sub'])) if t['sub'] else '', t['moves'], _E(t['blurb']), foot, _chip(t))
     first = OUT[0]
+    icons_row = ''.join('<span style="background:%s;color:%s">%s</span>' % (t['bg'], t['acx'] if _cr(t['ac'], t['bg']) >= 1.8 else t['fg'], _ic(t['shape'])) for t in AT)
+    parts = [('sun', 'The story', 'Twelve pages on where the name comes from, with old engravings.'),
+             ('pawn', 'The main line', 'One system, move by move, a diagram on every page.'),
+             ('wave', 'Variations', 'Four chapters for when your opponent leaves the road.'),
+             ('sparkle', 'Traps', 'Four traps: the ones to set, and the ones to dodge.'),
+             ('crown', 'Legendary games', 'Two famous games, explained moment by moment.'),
+             ('moon', 'Play it tonight', 'Five golden rules and the moves to remember.')]
     body = '''
 <section class="hero"><div class="wrap">
   <div class="hero-txt">
@@ -353,67 +495,77 @@ def atlas_collection():
   <div class="shelfwrap">
     <div class="shelf" id="shelf" role="group" aria-label="The twelve volumes on a shelf">%(spines)s</div>
     <div class="stage" aria-live="polite">
-      <div class="cv"><img id="stImg" src="/assets/atlas/cover%(n0)s.webp" width="600" height="856" alt="The Opening Atlas N° %(n0)s, %(name0)s, cover" fetchpriority="high"></div>
+      <div class="cv"><img id="stImg" src="/assets/atlas/cover%(n0)s.webp" width="900" height="1284" alt="The Opening Atlas N° %(n0)s, %(name0)s, cover" fetchpriority="high"></div>
       <p class="st-meta" id="stMeta">N° %(n0)s · %(place0)s</p>
-      <p class="st-name" id="stName" style="color:%(oc0)s">%(name0)s</p>
+      <p class="st-name" id="stName" style="color:%(oc0)s"><svg class="ic" aria-hidden="true"><use id="stIc" href="#i-%(s0)s"/></svg><span id="stNm">%(name0)s</span></p>
       <p class="st-line" id="stLine">%(stline)s</p>
     </div>
     <p class="shelf-hint" id="hint">Hover the shelf to pull out a book. Twelve spines, one king.</p>
   </div>
 </div></section>
 <div class="damier" aria-hidden="true">%(damier)s</div>
-<section id="out"><div class="wrap">
+<section id="out" class="ink"><div class="wrap">
+  <p class="sec-k">%(ic_lemon)s Out now and next</p>
   <h2>On the shelf now</h2>
   <p class="lead">Start with the Sicilian, the answer the best players choose against 1.e4. The Italian Game follows, for when you have the white pieces.</p>
   <div class="feat">%(feat)s</div>
 </div></section>
-<section id="all" style="padding-top:24px"><div class="wrap">
+<section class="statement"><div class="wrap">
+  <div>
+    <h2>Twelve openings. Twelve colours. One king on your shelf.</h2>
+    <p>Every cover has its own colours and its own cut-paper symbol: a lemon for Sicily, a cypress for Italy, a crown for the Queen's Gambit. Line the spines up in order and a king appears.</p>
+    <div class="icons" aria-hidden="true">%(icons_row)s</div>
+  </div>
+  <figure class="ph" style="margin:0"><img src="/assets/atlas/r-crown.webp" width="1080" height="1350" alt="Close up of the twelve spines lined up, drawing the crown of a king" loading="lazy"></figure>
+</div></section>
+<section id="all"><div class="wrap">
+  <p class="sec-k">%(ic_rook)s The collection</p>
   <h2>The whole atlas</h2>
-  <p class="lead">Twelve volumes, one per opening, each in its own colours and with its own cut-paper symbol. Numbered, so the shelf stays in order.</p>
+  <p class="lead">Twelve volumes, one per opening, each in its own colours and with its own symbol. Numbered, so the shelf stays in order.</p>
   <div class="grid">%(grid)s</div>
 </div></section>
 <section class="inside"><div class="wrap">
   <figure style="margin:0"><img class="spread" src="/assets/atlas/spread01.webp" width="1600" height="1150" alt="Pages 18 and 19 of the Sicilian Defence: the story of the lemon, and the first move 1.e4 c5 on a diagram" loading="lazy">
     <figcaption class="cap">N° 01, pages 18 and 19. The real pages, printed in black on cream paper.</figcaption></figure>
   <div>
+    <p class="sec-k">%(ic_pawn)s 96 pages</p>
     <h2>Inside every volume</h2>
     <p class="lead">The same six chapters in every book, so you always know where you are.</p>
-    <ul class="parts">
-      <li><b>The story</b><span>Twelve pages on where the name comes from, with old engravings.</span></li>
-      <li><b>The main line</b><span>One system, move by move, a diagram on every page.</span></li>
-      <li><b>Variations</b><span>Four chapters for when your opponent leaves the road.</span></li>
-      <li><b>Traps</b><span>Four traps: the ones to set, and the ones to dodge.</span></li>
-      <li><b>Legendary games</b><span>Two famous games, explained moment by moment.</span></li>
-      <li><b>Play it tonight</b><span>Five golden rules and the moves to remember.</span></li>
-    </ul>
+    <ul class="parts">%(parts)s</ul>
     <div class="specs"><span class="chip">Hardcover</span><span class="chip">7 × 10 in</span><span class="chip">96 pages</span><span class="chip">Cream paper</span></div>
   </div>
 </div></section>
-<section class="life" aria-label="The collection at home">
-  <figure class="life-band"><img src="/assets/atlas/life-linen.webp" width="1122" height="932" alt="Volumes of The Opening Atlas scattered on a linen sheet" loading="lazy"><figcaption>Twelve colours. One shelf.</figcaption></figure>
-  <div class="wrap life-duo"><img src="/assets/atlas/life-hands.webp" width="900" height="1125" alt="Hands holding the Sicilian Defence against a blue sky" loading="lazy"><img src="/assets/atlas/life-shelf.webp" width="900" height="1125" alt="The twelve spines on a wooden shelf forming a king" loading="lazy"></div>
-</section>
 <section class="gift"><div class="wrap">
+  <p class="sec-k">%(ic_sparkle)s Made to be given</p>
   <h2>A chess gift that looks good closed</h2>
   <p class="lead">For the player who already owns a board, a clock and a mug with a knight on it.</p>
+  <div class="photos">
+    <figure><img src="/assets/atlas/r-duo-sm.webp" srcset="/assets/atlas/r-duo-sm.webp 540w, /assets/atlas/r-duo.webp 1080w" sizes="(max-width:900px) 74vw, 360px" width="540" height="675" alt="N° 01 and N° 02 standing side by side next to a white king" loading="lazy"></figure>
+    <figure><img src="/assets/atlas/r-desk-sm.webp" srcset="/assets/atlas/r-desk-sm.webp 540w, /assets/atlas/r-desk.webp 1080w" sizes="(max-width:900px) 74vw, 360px" width="540" height="675" alt="N° 01 and N° 02 lying on a coral desk next to a plant and a white king" loading="lazy"></figure>
+    <figure><img src="/assets/atlas/r-edges-sm.webp" srcset="/assets/atlas/r-edges-sm.webp 540w, /assets/atlas/r-edges.webp 1080w" sizes="(max-width:900px) 74vw, 360px" width="540" height="675" alt="The spines of N° 01 and N° 02 stacked, with a white pawn on top" loading="lazy"></figure>
+  </div>
   <div class="cols">
-    <div><div class="sw"><i style="background:#E4572E"></i><i style="background:#F4C542"></i></div><h3>Made to be seen</h3><p>Matte covers in bold colours, sized for a coffee table or a bookshelf. It does not look like a manual.</p></div>
-    <div><div class="sw"><i style="background:#3E7B4F"></i><i style="background:#F4C542"></i></div><h3>Useful the same evening</h3><p>One system and five golden rules: enough to play the opening that night, at the club or online.</p></div>
-    <div><div class="sw"><i style="background:#2B50C8"></i><i style="background:#F4C542"></i></div><h3>A series to collect</h3><p>Numbered volumes. Line up all twelve and the spines draw one big king.</p></div>
+    <div>%(ic_sun)s<h3>Made to be seen</h3><p>Matte covers in bold colours, sized for a coffee table or a bookshelf. It does not look like a manual.</p></div>
+    <div>%(ic_moon)s<h3>Useful the same evening</h3><p>One system and five golden rules: enough to play the opening that night, at the club or online.</p></div>
+    <div>%(ic_crown)s<h3>A series to collect</h3><p>Numbered volumes. Line up all twelve and the spines draw one big king.</p></div>
   </div>
 </div></section>
 <section class="faq" id="faq"><div class="wrap">
   <h2>Questions</h2>
   <div>%(faq)s</div>
 </div></section>
-<section class="final"><div class="wrap">
+<section class="final hot"><div class="wrap">
   <h2>Begin with N° %(fnum)s</h2>
   <p class="lead" style="margin:18px auto 0">The %(fname)s: your answer to 1.e4, and the first spine of the king.</p>
   <div class="ctas" style="justify-content:center"><a class="btn" href="%(furl)s">See the %(fname)s</a></div>
   <a class="strip" href="#all" aria-label="See all 12 volumes of The Opening Atlas">%(strip)s</a>
 </div></section>
-''' % dict(spines=spines, n0=t0['num'], name0=_E(t0['full']), place0=t0['place'], oc0=t0['oc'], stline=stline, damier=DAMIER,
-           feat=feat, grid=grid, faq=''.join('<details><summary>%s</summary><p>%s</p></details>' % (_E(q), _E(a)) for q, a in FAQ),
+''' % dict(spines=spines, n0=t0['num'], name0=_E(t0['full']), place0=t0['place'], oc0=t0['oc'], s0=t0['shape'], stline=stline, damier=DAMIER,
+           feat=feat, grid=grid, icons_row=icons_row,
+           parts=''.join('<li>%s<b>%s</b><span>%s</span></li>' % (_ic(i), a, b) for i, a, b in parts),
+           ic_lemon=_ic('lemon', color='#F4C542'), ic_rook=_ic('rook', color='#A81C2C'), ic_pawn=_ic('pawn', color='#F4C542'),
+           ic_sparkle=_ic('sparkle'), ic_sun=_ic('sun', color='#E4572E'), ic_moon=_ic('moon', color='#1E2A78'), ic_crown=_ic('crown', color='#2B50C8'),
+           faq=''.join('<details><summary>%s<span>%s</span></summary><p>%s</p></details>' % (_ic(AT[i]['shape'], color=AT[i]['oc']), _E(q), _E(a)) for i, (q, a) in enumerate(FAQ)),
            strip=_strip(), furl=first['url'], fnum=first['num'], fname=_E(first['name']))
     ld = [dict(SERIES_LD, **{'@context': 'https://schema.org', 'description': 'Small hardcover books about the great chess openings, one opening per book.',
                             'author': BOOK_ORG, 'publisher': BOOK_ORG, 'inLanguage': 'en',
@@ -430,44 +582,56 @@ def atlas_volume(t):
     rules = ''.join('<li><span class="rn">%d</span><span>%s</span></li>' % (i + 1, _E(r)) for i, r in enumerate(t['rules']))
     toc = ''.join('<li><span>%s</span><span class="pg">%d</span></li>' % (_E(a), b) for a, b in t['contents'])
     ex = t['excerpt']
+    gal = ''.join('<figure><img src="/assets/atlas/%s-sm.webp" srcset="/assets/atlas/%s-sm.webp 540w, /assets/atlas/%s.webp 1080w" sizes="(max-width:900px) 74vw, 360px" width="540" height="675" alt="%s" loading="lazy"></figure>' % (g, g, g, _E(a)) for g, a in t.get('gallery', []))
+    buy2 = ('<div class="ctas" style="justify-content:center"><a class="btn" data-amazon="auto" data-asin="%s" href="https://www.amazon.com/dp/%s">Buy N° %s on <span class="mk">Amazon</span></a><a class="lnk" href="/opening-atlas/#all">See all 12 volumes</a></div>' % (t['asin'], t['asin'], t['num'])) if t['status'] == 'out' else '<div class="ctas" style="justify-content:center"><a class="lnk" href="/opening-atlas/#all">See all 12 volumes</a></div>'
     body = '''
-<section class="th" style="padding-top:56px"><div class="wrap">
-  <div class="plate"><img src="/assets/atlas/cover%(num)s.webp" width="600" height="856" alt="The Opening Atlas N° %(num)s, %(ename)s, cover" fetchpriority="high"></div>
+<section class="vh" style="padding:64px 0 72px"><div class="wrap">
   <div>
     <p class="crumb"><a href="/opening-atlas/">The Opening Atlas</a> / N° %(num)s</p>
+    <p class="vnum">%(icon)s N° %(num)s · %(place)s · You play %(side)s</p>
     <h1>%(ename)s</h1>
     <p class="tagline">%(tagline)s</p>
     <p class="lead">%(lead)s</p>
     %(buy)s
-    <div class="specs"><span class="chip">Hardcover</span><span class="chip">7 × 10 in</span><span class="chip">96 pages</span><span class="chip">You play %(side)s</span><span class="chip">ISBN %(isbn)s</span></div>
+    <div class="specs"><span class="chip">Hardcover</span><span class="chip">7 × 10 in</span><span class="chip">96 pages</span><span class="chip">ISBN %(isbn)s</span></div>
   </div>
+  <div class="vcover"><span class="bigic">%(icon)s</span><img src="/assets/atlas/cover%(num)s.webp" width="900" height="1284" alt="The Opening Atlas N° %(num)s, %(ename)s, cover" fetchpriority="high"></div>
 </div></section>
-<div class="damier" aria-hidden="true">%(damier)s</div>
+<section class="quote"><div class="wrap">
+  %(icon)s
+  <div><p class="backq">%(eblurb)s</p><p class="backq-src">From the back cover · %(place)s</p></div>
+</div></section>
 <section><div class="wrap">
-  <p class="backq">%(eblurb)s</p>
-  <p class="backq-src">From the back cover · %(place)s</p>
+  <p class="sec-k"><span style="color:%(oc)s;display:inline-flex">%(icon)s</span> The book in your hands</p>
+  <div class="gal">%(gal)s</div>
 </div></section>
-<section style="padding-top:0"><div class="wrap">
+<section class="vspread" style="padding-top:0"><div class="wrap">
+  <p class="sec-k"><span style="color:%(oc)s;display:inline-flex">%(icon_pawn)s</span> Inside</p>
   <figure style="margin:0"><img class="spread" src="/assets/atlas/spread%(num)s.webp" width="1600" height="1150" alt="%(salt)s" loading="lazy">
     <figcaption class="cap">%(scap)s</figcaption></figure>
 </div></section>
-<section style="padding-top:0"><div class="wrap two-col">
-  <div><h2>The five golden rules</h2><p class="lead" style="font-size:17px">Printed on page 94, so you can check them before a game.</p><ol class="rules">%(rules)s</ol></div>
-  <div><h2>What is inside</h2><ul class="toc">%(toc)s</ul></div>
+<section class="rulesec"><div class="wrap">
+  <h2>The five golden rules</h2>
+  <p class="lead" style="font-size:18px">Printed on page 94, so you can check them before a game.</p>
+  <ol class="rulecards">%(rules)s</ol>
 </div></section>
-<section style="padding-top:0"><div class="excerpt wrap">
-  <p class="crumb">From the book, page %(expage)d</p>
-  <h2>%(extitle)s</h2>
-  %(exparas)s
+<section><div class="wrap two-col v2">
+  <div class="exbox"><span class="bigic">%(icon)s</span>
+    <p class="crumb">From the book, page %(expage)d</p>
+    <h2 style="font-size:34px;margin:6px 0 16px">%(extitle)s</h2>
+    <div class="excerpt" style="margin:0">%(exparas)s</div>
+  </div>
+  <div class="tocbox"><h2 style="font-size:34px">What is inside</h2><ul class="toc">%(toc)s</ul></div>
 </div></section>
 <section class="final" style="padding-top:0"><div class="wrap">
   <h2>The rest of the atlas</h2>
   <p class="lead" style="margin:18px auto 0">N° %(num)s is one spine of twelve. Line them up and they draw a king.</p>
   <a class="strip" href="/opening-atlas/#all" aria-label="See all 12 volumes of The Opening Atlas">%(strip)s</a>
-  <div class="ctas" style="justify-content:center"><a class="lnk" href="/opening-atlas/#all">See all 12 volumes</a></div>
+  %(buy2)s
 </div></section>
 ''' % dict(t, ename=_E(t['name']), eblurb=_E(t['blurb']), tagline=_E(t['tagline']), lead=_E(t['lead']), buy=_buy(t), side=t['side'],
-           damier=DAMIER, salt=_E(t['spread_alt']), scap=_E(t['spread_cap']), rules=rules, toc=toc, expage=ex['page'], extitle=_E(ex['title']),
+           icon=_ic(t['shape']), icon_pawn=_ic('pawn'), gal=gal, buy2=buy2,
+           salt=_E(t['spread_alt']), scap=_E(t['spread_cap']), rules=rules, toc=toc, expage=ex['page'], extitle=_E(ex['title']),
            exparas=''.join('<p>%s</p>' % _E(p) for p in ex['paras']), strip=_strip(t['num']))
     page_html = atlas_shell('%s · The Opening Atlas N° %s · Kob House' % (t['name'], t['num']),
                             '%s, The Opening Atlas N° %s. %s Illustrated hardcover, 96 pages.' % (t['name'], t['num'], t['lead']),
@@ -476,8 +640,7 @@ def atlas_volume(t):
                                 {'@type': 'ListItem', 'position': 1, 'name': 'Kob House', 'item': 'https://kobhouse.com/'},
                                 {'@type': 'ListItem', 'position': 2, 'name': 'The Opening Atlas', 'item': 'https://kobhouse.com/opening-atlas/'},
                                 {'@type': 'ListItem', 'position': 3, 'name': t['name'], 'item': 'https://kobhouse.com' + t['url']}]}])
-    # colour variables of the volume for the whole page
-    return page_html.replace('<main>', '<main style="--bg:%s;--oc:%s;--big:%s">' % (t['bg'], t['oc'], t['big']), 1)
+    return page_html.replace('<main>', '<main style="--bg:%s;--oc:%s;--big:%s;--txt:%s;--acx:%s">' % (t['bg'], t['oc'], t['big'], t['txt'], t['acx']), 1)
 
 os.makedirs(os.path.join(H, 'opening-atlas'), exist_ok=True)
 open(os.path.join(H, 'opening-atlas', 'index.html'), 'w').write(atlas_collection())
@@ -488,16 +651,37 @@ ATLAS_URLS = ['https://kobhouse.com/opening-atlas/'] + ['https://kobhouse.com' +
 
 # hub: card in the hero and a band before "about"
 ATLAS_HUB_CARD = '<a class="coll atlascard" href="/opening-atlas/"><span class="atl-new">New</span><span class="mono">12 volumes · N° 01 out now</span><b>The Opening Atlas</b><span>One opening, one book. Illustrated hardcovers on the great chess openings.</span><span class="atl-sw">%s</span></a>' % ''.join('<i style="background:%s"></i>' % _t['bg'] for _t in AT)
-ATLAS_HUB_BAND = '''<section id="opening-atlas" class="atlband"><div class="wrap">
-  <div>
-    <span class="mono">New · 12 volumes · N° 01 out now</span>
-    <h2>The Opening Atlas</h2>
-    <p class="atl-prom">One opening, one book.</p>
-    <p class="lead">Small hardcover books about the chess openings that shaped the game: the story behind the name, one system to play tonight, the traps and the legendary games. Line up all twelve and the spines draw a king.</p>
-    <a class="btn atl-btn" href="/opening-atlas/">See the collection</a>
+_O1 = OUT[0]
+ATLAS_HUB_BAND = """%(sprite)s<section id="opening-atlas" class="atlhome" aria-labelledby="atlh-t"><div class="wrap">
+  <div class="atlh-top">
+    <div class="atlh-txt">
+      <p class="atlh-k"><span class="atlh-new">New collection</span> 12 volumes · N° 01 out now</p>
+      <h2 id="atlh-t">The Opening Atlas</h2>
+      <p class="atlh-prom">One opening, one book.</p>
+      <p class="atlh-lead">Beautiful little hardcovers on the great chess openings. Each one tells the story behind the name, gives you one system to play tonight, then the traps and the legendary games. Made for beginners, made to be displayed.</p>
+      <ul class="atlh-pts">
+        <li>%(i1)sIllustrated hardcover, 96 pages</li>
+        <li>%(i2)sRead it in an evening, play it the same night</li>
+        <li>%(i3)sLine up all twelve and the spines draw a king</li>
+      </ul>
+      <div class="atlh-buy">
+        <a class="atlh-btn" data-atl-asin="%(asin)s" href="https://www.amazon.com/dp/%(asin)s" target="_blank" rel="noopener">Buy N° 01 on <span class="mk">Amazon</span></a>
+        <span class="atlh-price"><b data-atl-price></b><span>N° 01 Sicilian Defence, hardcover</span></span>
+      </div>
+      <p class="atlh-more"><a href="/opening-atlas/">See the 12 volumes</a> · <a href="%(url)s">Look inside N° 01</a></p>
+    </div>
+    <a class="atlh-hero" href="%(url)s"><img src="/assets/atlas/r-duo.webp" width="1080" height="1350" alt="The Opening Atlas N° 01 Sicilian Defence and N° 02 Italian Game standing next to a white king" loading="lazy"><span class="atlh-stk">N° 01<br>Out now</span></a>
   </div>
-  <a class="atl-strip" href="/opening-atlas/" aria-label="The Opening Atlas: see the twelve volumes">%s</a>
-</div></section>''' % _strip()
+  <div class="atlh-tiles">
+    <a href="/opening-atlas/"><img src="/assets/atlas/r-crown-sm.webp" width="540" height="675" alt="The twelve spines of The Opening Atlas lined up, drawing the crown of a king" loading="lazy"><span>Twelve spines, one king.</span></a>
+    <a href="%(url)s"><img src="/assets/atlas/spread01.webp" width="1600" height="1150" alt="Inside N° 01: the story of the Sicilian and its first moves" loading="lazy"><span>Inside: the story, the moves, the traps.</span></a>
+    <a href="/opening-atlas/"><img src="/assets/atlas/r-desk-sm.webp" width="540" height="675" alt="N° 01 and N° 02 on a coral desk next to a plant and a white king" loading="lazy"><span>Made to be displayed.</span></a>
+  </div>
+</div></section>
+<script>(function(){var P=%(prices)s,OK=%(ok)s,MK={fr:"amazon.fr",de:"amazon.de",it:"amazon.it",es:"amazon.es",nl:"amazon.nl"};
+var l=(navigator.language||"en").toLowerCase(),m=(l==="en-gb"||l==="en-ie")?"amazon.co.uk":(MK[l.split("-")[0]]||"amazon.com");if(OK.indexOf(m)<0)m="amazon.com";
+document.querySelectorAll("[data-atl-asin]").forEach(function(a){a.href="https://www."+m+"/dp/"+a.getAttribute("data-atl-asin");var s=a.querySelector(".mk");if(s)s.textContent=m.replace("amazon","Amazon");});
+document.querySelectorAll("[data-atl-price]").forEach(function(s){s.textContent=P[m]||"";});})();</script>""" % dict(sprite=ICON_SPRITE, i1=_ic('lemon', color='#F4C542'), i2=_ic('cypress', color='#9FDCC0'), i3=_ic('crown', color='#F2A7C3'), asin=_O1['asin'], url=_O1['url'], prices=json.dumps(ATLAS['prices'], ensure_ascii=False), ok=json.dumps(list(MKTS)))
 ATLAS_HUB_CSS = """<style>
 @font-face{font-family:'Atlas Display';src:url(/assets/fonts/atlas.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'DM Sans';font-weight:400;src:url(/assets/fonts/dm-sans-latin-400-normal.woff2) format('woff2');font-display:swap}
@@ -506,18 +690,31 @@ ATLAS_HUB_CSS = """<style>
 .atlascard b{font-family:'Atlas Display',sans-serif;text-transform:none;font-size:34px}
 .atlascard>span:not(.mono):not(.atl-sw):not(.atl-new){font-family:'DM Sans',sans-serif}
 .atl-sw{display:flex;height:12px;margin-top:6px}.atl-sw i{flex:1}
-.atl-new{position:absolute;right:14px;top:-14px;font-family:'Space Mono',monospace;font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#D8261C;border:3px solid #D8261C;background:#F6EEDC;padding:6px 9px;transform:rotate(5deg)}
-.atlband{background:#F6EEDC;border-top:4px solid #000;border-bottom:4px solid #000;padding:0}
-.atlband .wrap{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;padding-top:56px}
-.atlband .wrap>div:first-child{padding-bottom:56px}
-.atlband h2{font-family:'Atlas Display',sans-serif;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;margin:12px 0 0;text-transform:none}
-.atl-prom{font-family:'Atlas Display',sans-serif;font-size:30px;color:#E4572E;margin:10px 0 0}
-.atlband .lead{font-family:'DM Sans',sans-serif}
-.atl-btn{margin-top:26px}
-.atl-strip{display:flex;align-items:flex-end;gap:2px;height:300px}
-.atl-strip .mini{height:100%;display:block;transition:transform .4s cubic-bezier(.22,.8,.18,1)}
-.atl-strip .mini img{height:100%;width:auto}
-.atl-strip .mini:hover{transform:translateY(-12px)}
-@media(max-width:900px){.atlband .wrap{grid-template-columns:1fr}.atlband .wrap>div:first-child{padding-bottom:0}.atl-strip{height:220px;padding-bottom:0}}
-@media(prefers-reduced-motion:reduce){.atl-strip .mini{transition:none}}
+.atl-new{position:absolute;right:14px;top:-14px;font-family:'Space Mono',monospace;font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#A81C2C;border:3px solid #A81C2C;background:#F6EEDC;padding:6px 9px;transform:rotate(5deg)}
+.atlhome{background:#1E2A78;color:#F6EEDC;border-top:4px solid #000;border-bottom:4px solid #000;padding:72px 0 80px}
+.atlh-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.atlh-k{font-family:'Space Mono',monospace;font-size:14px;letter-spacing:.06em;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.atlh-new{background:#E4572E;color:#1C1A17;font-weight:700;padding:5px 10px;border:3px solid #000}
+.atlhome h2{font-family:'Atlas Display',sans-serif;font-weight:400;text-transform:none;font-size:clamp(52px,7.4vw,108px);line-height:.95;margin:18px 0 0;letter-spacing:-.01em}
+.atlh-prom{font-family:'Atlas Display',sans-serif;font-size:clamp(28px,3vw,40px);color:#F4C542;margin:12px 0 0}
+.atlh-lead{color:#E9E0CC;font-family:'DM Sans',sans-serif;font-size:19px;line-height:1.55;max-width:34em;margin:22px 0 0}
+.atlh-pts{list-style:none;padding:0;margin:22px 0 0;font-family:'DM Sans',sans-serif;font-size:17px}
+.atlh-pts li{display:flex;align-items:center;gap:12px;margin:8px 0}.atlh-pts .ic{width:26px;height:26px;flex:none}
+.atlh-buy{display:flex;flex-wrap:wrap;align-items:center;gap:18px 22px;margin-top:30px}
+.atlh-btn{display:inline-block;background:#F4C542;color:#1C1A17;border:3px solid #000;text-decoration:none;font-family:'Space Mono',monospace;font-weight:700;font-size:17px;padding:18px 26px;box-shadow:7px 7px 0 #000;transition:transform .2s cubic-bezier(.22,.8,.18,1),box-shadow .2s cubic-bezier(.22,.8,.18,1)}
+.atlh-btn:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 #000}.atlh-btn:active{transform:translate(3px,3px);box-shadow:3px 3px 0 #000}
+.atlh-price{display:flex;flex-direction:column;font-family:'DM Sans',sans-serif;font-size:14px}.atlh-price b{font-family:'Atlas Display',sans-serif;font-weight:400;font-size:32px;line-height:1}
+.atlh-more{font-family:'DM Sans',sans-serif;font-size:16px;margin:22px 0 0}.atlh-more a{color:#F6EEDC;font-weight:700;text-underline-offset:4px}
+.atlh-hero{position:relative;display:block;border:4px solid #000;box-shadow:12px 12px 0 #F4C542;overflow:hidden}
+.atlh-hero img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .6s cubic-bezier(.22,.8,.18,1)}
+.atlh-hero:hover img{transform:scale(1.03)}
+.atlh-stk{position:absolute;top:22px;right:22px;background:#F4C542;color:#1C1A17;border:3px solid #000;font-family:'Atlas Display',sans-serif;font-size:24px;line-height:1.05;text-align:center;padding:12px 14px;transform:rotate(6deg)}
+.atlh-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:64px}
+.atlh-tiles a{box-shadow:8px 8px 0 #000;position:relative;display:flex;flex-direction:column;border:4px solid #000;overflow:hidden;color:#1C1A17;text-decoration:none;background:#fff}
+.atlh-tiles img{display:block;width:100%;height:380px;object-fit:cover;transition:transform .6s cubic-bezier(.22,.8,.18,1)}
+.atlh-tiles a:hover img{transform:scale(1.04)}
+.atlh-tiles span{display:block;flex:1;padding:14px 16px;font-family:'Atlas Display',sans-serif;font-size:22px;border-top:4px solid #000;background:#F6EEDC}
+@media(max-width:900px){.atlhome{padding:48px 0 56px}.atlh-top{grid-template-columns:1fr;gap:36px}.atlh-hero{max-width:520px;box-shadow:8px 8px 0 #F4C542}
+.atlh-tiles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-top:40px;padding-bottom:8px}.atlh-tiles a{flex:0 0 78%;scroll-snap-align:start}.atlh-tiles img{height:260px}}
+@media(prefers-reduced-motion:reduce){.atlh-btn,.atlh-hero img,.atlh-tiles img{transition:none}}
 </style>"""
