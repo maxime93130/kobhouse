@@ -238,10 +238,32 @@ footer a{color:#fff}
 .mmc b{font-family:'Anton',Impact,sans-serif;font-size:24px;text-transform:uppercase;display:block;line-height:1}
 .mmc span{font-family:'Space Mono',monospace;font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase}
 @media(max-width:860px){.mmhub{grid-template-columns:1fr;gap:32px}.mmcov{max-width:260px}.mmlevels,.mmseries{grid-template-columns:1fr 1fr}}
+</style><style>
+@font-face{font-family:'Atlas Display';src:url(/assets/fonts/atlas.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'DM Sans';font-weight:400;src:url(/assets/fonts/dm-sans-latin-400-normal.woff2) format('woff2');font-display:swap}
+.collections .atlascard{grid-column:1/-1;background:#F6EEDC;color:#1C1A17;position:relative}
+.atlascard .mono{color:#1C1A17}
+.atlascard b{font-family:'Atlas Display',sans-serif;text-transform:none;font-size:34px}
+.atlascard>span:not(.mono):not(.atl-sw):not(.atl-new){font-family:'DM Sans',sans-serif}
+.atl-sw{display:flex;height:12px;margin-top:6px}.atl-sw i{flex:1}
+.atl-new{position:absolute;right:14px;top:-14px;font-family:'Space Mono',monospace;font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#D8261C;border:3px solid #D8261C;background:#F6EEDC;padding:6px 9px;transform:rotate(5deg)}
+.atlband{background:#F6EEDC;border-top:4px solid #000;border-bottom:4px solid #000;padding:0}
+.atlband .wrap{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;padding-top:56px}
+.atlband .wrap>div:first-child{padding-bottom:56px}
+.atlband h2{font-family:'Atlas Display',sans-serif;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;margin:12px 0 0;text-transform:none}
+.atl-prom{font-family:'Atlas Display',sans-serif;font-size:30px;color:#E4572E;margin:10px 0 0}
+.atlband .lead{font-family:'DM Sans',sans-serif}
+.atl-btn{margin-top:26px}
+.atl-strip{display:flex;align-items:flex-end;gap:2px;height:300px}
+.atl-strip .mini{height:100%;display:block;transition:transform .4s cubic-bezier(.22,.8,.18,1)}
+.atl-strip .mini img{height:100%;width:auto}
+.atl-strip .mini:hover{transform:translateY(-12px)}
+@media(max-width:900px){.atlband .wrap{grid-template-columns:1fr}.atlband .wrap>div:first-child{padding-bottom:0}.atl-strip{height:220px;padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){.atl-strip .mini{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav><a class="logo" href="/" aria-label="Kob House"><span class="k">K<svg viewBox="0 0 120 100" aria-hidden="true"><g fill="currentColor"><circle cx="34" cy="26" r="22"/><circle cx="86" cy="26" r="22"/><path d="M6 46 Q60 14 114 46 L114 66 Q114 96 60 96 Q6 96 6 66 Z"/></g><g fill="#fff"><circle cx="34" cy="26" r="11"/><circle cx="86" cy="26" r="11"/></g><g fill="currentColor"><circle cx="38" cy="28" r="6"/><circle cx="90" cy="28" r="6"/></g><path d="M28 70 Q60 92 92 70" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></svg>B</span><span class="h">HOUSE</span></a><ul><li><a href="/#murder-mate">Murder Mate</a></li><li><a href="/murder-mate/free-case/">Free case</a></li><li><a href="/#murder-map">Murder Map</a></li><li><a href="/#about">Kob House</a></li></ul></nav></div></header>
+<header><div class="wrap"><nav><a class="logo" href="/" aria-label="Kob House"><span class="k">K<svg viewBox="0 0 120 100" aria-hidden="true"><g fill="currentColor"><circle cx="34" cy="26" r="22"/><circle cx="86" cy="26" r="22"/><path d="M6 46 Q60 14 114 46 L114 66 Q114 96 60 96 Q6 96 6 66 Z"/></g><g fill="#fff"><circle cx="34" cy="26" r="11"/><circle cx="86" cy="26" r="11"/></g><g fill="currentColor"><circle cx="38" cy="28" r="6"/><circle cx="90" cy="28" r="6"/></g><path d="M28 70 Q60 92 92 70" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></svg>B</span><span class="h">HOUSE</span></a><ul><li><a href="/#murder-mate">Murder Mate</a></li><li><a href="/murder-mate/free-case/">Free case</a></li><li><a href="/#murder-map">Murder Map</a></li><li><a href="/opening-atlas/">The Opening Atlas</a></li><li><a href="/#about">Kob House</a></li></ul></nav></div></header>
 
 <section class="hero"><div class="wrap">
   <div>
@@ -251,7 +273,7 @@ footer a{color:#fff}
     <div class="collections">
       <a class="coll" href="#murder-mate" style="--c:#0F7B5F;--a:#CDB8F5"><span class="mono">4 books · India, Uzbekistan, Persia, USA</span><b>Murder Mate</b><span>Chess murder mysteries. The weapon is a checkmate.</span><span class="tag">Out now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
       <a class="coll" href="#murder-map" style="--c:#1F6BED;--a:#F4FF1E"><span class="mono">3 books · Paris, Tokyo, New York</span><b>Murder Map</b><span>Deduction in real cities. Cross out the streets until one door is left.</span><span class="tag">Out now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
-    </div>
+    <a class="coll atlascard" href="/opening-atlas/"><span class="atl-new">New</span><span class="mono">12 volumes · N° 01 out now</span><b>The Opening Atlas</b><span>One opening, one book. Illustrated hardcovers on the great chess openings.</span><span class="atl-sw"><i style="background:#E4572E"></i><i style="background:#3E7B4F"></i><i style="background:#2B50C8"></i><i style="background:#F4C542"></i><i style="background:#A9C6F5"></i><i style="background:#1E2A78"></i><i style="background:#A81C2C"></i><i style="background:#9FDCC0"></i><i style="background:#C8553D"></i><i style="background:#8E3B73"></i><i style="background:#E9B872"></i><i style="background:#D7322B"></i></span></a></div>
     <div class="freecase"><a class="btn" href="/murder-mate/free-case/" style="--acc:#0F7B5F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg> Play a free case</a><span>A Murder Mate mystery you can solve right here, in your browser. Five minutes, no book needed.</span></div>
   </div>
   <div class="fan"><img src="/assets/paris/cover-sm.png" width="400" height="600" alt="Murder Map: Paris cover"><img src="/assets/newyork/cover-sm.png" width="400" height="600" alt="Murder Map: New York cover"><img src="/assets/murdermate/covers/india-sm.png" width="400" height="600" alt="Murder Mate: India cover"></div>
@@ -345,13 +367,24 @@ footer a{color:#fff}
 </div></section>
 
 
+<section id="opening-atlas" class="atlband"><div class="wrap">
+  <div>
+    <span class="mono">New · 12 volumes · N° 01 out now</span>
+    <h2>The Opening Atlas</h2>
+    <p class="atl-prom">One opening, one book.</p>
+    <p class="lead">Small hardcover books about the chess openings that shaped the game: the story behind the name, one system to play tonight, the traps and the legendary games. Line up all twelve and the spines draw a king.</p>
+    <a class="btn atl-btn" href="/opening-atlas/">See the collection</a>
+  </div>
+  <a class="atl-strip" href="/opening-atlas/" aria-label="The Opening Atlas: see the twelve volumes"><span class="mini"><img src="/assets/atlas/spine01.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine02.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine03.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine04.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine05.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine06.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine07.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine08.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine09.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine10.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine11.webp" width="80" height="1920" alt="" loading="lazy"></span><span class="mini"><img src="/assets/atlas/spine12.webp" width="80" height="1920" alt="" loading="lazy"></span></a>
+</div></section>
+
 <section id="about" class="tint"><div class="wrap about">
   <div><div class="logo biglogo" style="pointer-events:none"><span class="k">K<svg viewBox="0 0 120 100" aria-hidden="true"><g fill="currentColor"><circle cx="34" cy="26" r="22"/><circle cx="86" cy="26" r="22"/><path d="M6 46 Q60 14 114 46 L114 66 Q114 96 60 96 Q6 96 6 66 Z"/></g><g fill="#fff"><circle cx="34" cy="26" r="11"/><circle cx="86" cy="26" r="11"/></g><g fill="currentColor"><circle cx="38" cy="28" r="6"/><circle cx="90" cy="28" r="6"/></g><path d="M28 70 Q60 92 92 70" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></svg>B</span><span class="h">HOUSE</span></div></div>
   <div>
     <h2 class="display">Kob House makes puzzle books you solve with a pen and a suspicious mind.</h2>
     <p class="lead">Every case is generated and then re-solved by an independent solver before it goes to print, which means the logic always holds: one solution, no guessing, no dead ends, no case that falls apart on page forty.</p>
     <p class="lead">Paperbacks, 6 × 9 inches, printed on demand and shipped by Amazon worldwide.</p>
-    <div class="series"><a href="/murder-mate/">Murder Mate · India</a><a href="/murder-mate/uzbekistan/">Uzbekistan</a><a href="/murder-mate/persia/">Persia</a><a href="/murder-mate/usa/">USA</a><a href="/paris/">Murder Map · Paris</a><a href="/new-york/">New York</a><a href="/tokyo/">Tokyo</a></div>
+    <div class="series"><a href="/murder-mate/">Murder Mate · India</a><a href="/murder-mate/uzbekistan/">Uzbekistan</a><a href="/murder-mate/persia/">Persia</a><a href="/murder-mate/usa/">USA</a><a href="/paris/">Murder Map · Paris</a><a href="/new-york/">New York</a><a href="/tokyo/">Tokyo</a><a href="/opening-atlas/">The Opening Atlas</a></div>
   </div>
 </div></section>
 

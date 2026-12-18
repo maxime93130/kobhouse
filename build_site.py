@@ -349,7 +349,7 @@ WHY_HTML = '''
 </div></section>
 '''
 
-HUB_NAV = [('/#murder-mate', 'Murder Mate', False), ('/murder-mate/free-case/', 'Free case', False), ('/#murder-map', 'Murder Map', False), ('/#about', 'Kob House', False)]
+HUB_NAV = [('/#murder-mate', 'Murder Mate', False), ('/murder-mate/free-case/', 'Free case', False), ('/#murder-map', 'Murder Map', False), ('/opening-atlas/', 'The Opening Atlas', False), ('/#about', 'Kob House', False)]
 
 def book_nav(b):
     items = [('/#books', 'All books', False), ('#how', 'How it works', False)]
@@ -1051,7 +1051,17 @@ exec(open(D + '/_favicon.txt').read())
 def _mm(html):
     stores = ' · '.join('<a data-amazon="%s" data-asin="%s" href="#">%s</a>' % (h, MM_ASIN, h.replace('amazon', 'Amazon')) for h in ('amazon.com', 'amazon.co.uk', 'amazon.fr', 'amazon.de'))
     return html.replace('@@MMBUY@@', MM_BUY % CART).replace('@@MMSTORES@@', stores)
-open(H + '/index.html', 'w').write(_mm(hub()))
+# The Opening Atlas (data/atlas.json, code in data/_atlas.txt): /opening-atlas/ pages, hub card and band
+exec(open(D + '/_atlas.txt').read())
+def _hub_with_atlas(h):
+    for a, b in (('</div>\n    <div class="freecase">', ATLAS_HUB_CARD + '</div>\n    <div class="freecase">'),
+                 ('<section id="about"', ATLAS_HUB_BAND + '\n\n<section id="about"'),
+                 ('<a href="/tokyo/">Tokyo</a></div>', '<a href="/tokyo/">Tokyo</a><a href="/opening-atlas/">The Opening Atlas</a></div>'),
+                 ('</style>', '</style>' + ATLAS_HUB_CSS)):
+        assert a in h, a
+        h = h.replace(a, b, 1)
+    return h
+open(H + '/index.html', 'w').write(_hub_with_atlas(_mm(hub())))
 for b in BOOKS:
     os.makedirs(os.path.join(H, b['slug']), exist_ok=True)
     open(os.path.join(H, b['slug'], 'index.html'), 'w').write(book_page(b))
@@ -1068,7 +1078,7 @@ open(H + '/assets/favicon.svg', 'w').write(FAVICON)
 open(H + '/CNAME', 'w').write('kobhouse.com\n')
 open(H + '/.nojekyll', 'w').write('')
 open(H + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: https://kobhouse.com/sitemap.xml\n')
-urls = ['https://kobhouse.com/'] + ['https://kobhouse.com/%s/' % b['slug'] for b in BOOKS] + ['https://kobhouse.com/murder-mate/', 'https://kobhouse.com/murder-mate/uzbekistan/', 'https://kobhouse.com/murder-mate/persia/', 'https://kobhouse.com/murder-mate/usa/', 'https://kobhouse.com/murder-mate/free-case/', 'https://kobhouse.com/legal.html']
+urls = ['https://kobhouse.com/'] + ['https://kobhouse.com/%s/' % b['slug'] for b in BOOKS] + ['https://kobhouse.com/murder-mate/', 'https://kobhouse.com/murder-mate/uzbekistan/', 'https://kobhouse.com/murder-mate/persia/', 'https://kobhouse.com/murder-mate/usa/', 'https://kobhouse.com/murder-mate/free-case/'] + ATLAS_URLS + ['https://kobhouse.com/legal.html']
 open(H + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>\n' % ''.join('<url><loc>%s</loc></url>' % u for u in urls))
 # ------------------------------------------------------------------ review page (kobhouse.com/review, printed in the books)
 REVIEW_JS = """
@@ -1153,7 +1163,7 @@ simple_page('welcome', 'Welcome to the casebook · Kob House', 'Case accepted', 
 import glob
 for f in glob.glob(H + '/**/index.html', recursive=True):
     rel = os.path.relpath(f, H)
-    if rel.split(os.sep)[0] in ('subscribed', 'welcome', 'review', 'mm', '_preview', '_to_delete_v2'):
+    if rel.split(os.sep)[0] in ('subscribed', 'welcome', 'review', 'mm', '_preview', '_to_delete_v2', 'opening-atlas'):
         continue
     s = open(f).read()
     if 'kh-sign' in s or '<footer' not in s:
