@@ -126,6 +126,16 @@
      "r-duo",
      "N° 01 Sicilian Defence and N° 02 Italian Game standing side by side next to a white king"
     ]
+   ],
+   "manifesto": [
+    "White opens.",
+    "Black bites back."
+   ],
+   "profile": "You hit back. You would rather fight than wait.",
+   "fits": [
+    "You play Black and want one answer to 1.e4",
+    "You would rather fight than defend",
+    "You want a chess book that looks good on the table"
    ]
   },
   {
@@ -228,6 +238,16 @@
      "r-desk",
      "N° 01 and N° 02 lying on a coral desk next to a plant and a white king"
     ]
+   ],
+   "manifesto": [
+    "Old school.",
+    "Still deadly."
+   ],
+   "profile": "You love the classics, and you know they still bite.",
+   "fits": [
+    "You play White and like a calm, classical start",
+    "You like having a few traps up your sleeve",
+    "You want a chess book that looks good on the table"
    ]
   },
   {
@@ -242,7 +262,13 @@
    "ac": "#F4C542",
    "blurb": "White offers a pawn on move two. It is already in a chess manuscript written around 1500.",
    "status": "soon",
-   "shape": "crown"
+   "shape": "crown",
+   "manifesto": [
+    "White offers.",
+    "Black thinks twice."
+   ],
+   "profile": "You offer a pawn, then collect the board.",
+   "side": "White"
   },
   {
    "num": "04",
@@ -256,7 +282,13 @@
    "ac": "#E4572E",
    "blurb": "Also called the Ruy Lopez, after the Spanish priest who wrote about it in 1561. Players still call its long squeeze the Spanish torture.",
    "status": "soon",
-   "shape": "sun"
+   "shape": "sun",
+   "manifesto": [
+    "The Spanish.",
+    "Slow torture."
+   ],
+   "profile": "Patient. You win slowly, and they feel every move.",
+   "side": "White"
   },
   {
    "num": "05",
@@ -270,7 +302,13 @@
    "ac": "#F6EEDC",
    "blurb": "Named after Horatio Caro and Marcus Kann, who analysed it in the 1880s. Solid, patient, and very hard to break.",
    "status": "soon",
-   "shape": "shield"
+   "shape": "shield",
+   "manifesto": [
+    "White attacks.",
+    "Black stays calm."
+   ],
+   "profile": "Calm under fire. Solid first, clever later.",
+   "side": "Black"
   },
   {
    "num": "06",
@@ -284,7 +322,13 @@
    "ac": "#F4C542",
    "blurb": "It takes its name from a correspondence match between Paris and London in 1834, where the Paris players chose it.",
    "status": "soon",
-   "shape": "rooster"
+   "shape": "rooster",
+   "manifesto": [
+    "White rushes.",
+    "Black digs in."
+   ],
+   "profile": "Stubborn in the best way. You dig in, then strike back.",
+   "side": "Black"
   },
   {
    "num": "07",
@@ -298,7 +342,13 @@
    "ac": "#EE6A5B",
    "blurb": "Named after the London tournament of 1922. A century later, it is the system of choice for players who want a plan from move one.",
    "status": "soon",
-   "shape": "rook"
+   "shape": "rook",
+   "manifesto": [
+    "Same setup.",
+    "Every single game."
+   ],
+   "profile": "A plan for life. Same setup, every single game.",
+   "side": "White"
   },
   {
    "num": "08",
@@ -312,7 +362,13 @@
    "ac": "#2B50C8",
    "blurb": "Black hits the centre on move one. It appears in one of the oldest recorded games of chess, played in the fifteenth century.",
    "status": "soon",
-   "shape": "wave"
+   "shape": "wave",
+   "manifesto": [
+    "White opens.",
+    "Black strikes first."
+   ],
+   "profile": "No small talk. You hit the centre on move one.",
+   "side": "Black"
   },
   {
    "num": "09",
@@ -326,7 +382,13 @@
    "ac": "#F4C542",
    "blurb": "Black lets White take the centre, then attacks it. A favourite weapon of Bobby Fischer and Garry Kasparov.",
    "status": "soon",
-   "shape": "elephant"
+   "shape": "elephant",
+   "manifesto": [
+    "White builds.",
+    "Black burns it down."
+   ],
+   "profile": "Let them build. Then burn it down.",
+   "side": "Black"
   },
   {
    "num": "10",
@@ -340,7 +402,13 @@
    "ac": "#F2A7C3",
    "blurb": "Named after Howard Staunton, the English champion who played it in his famous 1843 match against Saint-Amant.",
    "status": "soon",
-   "shape": "staunton"
+   "shape": "staunton",
+   "manifesto": [
+    "White starts",
+    "from the side."
+   ],
+   "profile": "You take the side road and still get there first.",
+   "side": "White"
   },
   {
    "num": "11",
@@ -354,7 +422,13 @@
    "ac": "#D7322B",
    "blurb": "Named after a correspondence match between Edinburgh and London in the 1820s. Kasparov brought it back to the top in 1990.",
    "status": "soon",
-   "shape": "thistle"
+   "shape": "thistle",
+   "manifesto": [
+    "White strikes",
+    "straight away."
+   ],
+   "profile": "Straight to the point. Why wait?",
+   "side": "White"
   },
   {
    "num": "12",
@@ -368,7 +442,13 @@
    "ac": "#F2A7C3",
    "blurb": "White develops the queen's knight before the king's knight. Viennese players made it popular in the nineteenth century.",
    "status": "soon",
-   "shape": "coffee"
+   "shape": "coffee",
+   "manifesto": [
+    "White waltzes",
+    "into the fight."
+   ],
+   "profile": "Elegant, with a sting.",
+   "side": "White"
   }
  ]
 }
