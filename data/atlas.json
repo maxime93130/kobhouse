@@ -1,0 +1,334 @@
+{
+ "note": "The Opening Atlas. status: out (live on Amazon, needs asin) or soon. Covers, spines and palettes come from opening_atlas/sources_couvertures/pack (coll.dc.html, spines_print.dc.html).",
+ "prices": {
+  "amazon.com": "$24.99",
+  "amazon.co.uk": "£19.99",
+  "amazon.de": "€22.99",
+  "amazon.fr": "€22.99",
+  "amazon.es": "€22.99",
+  "amazon.it": "€22.99",
+  "amazon.nl": "€22.99"
+ },
+ "offers": [
+  [
+   "USD",
+   "24.99",
+   "amazon.com"
+  ],
+  [
+   "GBP",
+   "19.99",
+   "amazon.co.uk"
+  ],
+  [
+   "EUR",
+   "22.99",
+   "amazon.de"
+  ]
+ ],
+ "tomes": [
+  {
+   "num": "01",
+   "slug": "sicilian-defence",
+   "name": "Sicilian Defence",
+   "sub": "",
+   "place": "SICILY, 1617",
+   "moves": "1.e4 c5",
+   "bg": "#E4572E",
+   "fg": "#F6EEDC",
+   "ac": "#F4C542",
+   "blurb": "The favourite answer of the world's best players. An Italian master wrote it down in 1594. A Sicilian priest printed it in 1617.",
+   "status": "out",
+   "asin": "B0HWK72MCD",
+   "isbn": "9798153204697",
+   "side": "Black",
+   "tagline": "Play the Sicilian tonight.",
+   "lead": "One system for Black, with an answer to the moves you will meet most. Four traps, two legendary games, and the story of a name nobody can explain.",
+   "rules": [
+    "Castle before ...d6.",
+    "The g7 bishop is your dragon. Don’t swap it for nothing.",
+    "The c-file belongs to you: rook to c8.",
+    "If ...d5 is safe, play it.",
+    "Bishop on c4 before d4? Answer ...e6 and ...d5."
+   ],
+   "contents": [
+    [
+     "The Story",
+     7
+    ],
+    [
+     "The First Moves",
+     19
+    ],
+    [
+     "The Idea",
+     31
+    ],
+    [
+     "The Bishop on c4",
+     35
+    ],
+    [
+     "The c3 Family",
+     41
+    ],
+    [
+     "The Closed Doors",
+     47
+    ],
+    [
+     "The Bishop on b5",
+     53
+    ],
+    [
+     "Four Traps",
+     59
+    ],
+    [
+     "Legendary Game 1: London, 1834",
+     68
+    ],
+    [
+     "Legendary Game 2: Moscow, 1985",
+     78
+    ],
+    [
+     "The Champions",
+     88
+    ],
+    [
+     "Play It Tonight",
+     91
+    ]
+   ],
+   "spread_alt": "Pages 18 and 19: Why a Lemon?, and the first move 1.e4 c5 on a diagram",
+   "spread_cap": "Pages 18 and 19: why a lemon, then your first move.",
+   "excerpt": {
+    "page": 10,
+    "title": "The Priest of Militello",
+    "paras": [
+     "Pietro Carrera was born in Militello, a hill town in eastern Sicily, in the early 1570s. He was a priest, a historian and a chess enthusiast with big ideas.",
+     "In 1617 he published Il gioco de gli scacchi (The Game of Chess), in eight books. It was the first book ever printed in Militello, made at the request of his patron, Francesco Branciforte. Among its openings: Black meeting 1.e4 with the c-pawn. The Sicilian was in print, written by a Sicilian, in Sicily."
+    ]
+   },
+   "kdp_subtitle": "An Illustrated Chess Opening Book for Beginners: The Story, the Moves, the Traps and the Legendary Games of the Sicilian Defense"
+  },
+  {
+   "num": "02",
+   "slug": "italian-game",
+   "name": "Italian Game",
+   "sub": "",
+   "place": "ITALIA, 1620",
+   "moves": "1.e4 e5 2.Nf3 Nc6 3.Bc4",
+   "bg": "#3E7B4F",
+   "fg": "#F4C542",
+   "ac": "#F6EEDC",
+   "blurb": "One of the oldest openings in the book. Around 1620, the Italian master Gioachino Greco was already setting deadly traps with it.",
+   "status": "soon",
+   "asin": "",
+   "isbn": "9798153544304",
+   "side": "White",
+   "tagline": "Play the Italian tonight.",
+   "lead": "One calm system for White, with an answer to the replies you will meet most. Four traps, two legendary games and the story of an opening more than five hundred years old.",
+   "rules": [
+    "Build before you attack: d3, c3, castle, Re1.",
+    "Chased bishop? Step back to b3, and never swap it off yourself. c2 is the spare home.",
+    "Play h3 early to keep ...Bg4 and ...Ng4 away.",
+    "Push d4 when your pieces are ready, not before.",
+    "Never jump to g5 when Black’s queen can see it."
+   ],
+   "contents": [
+    [
+     "The Story",
+     7
+    ],
+    [
+     "The First Moves",
+     19
+    ],
+    [
+     "The Idea",
+     31
+    ],
+    [
+     "The Two Knights",
+     35
+    ],
+    [
+     "The Shy Replies",
+     41
+    ],
+    [
+     "The Knight Jump",
+     47
+    ],
+    [
+     "No Knight on c6",
+     53
+    ],
+    [
+     "Four Traps",
+     59
+    ],
+    [
+     "Legendary Game 1: Hastings, 1895",
+     68
+    ],
+    [
+     "Legendary Game 2: Riga, 1995",
+     78
+    ],
+    [
+     "The Champions",
+     88
+    ],
+    [
+     "Play It Tonight",
+     91
+    ]
+   ],
+   "spread_alt": "Pages 18 and 19: Why a Cypress?, and the first moves 1.e4 e5 on a diagram",
+   "spread_cap": "Pages 18 and 19: why a cypress, then your first move.",
+   "excerpt": {
+    "page": 11,
+    "title": "The Boy from Calabria",
+    "paras": [
+     "Gioachino Greco was born around 1600 in Celico, a village in the hills of Calabria, the toe of Italy. People called him il Calabrese, the Calabrian. We know almost nothing of his life outside his notebooks.",
+     "By 1620 he was in Rome, making handwritten chess manuals for rich patrons: one is dated February 1620, another went to Cardinal Alessandro Orsini.",
+     "His favourite plan with White was simple: bishop to c4, pawn to c3, then smash the centre with d4. His games are short, cruel and full of traps."
+    ]
+   },
+   "kdp_subtitle": "An Illustrated Chess Opening Book for Beginners: The Story, the Moves, the Traps and the Legendary Games of the Giuoco Piano"
+  },
+  {
+   "num": "03",
+   "slug": "queens-gambit",
+   "name": "Queen's Gambit",
+   "sub": "Accepted & Declined",
+   "place": "GÖTTINGEN, c. 1500",
+   "moves": "1.d4 d5 2.c4",
+   "bg": "#2B50C8",
+   "fg": "#F6EEDC",
+   "ac": "#F4C542",
+   "blurb": "White offers a pawn on move two. It is already in a chess manuscript written around 1500.",
+   "status": "soon"
+  },
+  {
+   "num": "04",
+   "slug": "spanish-game",
+   "name": "Spanish Game",
+   "sub": "Ruy Lopez",
+   "place": "SPAIN, 1561",
+   "moves": "1.e4 e5 2.Nf3 Nc6 3.Bb5",
+   "bg": "#F4C542",
+   "fg": "#D7322B",
+   "ac": "#E4572E",
+   "blurb": "Also called the Ruy Lopez, after the Spanish priest who wrote about it in 1561. Players still call its long squeeze the Spanish torture.",
+   "status": "soon"
+  },
+  {
+   "num": "05",
+   "slug": "caro-kann-defence",
+   "name": "Caro-Kann Defence",
+   "sub": "",
+   "place": "BERLIN, 1886",
+   "moves": "1.e4 c6",
+   "bg": "#A9C6F5",
+   "fg": "#1E2A78",
+   "ac": "#F6EEDC",
+   "blurb": "Named after Horatio Caro and Marcus Kann, who analysed it in the 1880s. Solid, patient, and very hard to break.",
+   "status": "soon"
+  },
+  {
+   "num": "06",
+   "slug": "french-defence",
+   "name": "French Defence",
+   "sub": "",
+   "place": "PARIS, 1834",
+   "moves": "1.e4 e6",
+   "bg": "#1E2A78",
+   "fg": "#F2A7C3",
+   "ac": "#F4C542",
+   "blurb": "It takes its name from a correspondence match between Paris and London in 1834, where the Paris players chose it.",
+   "status": "soon"
+  },
+  {
+   "num": "07",
+   "slug": "london-system",
+   "name": "London System",
+   "sub": "",
+   "place": "LONDON, 1922",
+   "moves": "1.d4 d5 2.Bf4",
+   "bg": "#A81C2C",
+   "fg": "#F7C1B8",
+   "ac": "#EE6A5B",
+   "blurb": "Named after the London tournament of 1922. A century later, it is the system of choice for players who want a plan from move one.",
+   "status": "soon"
+  },
+  {
+   "num": "08",
+   "slug": "scandinavian-defence",
+   "name": "Scandinavian Defence",
+   "sub": "",
+   "place": "SCANDINAVIA",
+   "moves": "1.e4 d5",
+   "bg": "#9FDCC0",
+   "fg": "#1E2A78",
+   "ac": "#2B50C8",
+   "blurb": "Black hits the centre on move one. It appears in one of the oldest recorded games of chess, played in the fifteenth century.",
+   "status": "soon"
+  },
+  {
+   "num": "09",
+   "slug": "kings-indian-defence",
+   "name": "King's Indian Defence",
+   "sub": "",
+   "place": "INDIA",
+   "moves": "1.d4 Nf6 2.c4 g6",
+   "bg": "#C8553D",
+   "fg": "#F6EEDC",
+   "ac": "#F4C542",
+   "blurb": "Black lets White take the centre, then attacks it. A favourite weapon of Bobby Fischer and Garry Kasparov.",
+   "status": "soon"
+  },
+  {
+   "num": "10",
+   "slug": "english-opening",
+   "name": "English Opening",
+   "sub": "",
+   "place": "LONDON, 1843",
+   "moves": "1.c4",
+   "bg": "#8E3B73",
+   "fg": "#F4C542",
+   "ac": "#F2A7C3",
+   "blurb": "Named after Howard Staunton, the English champion who played it in his famous 1843 match against Saint-Amant.",
+   "status": "soon"
+  },
+  {
+   "num": "11",
+   "slug": "scotch-game",
+   "name": "Scotch Game",
+   "sub": "",
+   "place": "EDINBURGH",
+   "moves": "1.e4 e5 2.Nf3 Nc6 3.d4",
+   "bg": "#E9B872",
+   "fg": "#3E7B4F",
+   "ac": "#D7322B",
+   "blurb": "Named after a correspondence match between Edinburgh and London in the 1820s. Kasparov brought it back to the top in 1990.",
+   "status": "soon"
+  },
+  {
+   "num": "12",
+   "slug": "vienna-game",
+   "name": "Vienna Game",
+   "sub": "",
+   "place": "VIENNA",
+   "moves": "1.e4 e5 2.Nc3",
+   "bg": "#D7322B",
+   "fg": "#F6EEDC",
+   "ac": "#F2A7C3",
+   "blurb": "White develops the queen's knight before the king's knight. Viennese players made it popular in the nineteenth century.",
+   "status": "soon"
+  }
+ ]
+}
