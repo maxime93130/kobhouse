@@ -16,7 +16,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="/assets/lp/cover-newyork.webp">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Anton-Regular.woff2" crossorigin>
-<script>(function(){var v=new URLSearchParams(location.search).get("v");if(v&&/^[a-z]+$/.test(v))document.documentElement.setAttribute("data-v",v);})();</script>
+<script>(function(){var q=new URLSearchParams(location.search),v=q.get("v"),u={"13":"d","18":"elementary","30":"elementary","28":"matetwo","29":"mystery","23":"enquete","26":"enquete","27":"enquete","24":"echec","25":"dame","07":"d","22":"d"}[q.get("utm_content")];if(u&&q.get("utm_source")==="meta")v=u;if(v&&/^[a-z]+$/.test(v))document.documentElement.setAttribute("data-v",v);})();</script>
 <style>
 @font-face{font-family:'Anton';src:url(/assets/fonts/Anton-Regular.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Nunito';font-weight:400;src:url(/assets/fonts/Nunito-Regular.woff2) format('woff2');font-display:swap}
@@ -38,6 +38,7 @@ a{color:inherit}
 .logo .k svg{width:27px;margin:0 2px}
 .logo .h{font-family:'Space Mono',monospace;font-weight:700;font-size:8px;letter-spacing:5px;margin-left:4px;margin-top:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--acc);color:#000;text-decoration:none;font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:21px;letter-spacing:.6px;padding:15px 24px;border:3px solid #000;box-shadow:6px 6px 0 #000;transition:transform .12s,box-shadow .12s;cursor:pointer}
+.btn .nw{white-space:nowrap}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #000}
 .btn svg{width:22px;height:22px;flex:none}
 .btn.sm{font-size:15px;padding:8px 14px;box-shadow:4px 4px 0 #000}
@@ -48,7 +49,8 @@ a{color:inherit}
 .hero .d{font-size:clamp(40px,7.4vw,76px)}
 .hero .d span{display:block}
 .hero .d .b{color:var(--acc);text-shadow:3px 3px 0 #000}
-.hero .sub{font-size:19px;max-width:560px;margin:18px 0 16px}
+.hero .buy{margin-top:20px}
+.hero .sub{font-size:19px;max-width:560px;margin:20px 0 16px}
 .what{background:#fff;color:#000;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:12px 14px;font-size:17px;line-height:1.4;max-width:560px;margin:18px 0 0;transform:rotate(-.6deg)}
 .what b{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.4px;font-size:18px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
@@ -107,17 +109,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .bar .btn{font-size:16px;padding:10px 14px;box-shadow:4px 4px 0 #000}
 @media(min-width:861px){.bar{display:none}}
 @media(max-width:860px){
- .hero .wrap{grid-template-columns:1fr;gap:26px}
- .hero{padding:22px 0 38px}
- .cover{grid-row:1;max-width:165px;margin-top:4px}
+ .hero .wrap{grid-template-columns:1fr;gap:16px}
+ .hero{padding:16px 0 34px}
+ .cover{grid-row:1;max-width:142px;margin-top:0}
+ .hero .sticker span{display:none}
+ .hero .eyebrow{display:none}
+ .top .wrap{padding-top:8px;padding-bottom:8px}
  .sticker span{font-size:9px;padding:5px 7px;left:-30px;bottom:14px;max-width:120px}
- .hero .d{font-size:41px}
+ .hero .d{font-size:clamp(32px,9.6vw,39px)}
+ .hero .buy{margin-top:14px;flex-wrap:nowrap;gap:14px}.hero .buy .btn{width:auto;flex:1;padding:13px 12px;font-size:20px}.hero .price{font-size:22px;line-height:1.05;max-width:84px}
  .hero .sub{font-size:17px}
  .what{font-size:15.5px}
  .grid3,.grid4{grid-template-columns:1fr}
  .series{grid-template-columns:1fr 1fr}
  .buy .btn{width:100%}
- section.s{padding:44px 0}
+ section.s{padding:38px 0}
 }
 .ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:620px;margin:0 auto;background:#fff;color:#000;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:16px 18px;font-size:14.5px;line-height:1.45}
 .ck p{margin:0 0 12px}
@@ -125,6 +131,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .ck .r{display:flex;gap:10px;flex-wrap:wrap}
 .ck button{flex:1;min-width:130px;min-height:44px;font:700 15px 'Nunito',system-ui,sans-serif;border:3px solid #000;background:#fff;color:#000;cursor:pointer;padding:8px 12px}
 .ck button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:860px){.ck{left:0;right:0;bottom:0;border-width:3px 0 0;box-shadow:none;padding:9px 14px calc(9px + env(safe-area-inset-bottom));font-size:13px;line-height:1.3}.ck p{margin:0 0 7px}.ck button{padding:3px 10px;border-width:2px;font-size:14px}}
 .cklink{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 .vid .vidin{display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center}
 .vidbox{position:relative;border:3px solid #000;box-shadow:10px 10px 0 #000;background:#000;transform:rotate(-1.5deg)}
@@ -145,16 +152,102 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .badges li:before{content:'\2713\00a0';font-weight:700}
 .badges a{text-decoration:underline}
 @media(max-width:860px){.stats{grid-template-columns:1fr 1fr}.stat b{font-size:38px}.proof{margin-top:34px}}
+/* Murder Mate v2 */
+h2.d,.mh .d{text-wrap:balance}
+html[lang=fr] .s h2.d{line-height:1.17}
+.mh{background:var(--bg);color:var(--fg);border-bottom:3px solid #000}
+.mh .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(640px,82vh)}
+.mh .tx{align-self:center;justify-self:end;width:100%;max-width:560px;padding:36px 36px 36px 20px}
+.mh .d,.s h2.d{line-height:1.06}
+.mh .d{font-size:clamp(44px,5.6vw,80px)}
+.mh .d span{display:block}.mh .d .b{color:var(--acc);text-shadow:3px 3px 0 #000}
+.mh .d.long{font-size:clamp(38px,4.3vw,60px)}
+.mh .wh{font-size:20px;line-height:1.35;margin:16px 0 0;max-width:500px;font-weight:700}
+.mh .buy{margin:22px 0 0}
+.mh .sub{font-size:17px;margin:20px 0 0;max-width:500px}
+.mh .price{font-size:26px}
+.mh .note{margin-top:10px}
+.mh .ph{position:relative;border-left:3px solid #000;background:#000}
+.mh .ph [data-show]{position:absolute;inset:0}
+.mh .ph img{width:100%;height:100%;object-fit:cover}
+.case{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);column-gap:44px}
+.case .bd{grid-column:1;grid-row:1/3;align-self:center}.case .tt{align-self:end}
+.bd{display:grid;grid-template-columns:repeat(8,1fr);border:3px solid #000;box-shadow:8px 8px 0 #000;aspect-ratio:1;background:#fff}
+.bd i{position:relative;display:block;aspect-ratio:1}
+.bd i.k{background:var(--acc)}
+.bd i svg{position:absolute;inset:4%;width:92%;height:92%}
+.bd i b{position:absolute;right:0;top:0;background:#000;color:#fff;font:700 11px/16px 'Space Mono',monospace;width:16px;text-align:center;z-index:2}
+.bd i.on{box-shadow:inset 0 0 0 4px #D62828}
+.bd i.dead svg{transform:rotate(90deg)}
+.sus{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.sus button{display:flex;align-items:center;gap:10px;min-height:52px;background:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;font:400 19px/1 'Anton',Impact,sans-serif;text-transform:uppercase;padding:8px 12px;cursor:pointer;text-align:left;color:#000}
+.sus button b{background:#000;color:#fff;font:700 13px/22px 'Space Mono',monospace;width:22px;text-align:center;flex:none}
+.sus button[aria-pressed=true]{background:#E9E3D3;box-shadow:none}
+.sus button.ok{background:#1F9D55;color:#fff}
+.sus button:focus-visible,.btn:focus-visible{outline:3px solid #000;outline-offset:3px}
+.vd{min-height:52px;font-size:17px;margin:0}
+.vd b{font-weight:700}
+.vk{margin-top:14px}.vk p{margin:0 0 14px;font-size:17px}
+.case .lead{margin-bottom:16px}
+.how{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px;align-items:center}
+.how ol{list-style:none;margin:0;padding:0;counter-reset:n}
+.how li{counter-increment:n;position:relative;padding:0 0 16px 50px;font-size:16px}
+.how li:before{content:counter(n);position:absolute;left:0;top:0;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--fg);border:3px solid #000;font:400 18px/1 'Anton',Impact,sans-serif}
+.how li b{display:block;font:400 21px/1.15 'Anton',Impact,sans-serif;text-transform:uppercase}
+.band{background:var(--acc);border-top:3px solid #000;border-bottom:3px solid #000;padding:26px 0}
+.band .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.band .d{font-size:clamp(26px,3.6vw,40px)}
+.band .btn{background:#000;color:#fff;box-shadow:none}
+.lvl{list-style:none;margin:0;padding:0;border-top:3px solid #000}
+.lvl li{display:grid;grid-template-columns:230px 1fr auto;gap:18px;align-items:baseline;border-bottom:3px solid #000;padding:12px 2px}
+.lvl b{font:400 22px/1.1 'Anton',Impact,sans-serif;text-transform:uppercase}
+.lvl .mono{font-size:11px;letter-spacing:1px}
+.bks{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.bks.two{grid-template-columns:1fr 1fr;gap:36px}
+.bks>div{display:flex;flex-direction:column}
+.bks img{border:3px solid #000;box-shadow:6px 6px 0 #000;margin-bottom:14px;width:100%}
+.bks b{font:400 23px/1.05 'Anton',Impact,sans-serif;text-transform:uppercase}
+.bks p{margin:4px 0 12px;font-size:15px;flex:1}
+@media(min-width:861px){.bks.two>div{display:grid;grid-template-columns:210px 1fr;grid-template-rows:auto auto auto 1fr;column-gap:26px;align-items:start}.bks.two>div>a:first-child{grid-row:1/5}.bks.two b{font-size:32px}.bks.two p{font-size:17px}.bks.two .btn{justify-self:start}}
+.vid .badges{justify-content:flex-start}
+.tws{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tws b{display:block;font:400 21px/1.15 'Anton',Impact,sans-serif;text-transform:uppercase;border-top:6px solid var(--bg);padding-top:10px;margin-bottom:6px}
+.tws p{margin:0;font-size:16px}
+@media(max-width:860px){
+ .mh .in{display:flex;flex-direction:column;min-height:0}
+ .mh .ph{order:-1;border-left:0;border-bottom:3px solid #000}
+ .mh .ph [data-show]{position:static}
+ .mh .ph img{height:min(var(--mh,66vw),44vh)}
+ .mh .tx{max-width:none;padding:12px 16px 28px}
+ .mh .d,.mh .d.long{font-size:clamp(30px,9.6vw,39px)}
+ .mh .d.long{font-size:clamp(25px,7.6vw,31px)}
+ .mh .wh{font-size:15.5px;line-height:1.3;margin-top:7px}
+ .mh .buy{margin-top:11px;flex-wrap:nowrap;gap:12px}
+ .mh .buy .btn{width:auto;flex:1;padding:11px 10px;font-size:19px;box-shadow:4px 4px 0 #000}
+ .mh .price{font-size:21px;line-height:1.05;max-width:80px}
+ .mh .sub{font-size:16px;margin-top:16px}
+ .case,.how{grid-template-columns:1fr;gap:22px}
+ .case .bd{grid-column:auto;grid-row:auto;width:100%;max-width:440px}.case .lead{margin-bottom:0}.case{gap:18px}
+ .how .fig{overflow:hidden}.how .fig img{height:87vw;object-fit:cover;object-position:0 50%}
+ .lvl li{grid-template-columns:1fr auto;gap:2px 10px}.lvl li span:nth-child(2){grid-row:2;grid-column:1/3;font-size:15px}
+ .bks,.bks.two{grid-template-columns:1fr 1fr;gap:22px 16px}
+ .bks .btn{width:100%;padding:10px 4px;gap:7px;font-size:14.5px}
+ .tws{grid-template-columns:1fr;gap:18px}
+ .band .btn{width:100%}
+ .vidbox{max-width:250px}
+}
+@media(max-width:860px) and (max-height:600px){.mh .ph img{height:34vh}.mh .wh{font-size:14.5px}.cover{max-width:96px}.ck{font-size:12px}}
+@media(max-width:340px){.btn,.mh .buy .btn{font-size:16px;padding-left:8px;padding-right:8px;gap:7px}.mh .price{font-size:18px}.mh .d,.mh .d.long{font-size:25px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 [data-show]:not([data-show="d"]){display:none}html[data-v="slow"] [data-show="d"]{display:none}html[data-v="slow"] [data-show="slow"]{display:block}html[data-v="gift"] [data-show="d"]{display:none}html[data-v="gift"] [data-show="gift"]{display:block}html[data-v="city"] [data-show="d"]{display:none}html[data-v="city"] [data-show="city"]{display:block}</style>
 </head>
 <body>
 <div class="top"><div class="wrap"><a class="logo" href="/" aria-label="Kob House"><span class="k">K<svg viewBox="0 0 120 100" aria-hidden="true"><g fill="currentColor"><circle cx="34" cy="26" r="22"/><circle cx="86" cy="26" r="22"/><path d="M6 46 Q60 14 114 46 L114 66 Q114 96 60 96 Q6 96 6 66 Z"/></g><g fill="#fff"><circle cx="34" cy="26" r="11"/><circle cx="86" cy="26" r="11"/></g><g fill="currentColor"><circle cx="38" cy="28" r="6"/><circle cx="90" cy="28" r="6"/></g><path d="M28 70 Q60 92 92 70" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></svg>B</span><span class="h">HOUSE</span></a><a class="btn sm" data-asin="B0HL6TNCSW" data-book="map-newyork" data-place="top" href="https://www.amazon.com/dp/B0HL6TNCSW"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l2.4 12.5a2 2 0 0 0 2 1.5h8.6a2 2 0 0 0 2-1.5L22 7H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg> Buy</a></div></div><section class="hero"><div class="wrap">
-<div><span class="mono eyebrow">Murder Map · New York · deduction puzzle book</span><div data-show="d"><h1 class="d"><span>17,280 doors. One grid.</span><span class="b">One killer.</span></h1><p class="sub">Three cases inspired by New York urban legends, pencilled into a taxi driver&#x27;s street atlas. Twenty-four real neighborhoods, and a grid nobody walks diagonally.</p></div><div data-show="slow"><p class="d"><span>Two hours where</span><span class="b">your phone doesn&#x27;t exist.</span></p><p class="sub">One pen, one real map of New York, one murder. About two hours per case, every witness tells the truth, and exactly one door is left at the end.</p></div><div data-show="gift"><p class="d"><span>For the friend who finishes</span><span class="b">every puzzle book in a weekend.</span></p><p class="sub">Three murder cases on a real map of New York, about two hours each. Hard, never unfair, exactly one solution. Paperback, printed and shipped by Amazon.</p></div><div data-show="city"><p class="d"><span>Nobody in Manhattan walks diagonally.</span><span class="b">Neither did the killer.</span></p><p class="sub">A deduction puzzle book for adults: three murder cases, 17,280 real addresses, one killer. No knowledge of New York needed, just a pen.</p></div><ul class="tags"><li>3 cases</li><li>24 real neighborhoods</li><li>The grid twist</li><li>One solution</li></ul>
-<div class="buy"><a class="btn" data-asin="B0HL6TNCSW" data-book="map-newyork" data-place="hero" href="https://www.amazon.com/dp/B0HL6TNCSW"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l2.4 12.5a2 2 0 0 0 2 1.5h8.6a2 2 0 0 0 2-1.5L22 7H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg> Buy on <span class="mk">Amazon</span></a><span class="price" data-price="map"></span></div>
+<div><span class="mono eyebrow">Murder Map · New York · deduction puzzle book</span><div data-show="d"><h1 class="d"><span>17,280 doors. One grid.</span><span class="b">One killer.</span></h1></div><div data-show="slow"><p class="d"><span>Two hours where</span><span class="b">your phone doesn&#x27;t exist.</span></p></div><div data-show="gift"><p class="d"><span>For the friend who finishes</span><span class="b">every puzzle book in a weekend.</span></p></div><div data-show="city"><p class="d"><span>Nobody in Manhattan walks diagonally.</span><span class="b">Neither did the killer.</span></p></div>
+<div class="buy"><a class="btn" data-asin="B0HL6TNCSW" data-book="map-newyork" data-place="hero" href="https://www.amazon.com/dp/B0HL6TNCSW"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l2.4 12.5a2 2 0 0 0 2 1.5h8.6a2 2 0 0 0 2-1.5L22 7H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg> <span class="nw">Buy on <span class="mk">Amazon</span></span></a><span class="price" data-price="map"></span></div><p class="sub" data-show="d">Three cases inspired by New York urban legends, pencilled into a taxi driver&#x27;s street atlas. Twenty-four real neighborhoods, and a grid nobody walks diagonally.</p><p class="sub" data-show="slow">One pen, one real map of New York, one murder. About two hours per case, every witness tells the truth, and exactly one door is left at the end.</p><p class="sub" data-show="gift">Three murder cases on a real map of New York, about two hours each. Hard, never unfair, exactly one solution. Paperback, printed and shipped by Amazon.</p><p class="sub" data-show="city">A deduction puzzle book for adults: three murder cases, 17,280 real addresses, one killer. No knowledge of New York needed, just a pen.</p><ul class="tags"><li>3 cases</li><li>24 real neighborhoods</li><li>The grid twist</li><li>One solution</li></ul>
 <p class="note">Paperback · printed and shipped by Amazon · no knowledge of New York needed</p></div>
 <div class="cover sticker"><span>About 2 hours per case</span><img src="/assets/lp/cover-newyork.webp" width="640" height="960" alt="Murder Map: New York cover" fetchpriority="high"></div>
-</div></section><section class="s vid"><div class="wrap"><div class="vidin"><div class="vidbox"><video data-src="/assets/lp/video-map.mp4" poster="/assets/lp/video-map-poster.webp" muted loop playsinline preload="none" width="540" height="960" aria-label="One city. One killer. Your pen."></video><button type="button" class="snd">Tap for sound</button></div><div><span class="mono kick">Murder Map</span><h2 class="d">One city. One killer. Your pen.</h2><ul class="vpts"><li><b>3 cases, 2 hours each</b>Long, satisfying deduction, not a ten-minute puzzle.</li><li><b>A real city map</b>Thousands of real addresses. Cross them out until one door is left.</li><li><b>The screen-free gift</b>For puzzle lovers who finish everything too fast.</li></ul><p class="vnote">Filmed with Murder Map: Paris. Every city works the same way.</p></div></div><div class="proof"><div class="stats"><div class="stat"><b>3</b><span>murders per book</span></div><div class="stat"><b>2 h</b><span>of play per case</span></div><div class="stat"><b>17,280</b><span>real addresses</span></div><div class="stat"><b>1</b><span>door left at the end</span></div></div><ul class="badges"><li>Printed and shipped by Amazon</li><li>Full solutions at the back</li><li>Just you and a pen</li></ul></div></div></section><section class="s w"><div class="wrap"><span class="mono kick">How it works</span><h2 class="d">Read. Hatch. Cross out. One door is left.</h2><p class="lead">You will know the rules in two minutes. You will need about two hours per case.</p><div class="grid4"><div class="card"><span class="n">1</span><h3>Read the statement</h3><p>Every witness gives you one fact. None of them lies. Each fact rules out part of the city.</p></div><div class="card"><span class="n">2</span><h3>Strike out districts</h3><p>Hatch the districts the clue eliminates on the printed map. Each case has its own map, so you can write all over it.</p></div><div class="card"><span class="n">3</span><h3>Strike out streets</h3><p>Six real streets per district. Cross out the ones that no longer fit.</p></div><div class="card"><span class="n">4</span><h3>Cross out the doors</h3><p>Numbers 1 to 120 on every street. Keep going until a single door survives, then check the verification code.</p></div></div></div></section><section class="s"><div class="wrap"><span class="mono kick">The real city</span><h2 class="d">The real New York, door by door.</h2><div class="fig"><img src="/assets/lp/real-newyork.webp" width="1400" height="866" alt="The real map of New York used in the book" loading="lazy"></div></div></section><section class="s w"><div class="wrap"><span class="mono kick">The grid twist</span><h2 class="d">This time, count the blocks.</h2><p class="lead">Manhattan is cut into squares lettered A to F and numbered 1 to 22. Witnesses tell you how far they walked, up, down or across, never diagonally. Count the squares and strike out everything too near or too far.</p><div class="fig"><img src="/assets/lp/twist-newyork.webp" width="1400" height="866" alt="The grid twist" loading="lazy"></div></div></section><section class="s"><div class="wrap"><span class="mono kick">The slow puzzle</span><h2 class="d">Not a ten-minute puzzle. Two hours of one thing.</h2><div class="grid4"><div class="card"><span class="mono">Calm</span><h3>Calm is a method</h3><p>A clear task, a simple gesture, progress you can see. Cross out the city one line at a time and let the rest of the day wait.</p></div><div class="card"><span class="mono">Focus</span><h3>Two hours, no screen</h3><p>Paper, pen, sixteen statements. Nothing to swipe, nothing to check, nothing to charge.</p></div><div class="card"><span class="mono">Finish</span><h3>You earn the ending</h3><p>Every hatched district is work you did. When one door is left, the code at the back confirms it.</p></div><div class="card"><span class="mono">Fair</span><h3>Hard, never unfair</h3><p>Every witness tells the truth. Every case has exactly one solution, checked by an independent solver before printing.</p></div></div></div></section><section class="s w"><div class="wrap"><span class="mono kick">Three cases</span><h2 class="d">Three crime scenes. One killer each.</h2><div class="grid3"><div class="card c2"><span class="mono">Case 1 · about 2 hours</span><h3>The Alligator King</h3><p>A sewer inspector who swore there was something under Manhattan, and finally had it on film.</p></div><div class="card c2"><span class="mono">Case 2 · about 2 hours</span><h3>The Weeping Woman</h3><p>A night nurse who laughed at the legend, until the crying started under her window.</p></div><div class="card c2"><span class="mono">Case 3 · about 2 hours</span><h3>The Penny</h3><p>A coin dealer found under a tower, a 1943 copper penny closed in his fist.</p></div></div></div></section><section class="s"><div class="wrap"><span class="mono kick">Who it is for</span><h2 class="d">Made for slow evenings.</h2><div class="grid3"><div class="card"><span class="mono">For</span><h3>Puzzle and Murdle fans</h3><p>For people who finish logic puzzles too fast and want one long, satisfying case instead.</p></div><div class="card"><span class="mono">For</span><h3>Screen-free evenings</h3><p>A rainy Sunday, a long flight, a quiet evening. One pen, one city, one thing on your mind.</p></div><div class="card"><span class="mono">For</span><h3>A gift for New York lovers</h3><p>For the friend who has been to New York, dreams of going, or never stops talking about it.</p></div></div></div></section><section class="s w"><div class="wrap"><span class="mono kick">Questions</span><h2 class="d">Before you buy.</h2><div class="faq"><details><summary>Do I need to know New York?</summary><p>No. Everything you need is printed on the page: the map, the streets, the numbers and the clues.</p></details><details><summary>How hard is it?</summary><p>Hard, never unfair. About two hours per case, every witness tells the truth, and each case has exactly one solution, checked by an independent solver.</p></details><details><summary>What do I need?</summary><p>A pen. Each case has its own printed map and grids, so you can mark the book up freely.</p></details><details><summary>Do I need to read the series in order?</summary><p>No. Paris, Tokyo and New York each stand alone. Tokyo and New York add a twist to the method.</p></details><details><summary>Is it a good gift?</summary><p>Yes: three evenings of play for one book, for anyone who likes mysteries, logic puzzles or the city on the cover.</p></details></div></div></section><section class="s"><div class="wrap"><span class="mono kick">The series</span><h2 class="d">One city per book. One killer per case.</h2><div class="series"><a class="vol" href="/go/murder-map-paris/"><img src="/assets/lp/cover-paris.webp" width="640" height="960" alt="Murder Map: Paris cover" loading="lazy"><b>Paris</b><span>14,400 addresses</span><em>The original</em></a><a class="vol" href="/go/murder-map-tokyo/"><img src="/assets/lp/cover-tokyo.webp" width="640" height="960" alt="Murder Map: Tokyo cover" loading="lazy"><b>Tokyo</b><span>16,560 addresses</span><em>The Yamanote twist</em></a></div></div></section><section class="s final"><div class="wrap"><h2 class="d" style="font-size:clamp(34px,6vw,60px)">17,280 doors. One grid. One killer.</h2><p class="lead" style="margin:14px auto 26px">3 cases · about 2 hours each · one solution</p><div class="buy"><a class="btn ink" data-asin="B0HL6TNCSW" data-book="map-newyork" data-place="final" href="https://www.amazon.com/dp/B0HL6TNCSW"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l2.4 12.5a2 2 0 0 0 2 1.5h8.6a2 2 0 0 0 2-1.5L22 7H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg> Buy on <span class="mk">Amazon</span></a><span class="price" data-price="map"></span></div></div></section><footer><div class="wrap"><div>© 2026 Kob House · Pen-and-paper mysteries with exactly one solution.</div><div><a href="/legal.html">Legal notice</a> · <button type="button" class="cklink">Cookies</button> · <a href="mailto:contact@kobhouse.com">contact@kobhouse.com</a></div></div></footer><div class="bar" aria-hidden="false"><img src="/assets/lp/cover-newyork.webp" width="38" height="57" alt=""><div class="t"><b>Murder Map: New York</b><span><span data-price="map"></span> · Paperback</span></div><a class="btn" data-asin="B0HL6TNCSW" data-book="map-newyork" data-place="bar" href="https://www.amazon.com/dp/B0HL6TNCSW">Buy</a></div><div class="ck" id="ck" role="region" aria-label="Cookies" hidden><p>With your consent we use the Meta pixel (cookies) to measure which ads brought you here and which ones lead to Amazon. Without it, nothing is stored. <a href="/legal.html">Learn more</a></p><div class="r"><button type="button" data-ck="no">Decline</button><button type="button" data-ck="yes">Accept</button></div></div>
+</div></section><section class="s vid"><div class="wrap"><div class="vidin"><div class="vidbox"><video data-src="/assets/lp/video-map.mp4" poster="/assets/lp/video-map-poster.webp" muted loop playsinline preload="none" width="540" height="960" aria-label="One city. One killer. Your pen."></video><button type="button" class="snd">Tap for sound</button></div><div><span class="mono kick">Murder Map</span><h2 class="d">One city. One killer. Your pen.</h2><ul class="vpts"><li><b>3 cases, 2 hours each</b>Long, satisfying deduction, not a ten-minute puzzle.</li><li><b>A real city map</b>Thousands of real addresses. Cross them out until one door is left.</li><li><b>The screen-free gift</b>For puzzle lovers who finish everything too fast.</li></ul><p class="vnote">Filmed with Murder Map: Paris. Every city works the same way.</p></div></div><div class="proof"><div class="stats"><div class="stat"><b>3</b><span>murders per book</span></div><div class="stat"><b>2 h</b><span>of play per case</span></div><div class="stat"><b>17,280</b><span>real addresses</span></div><div class="stat"><b>1</b><span>door left at the end</span></div></div><ul class="badges"><li>Printed and shipped by Amazon</li><li>Full solutions at the back</li><li>Just you and a pen</li></ul></div></div></section><section class="s w"><div class="wrap"><span class="mono kick">How it works</span><h2 class="d">Read. Hatch. Cross out. One door is left.</h2><p class="lead">You will know the rules in two minutes. You will need about two hours per case.</p><div class="grid4"><div class="card"><span class="n">1</span><h3>Read the statement</h3><p>Every witness gives you one fact. None of them lies. Each fact rules out part of the city.</p></div><div class="card"><span class="n">2</span><h3>Strike out districts</h3><p>Hatch the districts the clue eliminates on the printed map. Each case has its own map, so you can write all over it.</p></div><div class="card"><span class="n">3</span><h3>Strike out streets</h3><p>Six real streets per district. Cross out the ones that no longer fit.</p></div><div class="card"><span class="n">4</span><h3>Cross out the doors</h3><p>Numbers 1 to 120 on every street. Keep going until a single door survives, then check the verification code.</p></div></div></div></section><section class="s"><div class="wrap"><span class="mono kick">The real city</span><h2 class="d">The real New York, door by door.</h2><div class="fig"><img src="/assets/lp/real-newyork.webp" width="1400" height="866" alt="The real map of New York used in the book" loading="lazy"></div></div></section><section class="s w"><div class="wrap"><span class="mono kick">The grid twist</span><h2 class="d">This time, count the blocks.</h2><p class="lead">Manhattan is cut into squares lettered A to F and numbered 1 to 22. Witnesses tell you how far they walked, up, down or across, never diagonally. Count the squares and strike out everything too near or too far.</p><div class="fig"><img src="/assets/lp/twist-newyork.webp" width="1400" height="866" alt="The grid twist" loading="lazy"></div></div></section><section class="s"><div class="wrap"><span class="mono kick">The slow puzzle</span><h2 class="d">Not a ten-minute puzzle. Two hours of one thing.</h2><div class="grid4"><div class="card"><span class="mono">Calm</span><h3>Calm is a method</h3><p>A clear task, a simple gesture, progress you can see. Cross out the city one line at a time and let the rest of the day wait.</p></div><div class="card"><span class="mono">Focus</span><h3>Two hours, no screen</h3><p>Paper, pen, sixteen statements. Nothing to swipe, nothing to check, nothing to charge.</p></div><div class="card"><span class="mono">Finish</span><h3>You earn the ending</h3><p>Every hatched district is work you did. When one door is left, the code at the back confirms it.</p></div><div class="card"><span class="mono">Fair</span><h3>Hard, never unfair</h3><p>Every witness tells the truth. Every case has exactly one solution, checked by an independent solver before printing.</p></div></div></div></section><section class="s w"><div class="wrap"><span class="mono kick">Three cases</span><h2 class="d">Three crime scenes. One killer each.</h2><div class="grid3"><div class="card c2"><span class="mono">Case 1 · about 2 hours</span><h3>The Alligator King</h3><p>A sewer inspector who swore there was something under Manhattan, and finally had it on film.</p></div><div class="card c2"><span class="mono">Case 2 · about 2 hours</span><h3>The Weeping Woman</h3><p>A night nurse who laughed at the legend, until the crying started under her window.</p></div><div class="card c2"><span class="mono">Case 3 · about 2 hours</span><h3>The Penny</h3><p>A coin dealer found under a tower, a 1943 copper penny closed in his fist.</p></div></div></div></section><section class="s"><div class="wrap"><span class="mono kick">Who it is for</span><h2 class="d">Made for slow evenings.</h2><div class="grid3"><div class="card"><span class="mono">For</span><h3>Puzzle and Murdle fans</h3><p>For people who finish logic puzzles too fast and want one long, satisfying case instead.</p></div><div class="card"><span class="mono">For</span><h3>Screen-free evenings</h3><p>A rainy Sunday, a long flight, a quiet evening. One pen, one city, one thing on your mind.</p></div><div class="card"><span class="mono">For</span><h3>A gift for New York lovers</h3><p>For the friend who has been to New York, dreams of going, or never stops talking about it.</p></div></div></div></section><section class="s w"><div class="wrap"><span class="mono kick">Questions</span><h2 class="d">Before you buy.</h2><div class="faq"><details><summary>Do I need to know New York?</summary><p>No. Everything you need is printed on the page: the map, the streets, the numbers and the clues.</p></details><details><summary>How hard is it?</summary><p>Hard, never unfair. About two hours per case, every witness tells the truth, and each case has exactly one solution, checked by an independent solver.</p></details><details><summary>What do I need?</summary><p>A pen. Each case has its own printed map and grids, so you can mark the book up freely.</p></details><details><summary>Do I need to read the series in order?</summary><p>No. Paris, Tokyo and New York each stand alone. Tokyo and New York add a twist to the method.</p></details><details><summary>Is it a good gift?</summary><p>Yes: three evenings of play for one book, for anyone who likes mysteries, logic puzzles or the city on the cover.</p></details></div></div></section><section class="s"><div class="wrap"><span class="mono kick">The series</span><h2 class="d">One city per book. One killer per case.</h2><div class="series"><a class="vol" href="/go/murder-map-paris/"><img src="/assets/lp/cover-paris.webp" width="640" height="960" alt="Murder Map: Paris cover" loading="lazy"><b>Paris</b><span>14,400 addresses</span><em>The original</em></a><a class="vol" href="/go/murder-map-tokyo/"><img src="/assets/lp/cover-tokyo.webp" width="640" height="960" alt="Murder Map: Tokyo cover" loading="lazy"><b>Tokyo</b><span>16,560 addresses</span><em>The Yamanote twist</em></a></div></div></section><section class="s final"><div class="wrap"><h2 class="d" style="font-size:clamp(34px,6vw,60px)">17,280 doors. One grid. One killer.</h2><p class="lead" style="margin:14px auto 26px">3 cases · about 2 hours each · one solution</p><div class="buy"><a class="btn ink" data-asin="B0HL6TNCSW" data-book="map-newyork" data-place="final" href="https://www.amazon.com/dp/B0HL6TNCSW"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l2.4 12.5a2 2 0 0 0 2 1.5h8.6a2 2 0 0 0 2-1.5L22 7H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg> <span class="nw">Buy on <span class="mk">Amazon</span></span></a><span class="price" data-price="map"></span></div></div></section><footer><div class="wrap"><div>© 2026 Kob House · Pen-and-paper mysteries with exactly one solution.</div><div><a href="/legal.html">Legal notice</a> · <button type="button" class="cklink">Cookies</button> · <a href="mailto:contact@kobhouse.com">contact@kobhouse.com</a></div></div></footer><div class="bar" aria-hidden="false"><img src="/assets/lp/cover-newyork.webp" width="38" height="57" alt=""><div class="t"><b>Murder Map: New York</b><span><span data-price="map"></span> · Paperback</span></div><a class="btn" data-asin="B0HL6TNCSW" data-book="map-newyork" data-place="bar" href="https://www.amazon.com/dp/B0HL6TNCSW">Buy</a></div><div class="ck" id="ck" role="region" aria-label="Cookies" hidden><p>May we use the Meta pixel (cookies) to measure our ads? Without consent, nothing is stored. <a href="/legal.html">Learn more</a></p><div class="r"><button type="button" data-ck="no">Decline</button><button type="button" data-ck="yes">Accept</button></div></div>
 <script>
 (function(){
 var Q=new URLSearchParams(location.search);
@@ -181,7 +274,7 @@ document.querySelectorAll("[data-asin]").forEach(function(a){
   a.rel="noopener";
   var mk=a.querySelector(".mk"); if(mk)mk.textContent=label;
   a.addEventListener("click",function(ev){
-    var p={book:a.getAttribute("data-book")||"",market:host,variant:Q.get("v")||"default",place:a.getAttribute("data-place")||""};
+    var p={book:a.getAttribute("data-book")||"",market:host,variant:document.documentElement.getAttribute("data-v")||"default",place:a.getAttribute("data-place")||""};
     var sent=false;
     try{if(window.fbq){fbq("trackCustom","AmazonClick",p);sent=true;}}catch(e){}
     try{if(window.gtag)gtag("event","amazon_click",p);}catch(e){}
@@ -200,7 +293,7 @@ function pixel(){
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
   fbq("init",PID);fbq("track","PageView");
   var be=document.querySelector("[data-book]"),bk=be?be.getAttribute("data-book"):"";
-  fbq("track","ViewContent",{content_name:bk||"",content_category:"book",variant:Q.get("v")||"default",market:host});
+  fbq("track","ViewContent",{content_name:bk||"",content_category:"book",variant:document.documentElement.getAttribute("data-v")||"default",market:host});
 }
 function show(){if(ck)ck.hidden=false;}
 function choose(v){setC(v);if(ck)ck.hidden=true;if(v==="yes")pixel();else if(window.fbq){location.reload();}}
@@ -210,7 +303,7 @@ if(ck){
 }
 document.querySelectorAll(".cklink").forEach(function(b){b.addEventListener("click",show);});
 var c0=getC(); if(c0==="yes")pixel(); else if(c0===null)show();
-var bar=document.querySelector(".bar"), hb=document.querySelector(".hero .btn");
+var bar=document.querySelector(".bar"), hb=document.querySelector(".hero .btn,.mh .btn");
 if(bar&&hb&&"IntersectionObserver" in window){
   new IntersectionObserver(function(e){bar.classList.toggle("on",!e[0].isIntersecting);}).observe(hb);
 }
@@ -223,6 +316,16 @@ document.querySelectorAll('.vidbox').forEach(function(b){
   btn.setAttribute('data-on',btn.textContent); btn.setAttribute('data-off', document.documentElement.lang==='fr'?'Couper le son':'Mute');
 });
 })();
+
+/* the little case: four suspects, one mate */
+document.querySelectorAll(".case").forEach(function(c){
+  var vd=c.querySelector(".vd"),vk=c.querySelector(".vk");
+  c.querySelectorAll(".sus button").forEach(function(b){b.addEventListener("click",function(){
+    c.querySelectorAll(".sus button").forEach(function(x){x.setAttribute("aria-pressed",x===b);});
+    vd.innerHTML=b.getAttribute("data-t");
+    if(b.hasAttribute("data-ok")){b.classList.add("ok");vk.hidden=false;var r=c.querySelector("[data-sq=d3]"),t=c.querySelector("[data-sq=d8]"),k=c.querySelector("[data-sq=g8]");if(!t.innerHTML){t.innerHTML=r.innerHTML;r.innerHTML="";}t.classList.add("on");k.classList.add("dead");}
+  });});
+});
 </script>
 </body>
 </html>
