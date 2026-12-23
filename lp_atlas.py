@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """The Opening Atlas landing pages for paid social. Called by build_lp.py.
 
-/go/opening-atlas/       /fr/go/opening-atlas/        gift page   ?v= (default) | she | papa | lied | flowers | dad | open | bed | socks | shelf
+/go/opening-atlas/       /fr/go/opening-atlas/        gift page   ?v= (default) | she | papa | lied | flowers | dad | open | lemon | ugly | bed | socks | shelf
 /go/opening-atlas-play/  /fr/go/opening-atlas-play/   player page ?v= (default, also for v=move) | one | lemon | bishop | finish | ugly | dad | lemons | newyear | app | back | answer
 ?m= forces the Amazon marketplace on the English pages (French pages always go to amazon.fr).
 Every ?v= repeats the headline and the photo of one ad. ?v=which stays closed until three volumes are on sale.
@@ -22,7 +22,7 @@ ATTR = {}
 A = '/assets/atlas/'
 SIZE = {'ad-lemons': (1300, 680), 'ad-socks': (1300, 844), 'ad-newyear': (1300, 923), 'ad-roses': (1300, 1016), 'ad-app': (1300, 737), 'ad-bed': (1300, 808), 'ad-linen': (1180, 1009),
         't01-shelf': (1080, 1350), 'l-travertin': (1080, 1350), 't01-hero': (1080, 1350), 't01-board': (1080, 1350), 'l-hands': (1080, 1350), 'l-terrace': (1080, 1350), 'l-two': (1080, 1350),
-        'n-gift': (1300, 1105), 'n-lied': (1300, 1325), 'n-flowers': (1300, 1359), 'n-dad': (1300, 1402), 'n-open': (1300, 1359), 'n-move': (1300, 1062), 'n-lemon': (1300, 1410), 'n-finish': (1300, 1275), 'n-ugly': (1300, 1130), 'n-bishop': (1300, 1325)}
+        'n-gift': (1300, 1156), 'n-lied': (1300, 1325), 'n-flowers': (1300, 1359), 'n-dad': (1300, 1402), 'n-open': (1300, 1359), 'n-move': (1300, 1062), 'n-lemon': (1300, 1410), 'n-finish': (1300, 1275), 'n-ugly': (1300, 1130), 'n-bishop': (1300, 1325)}
 
 CSS = '''
 @font-face{font-family:'Atlas Display';src:url(/assets/fonts/atlas.woff2) format('woff2');font-display:swap}
@@ -93,8 +93,12 @@ section.s{padding:84px 0}
 .tw .on{display:inline-block;background:#F4C542;color:var(--ink);padding:2px 7px;font-weight:500}
 .v1{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center}
 .v1 .h{font-size:32px}
-.spread{margin-top:40px}
-.spread .m,.ans{display:none}
+.pz{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px;align-items:start}
+.pz figure{margin:0}
+.pz img{width:100%}
+.ans summary{cursor:pointer;font:400 21px/1.2 'Atlas Display',sans-serif;padding:16px 20px;border:2px solid currentColor;list-style:none;text-align:center}
+.ans summary::-webkit-details-marker{display:none}
+.ans img{margin-top:14px}
 .cap{font:400 13px/1.5 'DM Mono',monospace;margin:14px 0 0;opacity:.85}
 .in2{display:grid;grid-template-columns:1fr 1fr;gap:18px 56px;margin:36px 0 0;padding:0;list-style:none}
 .in2 li{border-top:1px solid rgba(246,238,220,.3);padding-top:12px}
@@ -147,7 +151,7 @@ section.s.q{padding:44px 0}
 .made{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:28px 0}
 .made .h{font-size:28px}
 .made p{margin:0;max-width:640px}
-@media(min-width:861px){.bar{display:none}}
+@media(min-width:861px){.bar{display:none}.ans:not([open]) summary{display:flex;align-items:center;justify-content:center;aspect-ratio:800/1143;font-size:26px;border-style:dashed}}
 @media(max-width:860px){
  .fit{grid-template-columns:1fr;gap:18px}
  .insd{grid-template-columns:1fr;gap:28px}
@@ -196,8 +200,7 @@ section.s.q{padding:44px 0}
  .v1 .h{font-size:26px}
  .v1 .btn{font-size:16px;gap:8px;padding-right:12px;white-space:nowrap}
  .v1 .btn img{width:34px;height:34px}
- .spread .w{display:none}.spread .m,.ans{display:block}
- .ans{margin-top:14px}.ans summary{cursor:pointer;font:400 19px/1.2 'Atlas Display',sans-serif;padding:12px 0;min-height:44px}.ans img{margin-top:8px}
+ .pz{grid-template-columns:1fr;gap:16px}
  .in2,.steps{grid-template-columns:1fr;gap:20px}
  .rl li{grid-template-columns:40px 1fr;font-size:19px}
 }
@@ -222,24 +225,28 @@ ACC_D = {'gift': '#F3A0B0', 'play': '#F4C542'}
 # key: (eyebrow, line 1, line 2, sub, photo, background, text colour, object-position, light button)
 GIFT = {
  'en': [
-  ('d', '', 'He has the board.<br>He has the clock.<br>He has the mug.', 'He doesn’t have this.', 'The story, the moves, the traps. Made to be read, then left out on the table.', 'n-gift', '#22423A', '#F6EEDC', '50% 29%', 1),
-  ('she', '', 'She has the board.<br>She has the clock.<br>She has the mug.', 'She doesn’t have this.', 'The story, the moves, the traps. Made to be read, then left out on the table.', 'n-gift', '#22423A', '#F6EEDC', '50% 29%', 1),
-  ('papa', '', 'Dad has the board.<br>Dad has the clock.<br>Dad has the mug.', 'Dad doesn’t have this.', 'The story, the moves, the traps. Made to be read, then left out on the table.', 'n-gift', '#22423A', '#F6EEDC', '50% 29%', 1),
+  ('d', '', 'He has the board.<br>He has the clock.<br>He has the mug.', 'He doesn’t have this.', 'The story, the moves, the traps. Made to be read, then left out on the table.', 'n-gift', '#22423A', '#F6EEDC', '50% 66%', 1),
+  ('she', '', 'She has the board.<br>She has the clock.<br>She has the mug.', 'She doesn’t have this.', 'The story, the moves, the traps. Made to be read, then left out on the table.', 'n-gift', '#22423A', '#F6EEDC', '50% 66%', 1),
+  ('papa', '', 'Dad has the board.<br>Dad has the clock.<br>Dad has the mug.', 'Dad doesn’t have this.', 'The story, the moves, the traps. Made to be read, then left out on the table.', 'n-gift', '#22423A', '#F6EEDC', '50% 66%', 1),
   ('lied', '', 'He said he didn’t want anything.', 'He lied.', 'For the player who claims to have it all. One opening, its story and four traps to try on a friend.', 'n-lied', '#8E3A1F', '#FFF4E2', '50% 10%', 1),
   ('flowers', '', 'Better than flowers.', 'Still here next year.', 'A chess gift with a cover worth showing. No watering needed.', 'n-flowers', '#12322C', '#F6EEDC', '50% 11%', 1),
   ('dad', '', 'Your dad taught you chess.', 'Time to beat him.', 'Four traps, one clear plan and the story behind them. For the next Sunday game, or for the person who taught you.', 'n-dad', '#263F33', '#F6EEDC', '50% 90%', 1),
   ('open', '', 'Handsome closed.', 'Dangerous open.', 'A cover designed like an art print. Behind it, one chess opening, its story and four traps.', 'n-open', '#E4DCCD', '#1C1A17', '50% 6%', 0),
+  ('lemon', '', 'Why is there a lemon', 'in a chess book?', 'The answer is on page 18, with an old engraving and a true story. The chess starts on page 19.', 'n-lemon', '#A92414', '#FFF6E0', '50% 7%', 1),
+  ('ugly', '', 'Chess books were ugly.', 'We fixed that.', 'A cover designed like an art print, vintage engravings inside, one idea per page.', 'n-ugly', '#F0CE7C', '#1C1A17', '50% 13%', 0),
   ('bed', 'Behind every great player', '“Are you coming', 'to bed?”', 'For the one who always plays one last game. Just the right size for the bedside table.', 'ad-bed', '#13211C', '#F6EEDC', '88% 50%', 1),
   ('socks', '', 'Checkmate,', 'socks.', 'A chess gift that won’t end up in a drawer, with a cover worth showing.', 'ad-socks', '#C3D3B7', '#4B0F1E', '50% 10%', 0),
   ('shelf', '', 'Judge this book', 'by its cover.', 'Then open it: one opening, its story and its legendary games, behind a cover designed like an art print.', 'l-travertin', '#E9DFCD', '#1C1A17', '50% 32%', 0)],
  'fr': [
-  ('d', '', 'Il a l’échiquier.<br>Il a la pendule.<br>Il a le mug.', 'Il n’a pas ça.', 'L’histoire, les coups, les pièges. À lire, puis à laisser sur la table.', 'n-gift', '#22423A', '#F6EEDC', '50% 29%', 1),
-  ('she', '', 'Elle a l’échiquier.<br>Elle a la pendule.<br>Elle a le mug.', 'Elle n’a pas ça.', 'L’histoire, les coups, les pièges. À lire, puis à laisser sur la table.', 'n-gift', '#22423A', '#F6EEDC', '50% 29%', 1),
-  ('papa', '', 'Papa a l’échiquier.<br>Papa a la pendule.<br>Papa a le mug.', 'Papa n’a pas ça.', 'L’histoire, les coups, les pièges. À lire, puis à laisser sur la table.', 'n-gift', '#22423A', '#F6EEDC', '50% 29%', 1),
+  ('d', '', 'Il a l’échiquier.<br>Il a la pendule.<br>Il a le mug.', 'Il n’a pas ça.', 'L’histoire, les coups, les pièges. À lire, puis à laisser sur la table.', 'n-gift', '#22423A', '#F6EEDC', '50% 66%', 1),
+  ('she', '', 'Elle a l’échiquier.<br>Elle a la pendule.<br>Elle a le mug.', 'Elle n’a pas ça.', 'L’histoire, les coups, les pièges. À lire, puis à laisser sur la table.', 'n-gift', '#22423A', '#F6EEDC', '50% 66%', 1),
+  ('papa', '', 'Papa a l’échiquier.<br>Papa a la pendule.<br>Papa a le mug.', 'Papa n’a pas ça.', 'L’histoire, les coups, les pièges. À lire, puis à laisser sur la table.', 'n-gift', '#22423A', '#F6EEDC', '50% 66%', 1),
   ('lied', '', 'Il a dit qu’il ne voulait rien.', 'Il a menti.', 'Pour qui prétend avoir déjà tout. Une ouverture, son histoire et quatre pièges à essayer sur un ami.', 'n-lied', '#8E3A1F', '#FFF4E2', '50% 10%', 1),
   ('flowers', '', 'Mieux que des fleurs.', 'Encore là l’an prochain.', 'Un cadeau d’échecs avec une couverture qu’on a envie de montrer. Aucun arrosage nécessaire.', 'n-flowers', '#12322C', '#F6EEDC', '50% 11%', 1),
   ('dad', '', 'Votre père vous a appris les échecs.', 'À vous de le battre.', 'Quatre pièges, un plan clair et l’histoire qui va avec. Pour la prochaine partie du dimanche, ou pour remercier celui qui vous a appris.', 'n-dad', '#263F33', '#F6EEDC', '50% 90%', 1),
   ('open', '', 'Beau fermé.', 'Redoutable ouvert.', 'Une couverture dessinée comme une affiche. Derrière, une ouverture d’échecs, son histoire et quatre pièges.', 'n-open', '#E4DCCD', '#1C1A17', '50% 6%', 0),
+  ('lemon', '', 'Que fait ce citron', 'dans un livre d’échecs ?', 'La réponse est page 18, avec une gravure ancienne et une histoire vraie. Les échecs commencent page 19.', 'n-lemon', '#A92414', '#FFF6E0', '50% 7%', 1),
+  ('ugly', '', 'Les livres d’échecs étaient moches.', 'On a réglé ça.', 'Une couverture dessinée comme une affiche, des gravures anciennes à l’intérieur, une idée par page.', 'n-ugly', '#F0CE7C', '#1C1A17', '50% 13%', 0),
   ('bed', 'Derrière chaque grand joueur', '« Tu viens', 'te coucher ? »', 'Pour les incorrigibles du « allez, une dernière partie ». Il a sa place sur la table de nuit.', 'ad-bed', '#13211C', '#F6EEDC', '88% 50%', 1),
   ('socks', '', 'Échec et mat,', 'les chaussettes.', 'Un cadeau d’échecs qui ne finira pas dans un tiroir, avec une couverture qu’on a envie de montrer.', 'ad-socks', '#C3D3B7', '#4B0F1E', '50% 10%', 0),
   ('shelf', '', 'Jugez ce livre', 'à sa couverture.', 'Ensuite, ouvrez-le : une ouverture, son histoire et ses parties légendaires, sous une couverture dessinée comme une affiche.', 'l-travertin', '#E9DFCD', '#1C1A17', '50% 32%', 0)],
@@ -274,7 +281,7 @@ PLAY = {
 }
 
 X = {
- 'en': dict(what_gift='A beautiful chess book on the Sicilian Defence, to give or to keep.', what_play='A chess book on the Sicilian Defence: the Accelerated Dragon, one move per page.', shop='Shop on <span class="mk">Amazon</span>', top='Shop on Amazon', lang='', note='N° 01 of a series of 12. Hardcover, 96 pages, printed and shipped by Amazon.', bar='N° 01 Sicilian Defence', hard='Hardcover', pr_gift='Don’t play chess? If they can move the pieces, they can read it.', pr_play='For players who know the rules. Every line checked with a chess engine.',
+ 'en': dict(what_gift='A beautiful chess book on the Sicilian Defence, to give or to keep.', what_play='A chess book on the Sicilian Defence: the Accelerated Dragon, one move per page.', shop='Shop on Amazon', top='Shop on Amazon', lang='', note='N° 01 of a series of 12. Hardcover, 96 pages, printed and shipped by Amazon.', bar='N° 01 Sicilian Defence', hard='Hardcover', pr_gift='Don’t play chess? If they can move the pieces, they can read it.', pr_play='For players who know the rules. Every line checked with a chess engine.',
    coming='Coming soon', alt1='Front cover of The Opening Atlas N° 01, Sicilian Defence', url='amazon.com',
    spread='Pages 18 and 19 of N° 01: why a lemon, then the first move on a diagram.', legal='Legal notice', foot='© 2026 Kob House'),
  'fr': dict(what_gift='Un beau livre d’échecs sur la défense sicilienne, à offrir ou à garder.', what_play='Un livre d’échecs sur la Sicilienne : le Dragon accéléré, un coup par page.', shop='Voir sur Amazon', top='Voir sur Amazon', lang='Livre en anglais', note='N° 01 d’une collection de 12. Livre relié, 96 pages, en anglais, imprimé et expédié par Amazon.', bar='N° 01 Sicilian Defence', hard='Relié, en anglais', pr_gift='Vous ne jouez pas ? Aucun souci : la personne à qui vous l’offrez doit juste savoir déplacer les pièces.', pr_play='Pour qui connaît les règles. Chaque ligne vérifiée avec un moteur d’échecs.',
@@ -303,12 +310,12 @@ ALTS = {'en': {'ad-bed': 'A player moves a knight on a chessboard in bed while h
   'ad-roses': 'The book among red roses, one of them bitten, next to a chess knight', 'ad-lemons': 'The book standing in a pile of lemons under a blue sky', 'ad-linen': 'Six covers of The Opening Atlas on white linen', 'ad-newyear': 'The book next to a champagne bottle being popped', 'ad-app': 'The book on an orange towel by a pool, a phone switched off beside it',
   't01-shelf': 'The book standing on a kitchen shelf next to lemons and a wooden king', 'l-travertin': 'The book on a travertine table with brass chess pieces', 't01-hero': 'The book on travertine with fresh lemons and wooden chess pieces', 't01-board': 'The book on a chessboard in the middle of a game',
   'l-terrace': 'Hands holding the book on a terrace above the sea', 'l-two': 'Two copies of the book on a walnut table', 'l-hands': 'A reader holding the book on her lap with both hands',
-  'n-gift': 'The book with a pink ribbon on a shelf, next to a chessboard, a chess clock and a mug', 'n-lied': 'A man hidden behind the book he is reading, forgetting his birthday cake', 'n-flowers': 'The book on green velvet with a pink ribbon and a blank gift tag', 'n-dad': 'Two generations play chess, the book standing in front of the board', 'n-open': 'One copy of the book closed, another open on the lemon page and the first move', 'n-move': 'A hand hides the answer page of a chess puzzle in the open book', 'n-lemon': 'The book open on Why a Lemon, on red tiles, with three lemons', 'n-finish': 'The slim book leaning on four huge old books bookmarked near the start', 'n-ugly': 'The bright book next to a pile of dull old books', 'n-bishop': 'The book open on a trap, and a wooden bishop caught under a glass'},
+  'n-gift': 'The book on a shelf with a pink bow, next to a chessboard, a chess clock and a mug', 'n-lied': 'A man hidden behind the book he is reading, forgetting his birthday cake', 'n-flowers': 'The book on green velvet with a pink ribbon and a blank gift tag', 'n-dad': 'Two generations play chess, the book standing in front of the board', 'n-open': 'One copy of the book closed, another open on the lemon page and the first move', 'n-move': 'A hand hides the answer page of a chess puzzle in the open book', 'n-lemon': 'The book open on Why a Lemon, on red tiles, with three lemons', 'n-finish': 'The slim book leaning on four huge old books bookmarked near the start', 'n-ugly': 'The bright book next to a pile of dull old books', 'n-bishop': 'The book open on a trap, and a wooden bishop caught under a glass'},
  'fr': {'ad-bed': 'Un joueur déplace un cavalier au lit pendant que sa compagne se cache sous un masque, le livre sur la table de nuit', 'ad-socks': 'Le livre debout au-dessus d’une paire de chaussettes grises vaincue et d’un roi couché',
   'ad-roses': 'Le livre au milieu de roses rouges, dont une mordue, à côté d’un cavalier', 'ad-lemons': 'Le livre debout dans un tas de citrons sous un ciel bleu', 'ad-linen': 'Six couvertures de The Opening Atlas sur du lin blanc', 'ad-newyear': 'Le livre à côté d’une bouteille de champagne qu’on débouche', 'ad-app': 'Le livre sur une serviette orange au bord d’une piscine, un téléphone éteint à côté',
   't01-shelf': 'Le livre debout sur une étagère de cuisine, à côté de citrons et d’un roi en bois', 'l-travertin': 'Le livre sur une table en travertin avec des pièces en laiton', 't01-hero': 'Le livre sur du travertin avec des citrons et des pièces en bois', 't01-board': 'Le livre posé sur un échiquier en pleine partie',
   'l-terrace': 'Deux mains tiennent le livre sur une terrasse au-dessus de la mer', 'l-two': 'Deux exemplaires du livre sur une table en noyer', 'l-hands': 'Une lectrice tient le livre à deux mains sur ses genoux',
-  'n-gift': 'Le livre avec un ruban rose sur une étagère, à côté d’un échiquier, d’une pendule et d’un mug', 'n-lied': 'Un homme caché derrière le livre qu’il lit, son gâteau d’anniversaire oublié', 'n-flowers': 'Le livre sur du velours vert avec un ruban rose et une étiquette cadeau vierge', 'n-dad': 'Deux générations jouent aux échecs, le livre debout devant l’échiquier', 'n-open': 'Un exemplaire fermé et un autre ouvert sur la page du citron et le premier coup', 'n-move': 'Une main cache la réponse d’une énigme d’échecs dans le livre ouvert', 'n-lemon': 'Le livre ouvert sur Why a Lemon, sur des carreaux rouges, avec trois citrons', 'n-finish': 'Le livre fin appuyé contre quatre énormes vieux livres marqués aux premières pages', 'n-ugly': 'Le livre coloré à côté d’une pile de vieux livres ternes', 'n-bishop': 'Le livre ouvert sur un piège, et un fou en bois coincé sous un verre'}}
+  'n-gift': 'Le livre sur une étagère avec un nœud rose, à côté d’un échiquier, d’une pendule et d’un mug', 'n-lied': 'Un homme caché derrière le livre qu’il lit, son gâteau d’anniversaire oublié', 'n-flowers': 'Le livre sur du velours vert avec un ruban rose et une étiquette cadeau vierge', 'n-dad': 'Deux générations jouent aux échecs, le livre debout devant l’échiquier', 'n-open': 'Un exemplaire fermé et un autre ouvert sur la page du citron et le premier coup', 'n-move': 'Une main cache la réponse d’une énigme d’échecs dans le livre ouvert', 'n-lemon': 'Le livre ouvert sur Why a Lemon, sur des carreaux rouges, avec trois citrons', 'n-finish': 'Le livre fin appuyé contre quatre énormes vieux livres marqués aux premières pages', 'n-ugly': 'Le livre coloré à côté d’une pile de vieux livres ternes', 'n-bishop': 'Le livre ouvert sur un piège, et un fou en bois coincé sous un verre'}}
 
 
 def heroes(L, kind):
@@ -319,20 +326,11 @@ def heroes(L, kind):
     return '<div class="hero">%s</div>' % o
 
 
-SPREADS = {
- # real pages of the printed book: (desktop, mobile page, width, height, captions)
- 'gift': ('spread01', 'spread01-left', 1150, {'en': ('Pages 18 and 19: why a lemon, then the first move.', 'Page 18: why there is a lemon on the cover.'), 'fr': ('Pages 18 et 19 : pourquoi un citron, puis le premier coup.', 'Page 18 : pourquoi il y a un citron sur la couverture.')}),
- 'play': ('spread-trap', 'spread-trap-left', 1143, {'en': ('Pages 60 and 61: the puzzle on the left, the answer on the right.', 'Page 60: the puzzle. The answer is on page 61.'), 'fr': ('Pages 60 et 61 : l’énigme à gauche, la réponse à droite.', 'Page 60 : l’énigme. La réponse est page 61.')}),
-}
-
-
-def spread(L, kind):
-    a, b, h, c = SPREADS[kind]
-    c, m = c[L]
-    ans = ''
-    if kind == 'play':
-        ans = '<details class="ans"><summary>%s</summary><img src="%sspread-trap-right.webp" width="800" height="1143" alt="%s" loading="lazy"></details>' % ('Voir la réponse' if L == 'fr' else 'See the answer', A, E('Page 61 : 5...c4!' if L == 'fr' else 'Page 61: 5...c4!'))
-    return ('<div class="spread"><img class="w" src="%s%s.webp" width="1600" height="%d" alt="%s" loading="lazy"><img class="m" src="%s%s.webp" width="800" height="%d" alt="%s" loading="lazy"><p class="cap w">%s</p><p class="cap m">%s</p>%s</div>' % (A, a, h, E(c), A, b, h, E(m), c, m, ans))
+def puzzle(L):
+    """Page 60, and page 61 behind a button: the answer is never shown first."""
+    fr = L == 'fr'
+    return ('<div class="pz"><figure><img src="%sspread-trap-left.webp" width="800" height="1143" alt="%s" loading="lazy"><figcaption class="cap">%s</figcaption></figure><details class="ans"><summary>%s</summary><img src="%sspread-trap-right.webp" width="800" height="1143" alt="%s" loading="lazy"></details></div>'
+            % (A, 'Page 60', 'Page 60 : aux Noirs de jouer.' if fr else 'Page 60: Black to play.', 'Voir la réponse, page 61' if fr else 'See the answer, page 61', A, 'Page 61 : 5...c4!' if fr else 'Page 61: 5...c4!'))
 
 
 def collection(L, title, lead, text):
@@ -351,7 +349,7 @@ def collection(L, title, lead, text):
 
 PAGES = {
  'gift': [(7, 'Where the name comes from', 'D’où vient le nom'), (11, 'The best player of his day', 'Le meilleur joueur de son temps'), (18, 'Why a lemon', 'Pourquoi un citron'), (60, 'A trap to solve', 'Un piège à résoudre'), (78, 'Moscow, 1985', 'Moscou, 1985')],
- 'play': [(25, 'One move per page, with its golden rule', 'Un coup par page, avec sa règle d’or'), (92, 'The ten moves to remember', 'Les dix coups à retenir'), (60, 'A trap to solve', 'Un piège à résoudre'), (78, 'A legendary game', 'Une partie légendaire'), (18, 'The story behind the cover', 'L’histoire derrière la couverture')],
+ 'play': [(92, 'The ten moves to remember', 'Les dix coups à retenir'), (25, 'One move per page, with its golden rule', 'Un coup par page, avec sa règle d’or'), (60, 'A trap to solve', 'Un piège à résoudre'), (78, 'A legendary game', 'Une partie légendaire'), (18, 'The story behind the cover', 'L’histoire derrière la couverture')],
 }
 
 
@@ -400,12 +398,12 @@ def final(L, a, b, line):
 
 def gift_body(L):
     if L == 'en':
-        return (heroes(L, 'gift') + fit([('For anyone who knows the moves', 'If they can move the pieces and castle, they can read it.'), ('For players who want a plan', 'One opening, one simple system, one idea per page.'), ('For people who like good books', 'Vintage engravings, true stories and a cover to leave out.')])
+        return (heroes(L, 'gift') + fit([('For anyone who knows the moves', 'If they can move the pieces, they can read it.'), ('For players who want a plan', 'One opening, one simple system, one idea per page.'), ('For people who like good books', 'Vintage engravings, true stories and a cover to leave out.')])
       + '<section class="s dark"><div class="wrap"><div class="insd"><div class="pi">%s</div><div><h2>Then they open it</h2><p class="lead">One idea per page, big diagrams, and stories you can enjoy without a board.</p>%s</div></div>%s</div></section>' % (pic('n-lemon', ALTS[L]['n-lemon']), ul('in2', [('The story', 'A Sicilian priest, a book printed in 1617, and why there is a lemon on the cover.'), ('The moves', 'One simple system, one move per page.'), ('Four traps', 'To set, and to stop falling into.'), ('Two legendary games', 'London 1834 and Moscow 1985, told move by move.')]), pages(L, 'gift'))
+      + made(L)
       + mid(L)
       + '<section class="s"><div class="wrap"><h2>A chess book that looks good closed</h2><p class="lead">On the coffee table, on the shelf, next to the board. The cover is a chessboard, the title is written in its squares, and the lemon is a clue.</p><div class="obj">%s%s%s</div>%s</div></section>' % (pic('n-flowers', ALTS[L]['n-flowers']), pic('l-hands', ALTS[L]['l-hands']), pic('t01-hero', ALTS[L]['t01-hero']),
              ul('facts', [('Hardcover', '7 x 10 inches, a little smaller than a magazine. Matt cover, numbered spine.'), ('96 pages', 'Slim for a chess book, so it actually gets read.'), ('Black and white inside', 'Vintage engravings and clear diagrams on cream paper. The colour is on the cover.'), ('Printed on demand', 'Amazon prints your copy when you order, then ships it. The delivery date is on its page.')]))
-      + made(L)
       + faq('Before you give it', [('I don’t play chess. Can I still choose it?', 'Yes. If they play, they will meet this opening sooner or later. And if they already play it, they get the story, the famous games and a beautiful object.'),
              ('Is it too easy or too hard?', 'It is written for players who know how the pieces move and want to understand one opening. A strong club player will know most of the moves, less so the stories.'),
              ('Are the pages in colour?', 'No. The inside is black and white on cream paper, with vintage engravings and diagrams. Only the cover is in colour.'),
@@ -413,13 +411,13 @@ def gift_body(L):
              ('Where does it ship from?', 'Amazon prints and ships it. The delivery date and the return conditions are on the Amazon page.')])
           + collection(L, 'Twelve books in all. This is the first.', 'An opening is how a game of chess begins, and each book tells the story of one. N° 01 is out now, the others are coming. Not sure which one they play? The Sicilian is a safe choice: every player meets it sooner or later.', 'For the player who would rather hit back than wait.')
       + final(L, 'Skip the mug.', 'Give them their opening.', X[L]['note']))
-    return (heroes(L, 'gift') + fit([('Pour qui connaît les règles', 'Il suffit de savoir déplacer les pièces et roquer.'), ('Pour qui veut un vrai plan', 'Une ouverture, un système simple, une idée par page.'), ('Pour qui aime les beaux livres', 'Des gravures anciennes, des histoires vraies et une couverture à laisser sortie.')])
+    return (heroes(L, 'gift') + fit([('Pour qui connaît les règles', 'Il suffit de savoir déplacer les pièces.'), ('Pour qui veut un vrai plan', 'Une ouverture, un système simple, une idée par page.'), ('Pour qui aime les beaux livres', 'Des gravures anciennes, des histoires vraies et une couverture à laisser sortie.')])
       + '<section class="s dark"><div class="wrap"><div class="insd"><div class="pi">%s</div><div><h2>Et une fois ouvert ?</h2><p class="lead">Une idée par page, de grands diagrammes, et des histoires qui se lisent sans échiquier. Le texte est en anglais.</p>%s</div></div>%s</div></section>' % (pic('n-lemon', ALTS[L]['n-lemon']), ul('in2', [('L’histoire', 'Un prêtre sicilien, un livre imprimé en 1617, et la raison du citron sur la couverture.'), ('Les coups', 'Un seul système simple, un coup par page.'), ('Quatre pièges', 'À tendre, et à ne plus subir.'), ('Deux parties légendaires', 'Londres 1834 et Moscou 1985, racontées coup par coup.')]), pages(L, 'gift'))
+      + made(L)
       + mid(L)
       + lexique()
       + '<section class="s"><div class="wrap"><h2>Un livre d’échecs qui reste beau fermé</h2><p class="lead">Sur la table basse, sur l’étagère, à côté de l’échiquier. La couverture est un échiquier, le titre s’écrit dans ses cases, et le citron est un indice.</p><div class="obj">%s%s%s</div>%s</div></section>' % (pic('n-flowers', ALTS[L]['n-flowers']), pic('l-hands', ALTS[L]['l-hands']), pic('t01-hero', ALTS[L]['t01-hero']),
          ul('facts', [('Relié', '17,8 x 25,4 cm, un peu plus petit qu’un magazine. Couverture mate, dos numéroté.'), ('96 pages, en anglais', 'Un anglais simple, beaucoup de diagrammes.'), ('Intérieur noir et blanc', 'Gravures anciennes et diagrammes clairs sur papier crème. La couleur est sur la couverture.'), ('Imprimé à la demande', 'Amazon imprime l’exemplaire à la commande, puis l’expédie. La date de livraison est indiquée sur sa page.')]))
-      + made(L)
       + faq('Avant de l’offrir', [('Je ne joue pas aux échecs. Je peux quand même le choisir ?', 'Oui. Quand on joue, on croise cette ouverture tôt ou tard. Et quand on la joue déjà, il reste l’histoire, les parties célèbres et un bel objet.'),
          ('Le livre est-il en français ?', 'Non, il est en anglais. Le texte est court et simple, avec de grands diagrammes pour suivre les coups. Les pièces sont notées à l’anglaise : K pour le roi, Q pour la dame, R pour la tour, B pour le fou, N pour le cavalier.'),
          ('Trop facile ou trop difficile ?', 'Il est écrit pour ceux qui savent déplacer les pièces et veulent comprendre une ouverture. Un bon joueur de club connaîtra la plupart des coups, moins les histoires.'),
@@ -442,10 +440,10 @@ def play_body(L):
     r = rules() if not fr else '<ol class="rl">%s</ol>' % ''.join('<li><span>%d</span>%s</li>' % (i + 1, t) for i, t in enumerate(RULES_FR))
     if not fr:
         return (heroes(L, 'play')
-      + '<section class="s dark"><div class="wrap"><h2>Black to play. Find the move.</h2><p class="lead">The first moves take twelve pages, one move per page. Then come four variations and four traps, like this one: a single pawn move shuts the bishop in.</p>%s%s</div></section>' % (spread(L, 'play'), ul('in2', [('When White tries something else', 'Four chapters: the bishop on c4, the c3 family, the closed lines and the bishop on b5.'), ('Four traps', 'To set, and to stop falling into.'), ('Two legendary games', 'London 1834 and Moscow 1985: two Sicilians won by Black, in other lines than yours.'), ('Play It Tonight', 'The whole system on a few pages, to keep next to the board.')]))
+      + '<section class="s dark"><div class="wrap"><h2>Black to play. Find the move.</h2><p class="lead">The first moves take twelve pages, one move per page. Then come four variations and four traps, like this one. Look for the move before you open the answer.</p>%s%s</div></section>' % (puzzle(L), ul('in2', [('When White tries something else', 'Four chapters: the bishop on c4, the c3 family, the closed lines and the bishop on b5.'), ('Four traps', 'To set, and to stop falling into.'), ('Two legendary games', 'London 1834 and Moscow 1985: two Sicilians won by Black, each in a different line from the one you learn.'), ('Play It Tonight', 'The whole system on a few pages, to keep next to the board.')]))
+      + '<section class="s q"><div class="wrap"><h2>Turn the pages</h2>%s</div></section>' % pages(L, 'play')
       + mid(L)
       + '<section class="s"><div class="wrap"><h2>One system, not a wall of variations</h2><p class="lead">N° 01 teaches the Sicilian through one setup, the Accelerated Dragon. You build it the same way whenever White allows it.</p>%s</div></section>' % ul('steps', [('Answer 1.e4 with c5', 'You fight for the centre from the side, and the game is unbalanced from move one.'), ('Build the dragon', 'Knights to c6 and f6, pawn to g6, bishop to g7. That bishop looks down the whole board.'), ('Castle, then strike', 'King safe, rook to c8, and ...d5 when it is safe. That is your plan, even when you run out of book moves.')])
-      + '<section class="s q"><div class="wrap"><h2>Turn the pages</h2>%s</div></section>' % pages(L, 'play')
       + '<section class="s or"><div class="wrap"><h2>Five golden rules</h2><p class="lead">They turn up one by one through the book. Here are all five.</p>%s</div></section>' % r
       + made(L)
       + faq('Before you buy', [('Why a book, when videos are free?', 'Because a book waits for you. You set up the position, you look for the move, you turn the page. And when you need a reminder, page 92 holds the ten moves of the system.'),
@@ -457,10 +455,10 @@ def play_body(L):
           + collection(L, 'Twelve books in all. This is the first.', 'Learn them one at a time. N° 01 is out now, the next volumes are coming, and each one teaches a single opening.', 'One answer to 1.e4, one plan, and the story behind it.')
       + final(L, 'Learn one.', 'Make it yours.', X[L]['note']))
     return (heroes(L, 'play')
-      + '<section class="s dark"><div class="wrap"><h2>Aux Noirs de jouer. Trouvez le coup.</h2><p class="lead">Les premiers coups occupent douze pages, un coup par page. Viennent ensuite quatre variantes et quatre pièges, comme celui-ci : un seul coup de pion enferme le fou. Le texte est en anglais.</p>%s%s</div></section>' % (spread(L, 'play'), ul('in2', [('Les autres coups des Blancs', 'Quatre chapitres : le fou en c4, la famille c3, les lignes fermées et le fou en b5.'), ('Quatre pièges', 'À tendre, et à ne plus subir.'), ('Deux parties légendaires', 'Londres 1834 et Moscou 1985 : deux Siciliennes gagnées par les Noirs, dans d’autres variantes que la vôtre.'), ('Play It Tonight', 'Tout le système en quelques pages, à garder près de l’échiquier.')]))
+      + '<section class="s dark"><div class="wrap"><h2>Aux Noirs de jouer. Trouvez le coup.</h2><p class="lead">Les premiers coups occupent douze pages, un coup par page. Viennent ensuite quatre variantes et quatre pièges, comme celui-ci. Cherchez le coup avant d’ouvrir la réponse. Le texte est en anglais.</p>%s%s</div></section>' % (puzzle(L), ul('in2', [('Les autres coups des Blancs', 'Quatre chapitres : le fou en c4, la famille c3, les lignes fermées et le fou en b5.'), ('Quatre pièges', 'À tendre, et à ne plus subir.'), ('Deux parties légendaires', 'Londres 1834 et Moscou 1985 : deux Siciliennes gagnées par les Noirs, dans d’autres variantes que la vôtre.'), ('Play It Tonight', 'Tout le système en quelques pages, à garder près de l’échiquier.')]))
+      + '<section class="s q"><div class="wrap"><h2>Tournez les pages</h2>%s</div></section>' % pages(L, 'play')
       + mid(L)
       + '<section class="s"><div class="wrap"><h2>Un système, pas un mur de variantes</h2><p class="lead">Le N° 01 enseigne la Sicilienne avec une seule mise en place, le Dragon accéléré. Vous la construisez de la même façon dès que les Blancs le permettent.</p>%s</div></section>' % ul('steps', [('Répondez c5 à 1.e4', 'Vous disputez le centre par le côté, et la partie est asymétrique dès le premier coup.'), ('Construisez le dragon', 'Cavaliers en c6 et f6, pion en g6, fou en g7. Ce fou surveille toute la grande diagonale.'), ('Roquez, puis frappez', 'Roi à l’abri, tour en c8, et ...d5 quand c’est sans danger. Voilà votre plan, même après les coups du livre.')])
-      + '<section class="s q"><div class="wrap"><h2>Tournez les pages</h2>%s</div></section>' % pages(L, 'play')
       + '<section class="s or"><div class="wrap"><h2>Cinq règles d’or</h2><p class="lead">Elles arrivent une par une au fil du livre. Les voici toutes, en français.</p>%s</div></section>' % r
       + lexique()
       + made(L)
@@ -471,7 +469,7 @@ def play_body(L):
          ('La Sicilienne, ce n’est pas trop de théorie ?', 'Ça peut l’être. C’est pour cela que le livre s’en tient à une seule mise en place et explique les idées : vous savez quoi faire quand les coups appris s’arrêtent.'),
          ('Les pages sont-elles en couleur ?', 'Non. Noir et blanc sur papier crème, avec de grands diagrammes et des gravures anciennes. Seule la couverture est en couleur.')])
       + collection(L, 'Douze livres en tout. Voici le premier.', 'Apprenez-les une par une. Le N° 01 est disponible, les suivants sont à paraître, et chaque livre enseigne une seule ouverture.', 'Une réponse à 1.e4, un plan, et l’histoire qui va avec.')
-      + final(L, 'Apprenez-en une.', 'Faites-en la vôtre.', X[L]['note']))
+      + final(L, 'Apprenez-en une.', 'Faites-la vôtre.', X[L]['note']))
 
 
 def consent(L):
