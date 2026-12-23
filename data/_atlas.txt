@@ -580,8 +580,12 @@ def atlas_collection():
   <p class="lead">Twelve volumes, one per opening, each in its own colours and with its own symbol. Numbered, so the shelf stays in order.</p>
   <div class="grid">%(grid)s</div>
 </div></section>
+<section class="life"><div class="wrap">
+  <figure class="life-band"><img src="/assets/atlas/l-band-table.webp" srcset="/assets/atlas/l-band-table-sm.webp 960w, /assets/atlas/l-band-table.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Opening Atlas volumes stacked on a travertine coffee table in a bright living room, next to a chess set" loading="lazy"><figcaption>Made to be left out.</figcaption></figure>
+  <div class="life-duo"><img src="/assets/atlas/l-board-sm.webp" srcset="/assets/atlas/l-board-sm.webp 540w, /assets/atlas/l-board.webp 1080w" sizes="(max-width:900px) 50vw, 560px" width="540" height="675" alt="Four Opening Atlas volumes laid out on a wooden chessboard among the pieces" loading="lazy"><img src="/assets/atlas/l-breakfast-sm.webp" srcset="/assets/atlas/l-breakfast-sm.webp 540w, /assets/atlas/l-breakfast.webp 1080w" sizes="(max-width:900px) 50vw, 560px" width="540" height="675" alt="N° 01 Sicilian Defence and N° 02 Italian Game on a breakfast table with a croissant and a chess pawn" loading="lazy"></div>
+</div></section>
 <section class="object"><div class="wrap">
-  <figure class="obj-ph"><img src="/assets/atlas/r-cover.webp" width="1080" height="1350" alt="Close up of the matte cover of N° 01 Sicilian Defence in raking light" loading="lazy"></figure>
+  <figure class="obj-ph"><img src="/assets/atlas/l-travertin.webp" width="1080" height="1350" alt="N° 01 Sicilian Defence lying on travertine in the sun, next to brass chess pieces and a cup of coffee" loading="lazy"></figure>
   <div>
     <p class="sec-k">%(ic_lemon2)s The object</p>
     <h2>Made like an art book</h2>
@@ -605,9 +609,9 @@ def atlas_collection():
   <h2>A chess book that looks good closed</h2>
   <p class="lead">Leave it on the coffee table, stand it on the shelf, keep it on the desk next to the board. And for the player who already owns a board, a clock and a mug with a knight on it: give them their opening.</p>
   <div class="photos">
-    <figure><img src="/assets/atlas/r-duo-sm.webp" srcset="/assets/atlas/r-duo-sm.webp 540w, /assets/atlas/r-duo.webp 1080w" sizes="(max-width:900px) 74vw, 360px" width="540" height="675" alt="N° 01 and N° 02 standing side by side next to a white king" loading="lazy"></figure>
-    <figure><img src="/assets/atlas/r-desk-sm.webp" srcset="/assets/atlas/r-desk-sm.webp 540w, /assets/atlas/r-desk.webp 1080w" sizes="(max-width:900px) 74vw, 360px" width="540" height="675" alt="N° 01 and N° 02 lying on a coral desk next to a plant and a white king" loading="lazy"></figure>
-    <figure><img src="/assets/atlas/r-edges-sm.webp" srcset="/assets/atlas/r-edges-sm.webp 540w, /assets/atlas/r-edges.webp 1080w" sizes="(max-width:900px) 74vw, 360px" width="540" height="675" alt="The spines of N° 01 and N° 02 stacked, with a white pawn on top" loading="lazy"></figure>
+    <figure><img src="/assets/atlas/l-gift-sm.webp" srcset="/assets/atlas/l-gift-sm.webp 540w, /assets/atlas/l-gift.webp 1080w" sizes="(max-width:900px) 74vw, 360px" width="540" height="675" alt="N° 01 Sicilian Defence and N° 02 Italian Game in a gift box with a black ribbon" loading="lazy"></figure>
+    <figure><img src="/assets/atlas/l-fan-sm.webp" srcset="/assets/atlas/l-fan-sm.webp 540w, /assets/atlas/l-fan.webp 1080w" sizes="(max-width:900px) 74vw, 360px" width="540" height="675" alt="Opening Atlas volumes fanned out on a black and white checkered cloth under a white king" loading="lazy"></figure>
+    <figure><img src="/assets/atlas/l-terrace-sm.webp" srcset="/assets/atlas/l-terrace-sm.webp 540w, /assets/atlas/l-terrace.webp 1080w" sizes="(max-width:900px) 74vw, 360px" width="540" height="675" alt="Hands holding N° 01 Sicilian Defence on a terrace above the sea, next to a bowl of lemons" loading="lazy"></figure>
   </div>
   <div class="cols">
     <div>%(ic_sun)s<h3>A piece of decor</h3><p>Matte covers in bold colours, a cut-paper symbol, a chessboard of letters. It does not look like a manual, and that is the point.</p></div>
@@ -750,12 +754,12 @@ ATLAS_HUB_BAND = """%(sprite)s<section id="opening-atlas" class="atlhome" aria-l
       </div>
       <p class="atlh-more"><a href="/opening-atlas/#you">Which opening are you?</a> · <a href="/opening-atlas/">See the 12 volumes</a></p>
     </div>
-    <a class="atlh-hero" href="%(url)s"><img src="/assets/atlas/r-duo.webp" width="1080" height="1350" alt="The Opening Atlas N° 01 Sicilian Defence and N° 02 Italian Game standing next to a white king" loading="lazy"><span class="atlh-stk">N° 01<br>Out now</span></a>
+    <a class="atlh-hero" href="%(url)s"><img src="/assets/atlas/l-shelf.webp" width="1080" height="1350" alt="The Opening Atlas N° 01 Sicilian Defence and N° 02 Italian Game standing on a walnut shelf next to a chess pawn" loading="lazy"><span class="atlh-stk">N° 01<br>Out now</span></a>
   </div>
   <div class="atlh-tiles">
     <a href="/opening-atlas/"><img src="/assets/atlas/r-crown-sm.webp" width="540" height="675" alt="The twelve spines of The Opening Atlas lined up, drawing the crown of a king" loading="lazy"><span>Twelve spines, one king.</span></a>
     <a href="%(url)s"><img src="/assets/atlas/spread01.webp" width="1600" height="1150" alt="Inside N° 01: the story of the Sicilian and its first moves" loading="lazy"><span>Inside: the story, the moves, the traps.</span></a>
-    <a href="/opening-atlas/"><img src="/assets/atlas/r-desk-sm.webp" width="540" height="675" alt="N° 01 and N° 02 on a coral desk next to a plant and a white king" loading="lazy"><span>Made to be displayed.</span></a>
+    <a href="/opening-atlas/"><img src="/assets/atlas/l-table-sm.webp" width="540" height="675" alt="A stack of Opening Atlas volumes on a travertine coffee table next to a chessboard" loading="lazy"><span>Made to be displayed.</span></a>
   </div>
 </div></section>
 <script>(function(){var P=%(prices)s,OK=%(ok)s,MK={fr:"amazon.fr",de:"amazon.de",it:"amazon.it",es:"amazon.es",nl:"amazon.nl"};
