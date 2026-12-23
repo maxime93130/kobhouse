@@ -21,6 +21,8 @@ for t in AT:
     t['full'] = t['name'] + (', ' + t['sub'] if t['sub'] else '')
     t['url'] = '/opening-atlas/%s/' % t['slug']
 OUT = [t for t in AT if t['status'] == 'out']
+PAGES = [t for t in AT if t.get('lead')]
+for t in AT: t['page'] = bool(t.get('lead'))
 ATLAS_NAV = [(h, t, h == '/opening-atlas/') for h, t, _ in HUB_NAV]
 MKTS = ('amazon.com', 'amazon.co.uk', 'amazon.de', 'amazon.fr', 'amazon.es', 'amazon.it', 'amazon.nl')
 
@@ -225,7 +227,7 @@ function pick(i){
   if(i===cur||i<0)return;cur=i;var t=T[i];
   sps.forEach(function(b,k){b.setAttribute("aria-pressed",k===i?"true":"false");});
   meta.textContent="N° "+t.n+" · "+t.p;nm.textContent=t.f;nmw.style.color=t.c;ic.setAttribute("href","#i-"+t.s);
-  line.innerHTML=t.u?'<span class="chip out">Out now</span><a class="lnk" href="'+t.u+'">See the book</a>':'<span class="chip">Coming soon</span>';
+  line.innerHTML=(t.o?'<span class="chip out">Out now</span>':'<span class="chip">Coming soon</span>')+(t.u?'<a class="lnk" href="'+t.u+'">See the book</a>':'');
   if(reduce||!img.complete){show(t);return;}
   img.classList.add("leave");
   setTimeout(function(){show(t);img.classList.remove("leave");img.classList.add("enter");requestAnimationFrame(function(){requestAnimationFrame(function(){img.classList.remove("enter");});});},180);
@@ -239,7 +241,7 @@ shelf.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="A
 if(matchMedia("(hover:none)").matches){var h=document.getElementById("hint");if(h)h.textContent="Tap or slide along the shelf to pull out a book. Twelve spines, one king.";}
 pick(0);
 })();
-""" % json.dumps([dict(n=t['num'], f=t['full'], p=t['place'], c=t['oc'], s=t['shape'], u=t['url'] if t['status'] == 'out' else '') for t in AT], ensure_ascii=False)
+""" % json.dumps([dict(n=t['num'], f=t['full'], p=t['place'], c=t['oc'], s=t['shape'], u=t['url'] if t['page'] else '', o=t['status'] == 'out') for t in AT], ensure_ascii=False)
 
 def atlas_shell(title, desc, url, og, body, jsonld, js=''):
     nav = ''.join('<li><a href="%s"%s>%s</a></li>' % (h, ' class="on"' if on else '', t) for h, t, on in ATLAS_NAV)
@@ -303,11 +305,15 @@ SERIES_LD = {'@type': 'BookSeries', 'name': 'The Opening Atlas', 'url': 'https:/
 def _book_ld(t):
     offers = [{'@type': 'Offer', 'price': p, 'priceCurrency': c, 'availability': 'https://schema.org/InStock',
                'url': 'https://www.%s/dp/%s' % (h, t['asin']), 'seller': {'@type': 'Organization', 'name': 'Amazon'}} for c, p, h in ATLAS['offers']]
-    return {'@context': 'https://schema.org', '@type': 'Book', 'name': t['name'], 'alternateName': t['name'] + ': ' + t['kdp_subtitle'],
+    if t['status'] != 'out': offers = []
+    b = {'@context': 'https://schema.org', '@type': 'Book', 'name': t['name'], 'alternateName': t['name'] + ': ' + t['kdp_subtitle'],
             'url': 'https://kobhouse.com' + t['url'], 'image': 'https://kobhouse.com/assets/atlas/cover%s.webp' % t['num'],
             'isbn': t['isbn'], 'bookFormat': 'https://schema.org/Hardcover', 'numberOfPages': 96, 'inLanguage': 'en',
             'author': BOOK_ORG, 'publisher': BOOK_ORG, 'description': t['blurb'],
             'isPartOf': SERIES_LD, 'position': int(t['num']), 'offers': offers}
+    if not offers: b.pop('offers')
+    if not t.get('isbn'): b.pop('isbn')
+    return b
 
 FAQ = [
  ('What level is it for?', 'Beginners and improving players. If you know how the pieces move, you can read it: chess notation is explained at the start, and every line is taught move by move with a diagram.'),
@@ -495,33 +501,33 @@ def atlas_collection():
     spines = ''.join('<button class="sp" type="button" style="--bg:%s" aria-label="N° %s %s, %s" aria-pressed="false"><img src="/assets/atlas/spine%s.webp" width="80" height="1920" alt=""></button>'
                      % (t['bg'], t['num'], _E(t['full']), 'out now' if t['status'] == 'out' else 'coming soon', t['num']) for t in AT)
     t0 = AT[0]
-    stline = '<span class="chip out">Out now</span><a class="lnk" href="%s">See the book</a>' % t0['url'] if t0['status'] == 'out' else '<span class="chip">Coming soon</span>'
+    stline = _chip(t0) + ('<a class="lnk" href="%s">See the book</a>' % t0['url'] if t0['page'] else '')
     feat = ''
     for t in AT[:2]:
-        link = t['url'] if t['status'] == 'out' else '#all'
+        link = t['url'] if t['page'] else '#all'
         feat += '''<article class="fbook" style="--bg:%(bg)s;--oc:%(oc)s">
   <a class="plate" href="%(link)s"><span class="badge" style="color:%(bg)s">%(icon)s</span><img src="/assets/atlas/cover%(num)s-sm.webp" srcset="/assets/atlas/cover%(num)s-sm.webp 450w, /assets/atlas/cover%(num)s.webp 900w" sizes="(max-width:900px) 70vw, 240px" width="450" height="642" alt="The Opening Atlas N° %(num)s, %(ename)s, cover" loading="lazy"></a>
   <div><p class="fb-meta"><span class="side">N° %(num)s · YOU PLAY %(side)s</span><span>%(place)s</span></p>
     <h3 class="fb-name">%(title)s</h3><p class="fb-moves">%(moves)s</p>
     <p class="fb-blurb">%(eblurb)s</p>%(buy)s</div>
 </article>''' % dict(t, link=link, ename=_E(t['name']), side=t['side'].upper(), eblurb=_E(t['blurb']), buy=_buy(t), icon=_ic(t['shape']),
-                     title=('<a href="%s">%s</a>' % (t['url'], _E(t['name']))) if t['status'] == 'out' else _E(t['name']))
+                     title=('<a href="%s">%s</a>' % (t['url'], _E(t['name']))) if t['page'] else _E(t['name']))
     grid = ''
     for t in AT:
-        out = t['status'] == 'out'
+        out = t['page']
         img = '<img src="/assets/atlas/cover%s-sm.webp" srcset="/assets/atlas/cover%s-sm.webp 450w, /assets/atlas/cover%s.webp 900w" sizes="(max-width:900px) 45vw, 260px" width="450" height="642" alt="The Opening Atlas N° %s, %s, cover" loading="lazy">' % (t['num'], t['num'], t['num'], t['num'], _E(t['full']))
         ic = '<span class="t-ic" style="color:%s">%s</span>' % (t['oc'], _ic(t['shape']))
         field = '<a class="t-field" href="%s">%s%s</a>' % (t['url'], img, ic) if out else '<div class="t-field">%s%s</div>' % (img, ic)
         name = '<a href="%s">%s</a>' % (t['url'], _E(t['name'])) if out else _E(t['name'])
-        foot = '<p class="t-buy"><span class="price" data-price></span><a class="lnk" href="%s">See the book</a></p>' % t['url'] if out else ''
+        foot = ('<p class="t-buy">%s<a class="lnk" href="%s">See the book</a></p>' % ('<span class="price" data-price></span>' if t['status'] == 'out' else '', t['url'])) if out else ''
         grid += '''<article class="tome" style="--bg:%s;--oc:%s">%s<div class="t-body"><p class="t-meta"><span class="t-num">N° %s</span><span>%s</span></p><h3 class="t-name">%s</h3>%s<p class="t-moves">%s</p><p class="t-blurb">%s</p>%s%s</div></article>''' % (
             t['bg'], t['oc'], field, t['num'], t['place'], name, ('<p class="t-sub">%s</p>' % _E(t['sub'])) if t['sub'] else '', t['moves'], _E(t['blurb']), foot, _chip(t))
     you = ''
     for t in AT:
         inner = '<span class="y-col"><span class="y-ic" style="color:%s">%s</span><span class="t-num">N° %s</span><span class="y-man">%s<br>%s</span></span><span class="y-foot"><span class="y-side">You play %s</span><span class="y-name">%s</span><span class="y-pro">%s</span>%s</span>' % (
             t['acx'] if _cr(t['acx'], t['bg']) >= 1.6 else t['txt'], _ic(t['shape']), t['num'], _E(t['manifesto'][0]), _E(t['manifesto'][1]), t['side'], _E(t['name']), _E(t['profile']),
-            '<span class="y-go">See the book</span>' if t['status'] == 'out' else '<span class="y-go soon">Coming soon</span>')
-        if t['status'] == 'out':
+            '<span class="y-go">See the book</span>' if t['page'] else '<span class="y-go soon">Coming soon</span>')
+        if t['page']:
             you += '<a class="ycard" href="%s" style="--bg:%s;--txt:%s">%s</a>' % (t['url'], t['bg'], t['txt'], inner)
         else:
             you += '<div class="ycard" style="--bg:%s;--txt:%s">%s</div>' % (t['bg'], t['txt'], inner)
@@ -652,7 +658,14 @@ def atlas_collection():
 def atlas_volume(t):
     rules = ''.join('<li><span class="rn">%d</span><span>%s</span></li>' % (i + 1, _E(r)) for i, r in enumerate(t['rules']))
     toc = ''.join('<li><span>%s</span><span class="pg">%d</span></li>' % (_E(a), b) for a, b in t['contents'])
-    ex = t['excerpt']
+    ex = t.get('excerpt')
+    if ex:
+        exbox = '<div class="exbox"><span class="bigic">%s</span><p class="crumb">From the book, page %d</p><h2 style="font-size:34px;margin:6px 0 16px">%s</h2><div class="excerpt" style="margin:0">%s</div></div>' % (_ic(t['shape']), ex['page'], _E(ex['title']), ''.join('<p>%s</p>' % _E(p) for p in ex['paras']))
+    elif t.get('story'):
+        exbox = '<div class="exbox"><span class="bigic">%s</span><p class="crumb">%s</p><h2 style="font-size:34px;margin:6px 0 16px">%s</h2><ul class="toc">%s</ul></div>' % (_ic(t['shape']), _E(t.get('story_k', 'The story, pages 7 to 18')), _E(t['story'][0]), ''.join('<li><span>%s</span></li>' % _E(x) for x in t['story'][1]))
+    else:
+        exbox = ''
+    spreadsec = ('<section class="vspread" style="padding-top:0"><div class="wrap"><p class="sec-k"><span style="color:%s;display:inline-flex">%s</span> Inside</p><figure style="margin:0"><img class="spread" src="/assets/atlas/spread%s.webp" width="1600" height="1150" alt="%s" loading="lazy"><figcaption class="cap">%s</figcaption></figure></div></section>' % (t['oc'], _ic('pawn'), t['num'], _E(t['spread_alt']), _E(t['spread_cap']))) if t.get('spread_alt') else ''
     gal = ''.join('<figure><img src="/assets/atlas/%s-sm.webp" srcset="/assets/atlas/%s-sm.webp 540w, /assets/atlas/%s.webp 1080w" sizes="(max-width:900px) 74vw, 360px" width="540" height="675" alt="%s" loading="lazy"></figure>' % (g, g, g, _E(a)) for g, a in t.get('gallery', []))
     buy2 = ('<div class="ctas" style="justify-content:center"><a class="btn" data-amazon="auto" data-asin="%s" href="https://www.amazon.com/dp/%s">Buy N° %s on <span class="mk">Amazon</span></a><a class="lnk" href="/opening-atlas/#all">See all 12 volumes</a></div>' % (t['asin'], t['asin'], t['num'])) if t['status'] == 'out' else '<div class="ctas" style="justify-content:center"><a class="lnk" href="/opening-atlas/#all">See all 12 volumes</a></div>'
     body = '''
@@ -664,7 +677,7 @@ def atlas_volume(t):
     <p class="tagline">%(tagline)s</p>
     <p class="lead">%(lead)s</p>
     %(buy)s
-    <div class="specs"><span class="chip">Hardcover</span><span class="chip">7 × 10 in</span><span class="chip">96 pages</span><span class="chip">ISBN %(isbn)s</span></div>
+    <div class="specs"><span class="chip">Hardcover</span><span class="chip">7 × 10 in</span><span class="chip">96 pages</span>%(isbnchip)s</div>
   </div>
   <div class="vcover"><span class="bigic">%(icon)s</span><img src="/assets/atlas/cover%(num)s.webp" width="900" height="1284" alt="The Opening Atlas N° %(num)s, %(ename)s, cover" fetchpriority="high"></div>
 </div></section>
@@ -688,22 +701,14 @@ def atlas_volume(t):
   <p class="lead">A matte hardcover in the colours of the %(ename)s, with its own symbol on the cover and a numbered spine that takes its place in the row of twelve. 7 × 10 inches, 96 pages of cream paper.</p>
   <div class="gal" style="margin-top:36px">%(gal)s</div>
 </div></section>
-<section class="vspread" style="padding-top:0"><div class="wrap">
-  <p class="sec-k"><span style="color:%(oc)s;display:inline-flex">%(icon_pawn)s</span> Inside</p>
-  <figure style="margin:0"><img class="spread" src="/assets/atlas/spread%(num)s.webp" width="1600" height="1150" alt="%(salt)s" loading="lazy">
-    <figcaption class="cap">%(scap)s</figcaption></figure>
-</div></section>
+%(spreadsec)s
 <section class="rulesec"><div class="wrap">
   <h2>The five golden rules</h2>
   <p class="lead" style="font-size:18px">Printed on page 94, so you can check them before a game.</p>
   <ol class="rulecards">%(rules)s</ol>
 </div></section>
 <section><div class="wrap two-col v2">
-  <div class="exbox"><span class="bigic">%(icon)s</span>
-    <p class="crumb">From the book, page %(expage)d</p>
-    <h2 style="font-size:34px;margin:6px 0 16px">%(extitle)s</h2>
-    <div class="excerpt" style="margin:0">%(exparas)s</div>
-  </div>
+%(exbox)s
   <div class="tocbox"><h2 style="font-size:34px">What is inside</h2><ul class="toc">%(toc)s</ul></div>
 </div></section>
 <section class="final" style="padding-top:0"><div class="wrap">
@@ -715,11 +720,10 @@ def atlas_volume(t):
 ''' % dict(t, ename=_E(t['name']), eblurb=_E(t['blurb']), tagline=_E(t['tagline']), lead=_E(t['lead']), buy=_buy(t), side=t['side'],
            icon=_ic(t['shape']), icon_pawn=_ic('pawn'), gal=gal, buy2=buy2, man1=_E(t['manifesto'][0]), man2=_E(t['manifesto'][1]), profile=_E(t['profile']),
            fits=''.join('<li>%s<span>%s</span></li>' % (_ic(t['shape']), _E(f)) for f in t.get('fits', [])),
-           salt=_E(t['spread_alt']), scap=_E(t['spread_cap']), rules=rules, toc=toc, expage=ex['page'], extitle=_E(ex['title']),
-           exparas=''.join('<p>%s</p>' % _E(p) for p in ex['paras']), strip=_strip(t['num']))
+           rules=rules, toc=toc, exbox=exbox, spreadsec=spreadsec, isbnchip=('<span class="chip">ISBN %s</span>' % t['isbn']) if t.get('isbn') else '', strip=_strip(t['num']))
     page_html = atlas_shell('%s · The Opening Atlas N° %s · Kob House' % (t['name'], t['num']),
                             '%s, The Opening Atlas N° %s. %s Illustrated hardcover, 96 pages.' % (t['name'], t['num'], t['lead']),
-                            t['url'], '/assets/atlas/og-%s.png' % t['slug'], body,
+                            t['url'], ('/assets/atlas/og-%s.png' % t['slug']) if os.path.exists(os.path.join(H, 'assets/atlas/og-%s.png' % t['slug'])) else '/assets/atlas/og-opening-atlas.png', body,
                             [_book_ld(t), {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
                                 {'@type': 'ListItem', 'position': 1, 'name': 'Kob House', 'item': 'https://kobhouse.com/'},
                                 {'@type': 'ListItem', 'position': 2, 'name': 'The Opening Atlas', 'item': 'https://kobhouse.com/opening-atlas/'},
@@ -728,10 +732,10 @@ def atlas_volume(t):
 
 os.makedirs(os.path.join(H, 'opening-atlas'), exist_ok=True)
 open(os.path.join(H, 'opening-atlas', 'index.html'), 'w').write(atlas_collection())
-for _t in OUT:
+for _t in PAGES:
     os.makedirs(os.path.join(H, 'opening-atlas', _t['slug']), exist_ok=True)
     open(os.path.join(H, 'opening-atlas', _t['slug'], 'index.html'), 'w').write(atlas_volume(_t))
-ATLAS_URLS = ['https://kobhouse.com/opening-atlas/'] + ['https://kobhouse.com' + _t['url'] for _t in OUT]
+ATLAS_URLS = ['https://kobhouse.com/opening-atlas/'] + ['https://kobhouse.com' + _t['url'] for _t in PAGES]
 
 # hub: card in the hero and a band before "about"
 ATLAS_HUB_CARD = '<a class="coll atlascard" href="/opening-atlas/"><span class="atl-new">New</span><span class="mono">12 volumes · N° 01 out now</span><b>The Opening Atlas</b><span>One opening, one book. Illustrated hardcovers on the great chess openings.</span><span class="atl-sw">%s</span></a>' % ''.join('<i style="background:%s"></i>' % _t['bg'] for _t in AT)

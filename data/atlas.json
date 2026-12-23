@@ -268,7 +268,102 @@
     "Black thinks twice."
    ],
    "profile": "You offer a pawn, then collect the board.",
-   "side": "White"
+   "side": "White",
+   "tagline": "Play the Queen’s Gambit tonight.",
+   "lead": "One clear system for White: take on d5, develop calmly, then roll your queenside pawns forward. An answer to the Accepted, the Declined and the Slav, four traps, two legendary games and five centuries of history.",
+   "rules": [
+    "Take on d5 on move three. Pawn already gone? e3, then Bxc4.",
+    "Knight on f6? Pin it with Bg5. No knight on f6? Bf4.",
+    "Never grab the d5-pawn before you count its defenders.",
+    "Two pawns attack three: b4, then a4 before b5.",
+    "When Black’s light bishop leaves c8, look at b7."
+   ],
+   "contents": [
+    [
+     "The Story",
+     7
+    ],
+    [
+     "The First Moves",
+     19
+    ],
+    [
+     "The Idea",
+     31
+    ],
+    [
+     "The Gambit Accepted",
+     35
+    ],
+    [
+     "The Slav",
+     41
+    ],
+    [
+     "Other Second Moves",
+     47
+    ],
+    [
+     "No 1...d5",
+     53
+    ],
+    [
+     "Four Traps",
+     59
+    ],
+    [
+     "Legendary Game 1: Hastings, 1895",
+     68
+    ],
+    [
+     "Legendary Game 2: Reykjavik, 1972",
+     78
+    ],
+    [
+     "Five Centuries of 2.c4",
+     88
+    ],
+    [
+     "Play It Tonight",
+     91
+    ]
+   ],
+   "story": [
+    "From a Latin manuscript to the world championship",
+    [
+     "A pawn on move two",
+     "When the queen went mad",
+     "Number nine",
+     "The man from Aleppo",
+     "The doctor’s question marks",
+     "A spa in Pennsylvania",
+     "Buenos Aires, 1927",
+     "Moves by radio",
+     "Why a crown?"
+    ]
+   ],
+   "fits": [
+    "You play White and like a solid, classical centre",
+    "You want one plan that works against most replies",
+    "You want a chess book that looks good on the table"
+   ],
+   "gallery": [
+    [
+     "l-n03-marble",
+     "N° 03 Queen’s Gambit on white marble next to crystal chess pieces"
+    ],
+    [
+     "l-table",
+     "A stack of Opening Atlas volumes with N° 03 on top, on a travertine coffee table"
+    ],
+    [
+     "l-pedestal",
+     "A stack of Opening Atlas volumes on a white plinth with a white king on top"
+    ]
+   ],
+   "isbn": "9798155578796",
+   "asin": "",
+   "kdp_subtitle": "An Illustrated Chess Opening Book for Beginners: The Story, the Moves, the Traps and the Legendary Games of the Accepted, the Declined and the Slav"
   },
   {
    "num": "04",
@@ -288,7 +383,98 @@
     "Slow torture."
    ],
    "profile": "Patient. You win slowly, and they feel every move.",
-   "side": "White"
+   "side": "White",
+   "tagline": "Play the Spanish tonight.",
+   "lead": "One quiet system for White: the bishop to b5, then a slow squeeze with d3, c3 and the knight walk to g3. A plan against the Berlin, the Steinitz and the Classical, four traps and two legendary games, 122 years apart.",
+   "rules": [
+    "Bb5 attacks the knight that guards e5.",
+    "Chased by a pawn or a knight? Step back: a4, b3, then c2.",
+    "Pawn on c3? Your last knight walks d2, f1, g3.",
+    "Swap on c6 only when it wins a pawn or breaks Black’s pawns.",
+    "Push d4 when a pawn on c3 or a knight can take back."
+   ],
+   "contents": [
+    [
+     "The Story",
+     7
+    ],
+    [
+     "The First Moves",
+     19
+    ],
+    [
+     "The Idea",
+     31
+    ],
+    [
+     "The Berlin Wall",
+     35
+    ],
+    [
+     "The Steinitz Defence",
+     41
+    ],
+    [
+     "The Classical Bishop",
+     47
+    ],
+    [
+     "Third-Move Surprises",
+     53
+    ],
+    [
+     "Four Traps",
+     59
+    ],
+    [
+     "Legendary Game 1: Havana, 1892",
+     68
+    ],
+    [
+     "Legendary Game 2: Sochi, 2014",
+     78
+    ],
+    [
+     "The Champions",
+     88
+    ],
+    [
+     "Play It Tonight",
+     91
+    ]
+   ],
+   "fits": [
+    "You play White and enjoy slow, squeezing positions",
+    "You want one quiet system with a plan for every reply",
+    "You want a chess book that looks good on the table"
+   ],
+   "gallery": [
+    [
+     "l-board",
+     "Four Opening Atlas volumes, N° 04 Spanish among them, on a wooden chessboard"
+    ],
+    [
+     "l-console",
+     "Six Opening Atlas volumes stacked on a marble console, spines out, with a black king on top"
+    ],
+    [
+     "l-pedestal",
+     "A stack of Opening Atlas volumes on a white plinth with a white king on top"
+    ]
+   ],
+   "isbn": "",
+   "asin": "",
+   "kdp_subtitle": "An Illustrated Chess Opening Book for Beginners: The Story, the Moves, the Traps and the Legendary Games of the Ruy Lopez",
+   "story": [
+    "Two traps to set, two to avoid",
+    [
+     "Noah’s Ark",
+     "Free at Last",
+     "The Pawn That Bites",
+     "One Move Too Soon"
+    ]
+   ],
+   "story_k": "Four traps, pages 59 to 67"
   },
   {
    "num": "05",
