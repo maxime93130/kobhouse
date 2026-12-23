@@ -21,7 +21,7 @@ PRICES = {'atlas': {**D['prices'], 'amazon.fr': '22,99 €'}}
 ATTR = {}
 A = '/assets/atlas/'
 SIZE = {'ad-socks': (1300, 844), 'ad-newyear': (1300, 859), 'ad-roses': (1300, 1016), 'ad-app': (1300, 737), 'ad-bed': (1300, 808), 'ad-linen': (1180, 1009),
-        't01-shelf': (1080, 1350), 'l-travertin': (1080, 1350), 't01-hero': (1080, 1350), 't01-board': (1080, 1350), 't01-hand': (1080, 1350), 'l-terrace': (1080, 1350), 'l-two': (1080, 1350)}
+        't01-shelf': (1080, 1350), 'l-travertin': (1080, 1350), 't01-hero': (1080, 1350), 't01-board': (1080, 1350), 'l-hands': (1080, 1350), 'l-terrace': (1080, 1350), 'l-two': (1080, 1350)}
 
 CSS = '''
 @font-face{font-family:'Atlas Display';src:url(/assets/fonts/atlas.woff2) format('woff2');font-display:swap}
@@ -75,13 +75,19 @@ section.s{padding:84px 0}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:44px 0 0;padding:0;list-style:none}
 .facts li{border-top:2px solid var(--ink);padding-top:14px;font-size:16px}
 .facts b,.steps b,.in2 b{display:block;font:400 21px/1.15 'Atlas Display',sans-serif;margin-bottom:7px}
-.vols{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;margin-top:42px}
+.col{background:#1E2A78;color:var(--cream)}
+.colh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:center}
+.shelf{display:flex;align-items:flex-end;gap:2px;margin:0;padding:0 16px;border-bottom:12px solid var(--cream)}
+.shelf img{width:26px;height:auto;aspect-ratio:1/23.3;object-fit:fill}
+.colh figcaption{font:400 13px/1.5 'DM Mono',monospace;text-align:center;margin-top:12px}
+.colh figure{margin:0}
+.tw{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 18px}
+.tw li{font:400 13px/1.45 'DM Mono',monospace}
+.tw img{width:100%;margin-bottom:10px}
+.tw b{display:block;font:400 18px/1.1 'Atlas Display',sans-serif;margin:3px 0 4px}
+.tw .on{display:inline-block;background:#F4C542;color:var(--ink);padding:2px 7px;font-weight:500}
 .v1{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center}
 .v1 .h{font-size:32px}
-.soon{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.soon img{opacity:.9}
-.soon p{font:400 13px/1.45 'DM Mono',monospace;margin:10px 0 0}
-.soon p b{font-weight:500}
 .spread{margin-top:40px}
 .spread .m{display:none}
 .cap{font:400 13px/1.5 'DM Mono',monospace;margin:14px 0 0;opacity:.85}
@@ -119,6 +125,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .ck button{flex:1;min-height:44px;font:600 15px 'DM Sans',system-ui,sans-serif;border:2px solid #000;border-radius:99px;background:#fff;color:#000;cursor:pointer;padding:8px 12px}
 @media(min-width:861px){.bar{display:none}}
 @media(max-width:860px){
+ .colh{grid-template-columns:1fr;gap:40px}
+ .colh figure{justify-self:center}
+ .shelf img{width:22px}
+ .tw{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 12px;margin-top:44px}
+ .tw li{font-size:12px}
+ .tw b{font-size:15px}
  .nav{padding:12px 16px;gap:10px}
  .nav a.n{font-size:19px}
  .nav .btn{flex:none;font-size:14px;gap:8px;padding:6px 14px 6px 7px}
@@ -135,7 +147,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
  .obj{grid-template-columns:1fr 1fr;gap:10px}
  .obj img:first-child{grid-column:1/-1;aspect-ratio:1/1}
  .facts{grid-template-columns:1fr 1fr;gap:22px}
- .vols{grid-template-columns:1fr;gap:44px}
  .v1{grid-template-columns:120px 1fr;gap:18px}
  .v1 .h{font-size:26px}
  .v1 .btn{font-size:16px;gap:8px;padding-right:12px;white-space:nowrap}
@@ -181,14 +192,14 @@ PLAY = {
 }
 
 X = {
- 'en': dict(shop='Shop on <span class="mk">Amazon</span>', top='Shop on Amazon', lang='', note='Hardcover, 96 pages. Printed and shipped by Amazon.', bar='N° 01 Sicilian Defence', hard='Hardcover',
+ 'en': dict(shop='Shop on <span class="mk">Amazon</span>', top='Shop on Amazon', lang='', note='N° 01 of a series of 12. Hardcover, 96 pages, printed and shipped by Amazon.', bar='N° 01 Sicilian Defence', hard='Hardcover',
    coming='Coming soon', alt1='Front cover of The Opening Atlas N° 01, Sicilian Defence', url='amazon.com',
    spread='Pages 18 and 19 of N° 01: why a lemon, then the first move on a diagram.', legal='Legal notice', foot='© 2026 Kob House'),
- 'fr': dict(shop='Voir sur Amazon', top='Voir sur Amazon', lang='Livre en anglais', note='Livre relié, 96 pages, en anglais. Imprimé et expédié par Amazon.', bar='N° 01 Sicilian Defence', hard='Relié, en anglais',
+ 'fr': dict(shop='Voir sur Amazon', top='Voir sur Amazon', lang='Livre en anglais', note='N° 01 d’une collection de 12. Livre relié, 96 pages, en anglais, imprimé et expédié par Amazon.', bar='N° 01 Sicilian Defence', hard='Relié, en anglais',
    coming='À paraître', alt1='Couverture de The Opening Atlas N° 01, Sicilian Defence', url='amazon.fr',
    spread='Pages 18 et 19 du N° 01 : pourquoi un citron, puis le premier coup sur un diagramme.', legal='Mentions légales', foot='© 2026 Kob House'),
 }
-NAMES_FR = {'sicilian-defence': 'La défense sicilienne', 'italian-game': 'L’Italienne', 'queens-gambit': 'Le gambit dame', 'spanish-game': 'L’Espagnole'}
+NAMES_FR = {'sicilian-defence': 'La Sicilienne', 'italian-game': 'L’Italienne', 'queens-gambit': 'Le gambit dame', 'spanish-game': 'L’Espagnole', 'caro-kann-defence': 'La Caro-Kann', 'french-defence': 'La Française', 'london-system': 'Le système de Londres', 'scandinavian-defence': 'La Scandinave', 'kings-indian-defence': 'L’Est-indienne', 'english-opening': 'L’Anglaise', 'scotch-game': 'L’Écossaise', 'vienna-game': 'La Viennoise'}
 
 
 def btn(L, place, cls=''):
@@ -209,11 +220,11 @@ def pic(n, alt, extra=''):
 ALTS = {'en': {'ad-bed': 'A player moves a knight on a chessboard in bed while his partner hides under a sleep mask, the book on the bedside table', 'ad-socks': 'The book standing over a defeated pair of grey socks and a fallen chess king',
   'ad-roses': 'The book among red roses, one of them bitten, next to a chess knight', 'ad-linen': 'Six covers of The Opening Atlas on white linen', 'ad-newyear': 'The book next to a champagne bottle being popped', 'ad-app': 'The book on an orange towel by a pool, a phone switched off beside it',
   't01-shelf': 'The book standing on a kitchen shelf next to lemons and a wooden king', 'l-travertin': 'The book on a travertine table with brass chess pieces', 't01-hero': 'The book on travertine with fresh lemons and wooden chess pieces', 't01-board': 'The book on a chessboard in the middle of a game',
-  'l-terrace': 'Hands holding the book on a terrace above the sea', 'l-two': 'Two copies of the book on a walnut table', 't01-hand': 'The book held up in a sunny street'},
+  'l-terrace': 'Hands holding the book on a terrace above the sea', 'l-two': 'Two copies of the book on a walnut table', 'l-hands': 'A reader holding the book on her lap with both hands'},
  'fr': {'ad-bed': 'Un joueur déplace un cavalier au lit pendant que sa compagne se cache sous un masque, le livre sur la table de nuit', 'ad-socks': 'Le livre debout au-dessus d’une paire de chaussettes grises vaincue et d’un roi couché',
   'ad-roses': 'Le livre au milieu de roses rouges, dont une mordue, à côté d’un cavalier', 'ad-linen': 'Six couvertures de The Opening Atlas sur du lin blanc', 'ad-newyear': 'Le livre à côté d’une bouteille de champagne qu’on débouche', 'ad-app': 'Le livre sur une serviette orange au bord d’une piscine, un téléphone éteint à côté',
   't01-shelf': 'Le livre debout sur une étagère de cuisine, à côté de citrons et d’un roi en bois', 'l-travertin': 'Le livre sur une table en travertin avec des pièces en laiton', 't01-hero': 'Le livre sur du travertin avec des citrons et des pièces en bois', 't01-board': 'Le livre posé sur un échiquier en pleine partie',
-  'l-terrace': 'Deux mains tiennent le livre sur une terrasse au-dessus de la mer', 'l-two': 'Deux exemplaires du livre sur une table en noyer', 't01-hand': 'Le livre tenu à bout de bras dans une rue ensoleillée'}}
+  'l-terrace': 'Deux mains tiennent le livre sur une terrasse au-dessus de la mer', 'l-two': 'Deux exemplaires du livre sur une table en noyer', 'l-hands': 'Une lectrice tient le livre à deux mains sur ses genoux'}}
 
 
 def heroes(L, vs):
@@ -229,12 +240,18 @@ def spread(L):
     return ('<div class="spread"><img class="w" src="%sspread01.webp" width="1600" height="1150" alt="%s" loading="lazy"><img class="m" src="%sspread01-right.webp" width="800" height="1150" alt="%s" loading="lazy"><p class="cap">%s</p></div>' % (A, E(c), A, E(c), c))
 
 
-def volumes(L, title, lead, text):
-    fr = L == 'fr'
-    soon = [t for t in T[1:4] if t not in OUT]
-    cards = ''.join('<div><img src="%scover%s-sm.webp" width="450" height="642" alt="%s" loading="lazy"><p><b>N° %s</b> %s<br>%s</p></div>' % (A, t['num'], E(t['name']), t['num'], E(NAMES_FR.get(t['slug'], t['name']) if fr else t['name']), X[L]['coming']) for t in soon)
-    return ('<section class="s"><div class="wrap"><h2>%s</h2><p class="lead">%s</p><div class="vols"><div class="v1"><img src="%scover01.webp" width="900" height="1284" alt="%s" loading="lazy"><div><p class="h">%s</p><p>%s</p><div class="buy">%s%s</div></div></div><div class="soon">%s</div></div></div></section>'
-            % (title, lead, A, E(X[L]['alt1']), 'N° 01<br>Sicilian Defence', text, btn(L, 'volume'), price(), cards))
+def collection(L, title, lead, text):
+    """All twelve covers and the twelve spines that draw a king. Real covers, not generated."""
+    fr, x = L == 'fr', X[L]
+    li = ''
+    for t in T:
+        on = t in OUT
+        li += ('<li><img src="%scover%s-sm.webp" width="450" height="642" alt="%s" loading="lazy">N° %s<b>%s</b>%s</li>'
+               % (A, t['num'], E(('Couverture de ' if fr else 'Cover of ') + t['name']), t['num'], E(NAMES_FR[t['slug']] if fr else t['name']), '<span class="on">%s</span>' % ('Disponible' if fr else 'Out now') if on else x['coming']))
+    sp = ''.join('<img src="%sspine%s.webp" width="80" height="1920" alt="" loading="lazy">' % (A, t['num']) for t in T)
+    cap = 'Les douze dos alignés dessinent un roi.' if fr else 'Line up the twelve spines and they draw a king.'
+    return ('<section class="s col"><div class="wrap"><div class="colh"><div><h2>%s</h2><p class="lead">%s</p><div class="v1" style="margin-top:36px"><img src="%scover01.webp" width="900" height="1284" alt="%s" loading="lazy"><div><p class="h">N° 01<br>Sicilian Defence</p><p>%s</p><div class="buy">%s%s</div></div></div></div><figure><div class="shelf" role="img" aria-label="%s">%s</div><figcaption>%s</figcaption></figure></div><ul class="tw">%s</ul></div></section>'
+            % (title, lead, A, E(x['alt1']), text, btn(L, 'volume', ' lt'), price(), E(cap), sp, cap, li))
 
 
 def ul(cls, items):
@@ -251,10 +268,9 @@ def final(L, a, b, line):
 
 def gift_body(L):
     if L == 'en':
-        return (heroes(L, GIFT[L])
-          + '<section class="s"><div class="wrap"><h2>A chess book that looks good closed</h2><p class="lead">On the coffee table, on the shelf, next to the board. The cover is a chessboard, the title is written in its squares, and the lemon is a clue.</p><div class="obj">%s%s%s</div>%s</div></section>' % (pic('l-two', ALTS[L]['l-two']), pic('t01-hand', ALTS[L]['t01-hand']), pic('t01-hero', ALTS[L]['t01-hero']),
-             ul('facts', [('Hardcover', '7 x 10 inches, matte cover, numbered spine.'), ('96 pages', 'Short enough to finish, good enough to keep.'), ('Black and white inside', 'Vintage engravings and clear diagrams on cream paper. The colour is on the cover.'), ('Printed on demand', 'Ordered, printed and shipped by Amazon.')]))
-          + volumes(L, 'Not sure which one to pick?', 'Start with N° 01. The Sicilian is a favourite of many of the world’s best players, and you don’t need to know the first thing about it to give it.', 'For the player who would rather hit back than wait.')
+        return (heroes(L, GIFT[L]) + collection(L, 'Twelve openings. Twelve books.', 'One opening per book, one colour per opening. N° 01 is out now, the next volumes are coming. Start the shelf with the Sicilian: you don’t need to know a thing about it to give it.', 'For the player who would rather hit back than wait.')
+          + '<section class="s"><div class="wrap"><h2>A chess book that looks good closed</h2><p class="lead">On the coffee table, on the shelf, next to the board. The cover is a chessboard, the title is written in its squares, and the lemon is a clue.</p><div class="obj">%s%s%s</div>%s</div></section>' % (pic('l-two', ALTS[L]['l-two']), pic('l-hands', ALTS[L]['l-hands']), pic('t01-hero', ALTS[L]['t01-hero']),
+             ul('facts', [('Hardcover', '7 x 10 inches, a little smaller than a magazine. Matte cover, numbered spine.'), ('96 pages', 'Short enough to finish, good enough to keep.'), ('Black and white inside', 'Vintage engravings and clear diagrams on cream paper. The colour is on the cover.'), ('Printed on demand', 'Ordered, printed and shipped by Amazon.')]))
           + '<section class="s dark"><div class="wrap"><h2>Then they open it</h2><p class="lead">One idea per page, big diagrams, and stories you can enjoy without a board.</p>%s%s</div></section>' % (spread(L), ul('in2', [('The story', 'A Sicilian priest, a book printed in 1617, and why there is a lemon on the cover.'), ('The moves', 'One simple system, one move per page.'), ('Four traps', 'To set, and to stop falling into.'), ('Two legendary games', 'London 1834 and Moscow 1985, told move by move.')]))
           + faq('Before you give it', [('I don’t play chess. Can I still choose it?', 'Yes. If they play, they will meet this opening sooner or later. And if they already play it, they get the story, the famous games and a beautiful object.'),
              ('Is it too easy or too hard?', 'It is written for players who know how the pieces move and want to understand one opening. A strong club player will know most of the moves, less so the stories.'),
@@ -262,10 +278,9 @@ def gift_body(L):
              ('Is it part of a series?', 'Yes. Twelve openings are planned, one per book, each with its own colour. N° 01 is out now, the next volumes are coming.'),
              ('Where does it ship from?', 'Amazon prints and ships it. The delivery date and gift options are on the Amazon page.')])
           + final(L, 'They have the mug.', 'Give them their opening.', X[L]['note']))
-    return (heroes(L, GIFT[L])
-      + '<section class="s"><div class="wrap"><h2>Un livre d’échecs qui reste beau fermé</h2><p class="lead">Sur la table basse, sur l’étagère, à côté de l’échiquier. La couverture est un échiquier, le titre s’écrit dans ses cases, et le citron est un indice.</p><div class="obj">%s%s%s</div>%s</div></section>' % (pic('l-two', ALTS[L]['l-two']), pic('t01-hand', ALTS[L]['t01-hand']), pic('t01-hero', ALTS[L]['t01-hero']),
-         ul('facts', [('Relié', '17,8 x 25,4 cm, couverture mate, dos numéroté.'), ('96 pages, en anglais', 'Un anglais simple, beaucoup de diagrammes.'), ('Intérieur noir et blanc', 'Gravures anciennes et diagrammes clairs sur papier crème. La couleur est sur la couverture.'), ('Imprimé à la demande', 'Commandé, imprimé et expédié par Amazon.')]))
-      + volumes(L, 'Vous hésitez ?', 'Commencez par le N° 01. La Sicilienne est une des réponses favorites des meilleurs joueurs du monde, et vous n’avez pas besoin d’y connaître quoi que ce soit pour l’offrir.', 'La défense sicilienne, pour le joueur qui préfère riposter plutôt qu’attendre.')
+    return (heroes(L, GIFT[L]) + collection(L, 'Douze ouvertures. Douze livres.', 'Une ouverture par livre, une couleur par ouverture. Le N° 01 est disponible, les suivants sont à paraître. Commencez l’étagère par la Sicilienne : pas besoin d’y connaître quoi que ce soit pour l’offrir.', 'Pour le joueur qui préfère riposter plutôt qu’attendre.')
+      + '<section class="s"><div class="wrap"><h2>Un livre d’échecs qui reste beau fermé</h2><p class="lead">Sur la table basse, sur l’étagère, à côté de l’échiquier. La couverture est un échiquier, le titre s’écrit dans ses cases, et le citron est un indice.</p><div class="obj">%s%s%s</div>%s</div></section>' % (pic('l-two', ALTS[L]['l-two']), pic('l-hands', ALTS[L]['l-hands']), pic('t01-hero', ALTS[L]['t01-hero']),
+         ul('facts', [('Relié', '17,8 x 25,4 cm, un peu plus petit qu’un magazine. Couverture mate, dos numéroté.'), ('96 pages, en anglais', 'Un anglais simple, beaucoup de diagrammes.'), ('Intérieur noir et blanc', 'Gravures anciennes et diagrammes clairs sur papier crème. La couleur est sur la couverture.'), ('Imprimé à la demande', 'Commandé, imprimé et expédié par Amazon.')]))
       + '<section class="s dark"><div class="wrap"><h2>Et puis il l’ouvre</h2><p class="lead">Une idée par page, de grands diagrammes, et des histoires qui se lisent sans échiquier. Le texte est en anglais.</p>%s%s</div></section>' % (spread(L), ul('in2', [('L’histoire', 'Un prêtre sicilien, un livre imprimé en 1617, et la raison du citron sur la couverture.'), ('Les coups', 'Un seul système simple, un coup par page.'), ('Quatre pièges', 'À tendre, et à ne plus subir.'), ('Deux parties légendaires', 'Londres 1834 et Moscou 1985, racontées coup par coup.')]))
       + faq('Avant de l’offrir', [('Le livre est-il en français ?', 'Non, il est en anglais. Le texte est court et simple, avec un grand diagramme presque à chaque page. Les pièces sont notées à l’anglaise : K pour le roi, Q pour la dame, R pour la tour, B pour le fou, N pour le cavalier.'),
          ('Je ne joue pas aux échecs. Je peux quand même le choisir ?', 'Oui. S’il joue, il croisera cette ouverture tôt ou tard. Et s’il la joue déjà, il lui reste l’histoire, les parties célèbres et un bel objet.'),
@@ -286,22 +301,20 @@ def play_body(L):
     fr = L == 'fr'
     r = rules() if not fr else '<ol class="rl">%s</ol>' % ''.join('<li><span>%d</span>%s</li>' % (i + 1, t) for i, t in enumerate(RULES_FR))
     if not fr:
-        return (heroes(L, PLAY[L])
+        return (heroes(L, PLAY[L]) + collection(L, 'Twelve openings. Twelve books.', 'Learn them one at a time. N° 01 is out now, the next volumes are coming, and each one teaches a single opening.', 'One answer to 1.e4, one plan, and the story behind it.')
           + '<section class="s"><div class="wrap"><h2>One system, not a wall of variations</h2><p class="lead">N° 01 teaches the Sicilian through one setup, the Accelerated Dragon. You build it the same way in most games.</p>%s</div></section>' % ul('steps', [('Answer 1.e4 with c5', 'You fight for the centre from the side, and the game is unbalanced from move one.'), ('Build the dragon', 'Knight to c6, pawn to g6, bishop to g7. That bishop looks down the whole board.'), ('Castle, then strike', 'King safe, rook to c8, and ...d5 when it is safe. That is your plan, even after the book moves end.')])
           + '<section class="s dark"><div class="wrap"><h2>One move, one page</h2><p class="lead">Twelve pages for the first moves. A big diagram, a few lines on why, and a box when your opponent leaves the road.</p>%s%s</div></section>' % (spread(L), ul('in2', [('When White tries something else', 'Four chapters: the bishop on c4, the c3 family, the closed lines and the bishop on b5.'), ('Four traps', 'To set tonight, and to stop falling into.'), ('Two legendary games', 'London 1834 and Moscow 1985, to see the ideas at work.'), ('Play It Tonight', 'The whole system on a few pages, to keep next to the board.')]))
           + '<section class="s or"><div class="wrap"><h2>Five golden rules</h2><p class="lead">They appear along the book, one by one. Here they are, all five.</p>%s</div></section>' % r
-          + volumes(L, 'Start with N° 01', 'One opening per book, one colour per opening. The next volumes are coming.', 'One answer to 1.e4, one plan, and the story behind it.')
           + faq('Before you buy', [('What level is it for?', 'You need to know how the pieces move and castle. It is written for improving players, not for masters looking for new theory.'),
              ('Do I need to play the Sicilian already?', 'No. The book starts at move one.'),
              ('Isn’t the Sicilian full of theory?', 'It can be. That is why the book sticks to one setup and explains the ideas, so you know what to do when the moves run out.'),
              ('Does it cover both sides?', 'It is written from the side that answers 1.e4, so for your games with the black pieces.'),
              ('Are the pages in colour?', 'No. Black and white on cream paper, with large diagrams and vintage engravings. Only the cover is in colour.')])
           + final(L, 'Learn one.', 'Play it tonight.', X[L]['note']))
-    return (heroes(L, PLAY[L])
+    return (heroes(L, PLAY[L]) + collection(L, 'Douze ouvertures. Douze livres.', 'Apprenez-les une par une. Le N° 01 est disponible, les suivants sont à paraître, et chaque livre enseigne une seule ouverture.', 'Une réponse à 1.e4, un plan, et l’histoire qui va avec.')
       + '<section class="s"><div class="wrap"><h2>Un système, pas un mur de variantes</h2><p class="lead">Le N° 01 enseigne la Sicilienne avec une seule mise en place, le Dragon accéléré. Vous la construisez de la même façon dans la plupart des parties.</p>%s</div></section>' % ul('steps', [('Répondez c5 à 1.e4', 'Vous disputez le centre par le côté, et la partie est déséquilibrée dès le premier coup.'), ('Construisez le dragon', 'Cavalier en c6, pion en g6, fou en g7. Ce fou surveille tout l’échiquier.'), ('Roquez, puis frappez', 'Roi à l’abri, tour en c8, et ...d5 quand c’est sans danger. Voilà votre plan, même après les coups du livre.')])
       + '<section class="s dark"><div class="wrap"><h2>Un coup, une page</h2><p class="lead">Douze pages pour les premiers coups. Un grand diagramme, quelques lignes pour comprendre, et un encadré quand l’adversaire sort du chemin. Le texte est en anglais.</p>%s%s</div></section>' % (spread(L), ul('in2', [('Quand l’adversaire joue autre chose', 'Quatre chapitres : le fou en c4, la famille c3, les lignes fermées et le fou en b5.'), ('Quatre pièges', 'À tendre ce soir, et à ne plus subir.'), ('Deux parties légendaires', 'Londres 1834 et Moscou 1985, pour voir les idées en action.'), ('Play It Tonight', 'Tout le système en quelques pages, à garder près de l’échiquier.')]))
       + '<section class="s or"><div class="wrap"><h2>Cinq règles d’or</h2><p class="lead">Elles arrivent une par une au fil du livre. Les voici toutes, en français.</p>%s</div></section>' % r
-      + volumes(L, 'Commencez par le N° 01', 'Une ouverture par livre, une couleur par ouverture. Les volumes suivants sont à paraître.', 'La défense sicilienne : une réponse à 1.e4, un plan, et l’histoire qui va avec.')
       + faq('Avant d’acheter', [('Le livre est-il en français ?', 'Non, il est en anglais. Le texte est court et simple, avec un grand diagramme presque à chaque page. Les pièces sont notées à l’anglaise : K pour le roi, Q pour la dame, R pour la tour, B pour le fou, N pour le cavalier.'),
          ('Quel niveau faut-il ?', 'Il suffit de savoir déplacer les pièces et roquer. Le livre est écrit pour les joueurs qui progressent, pas pour les maîtres en quête de nouveautés.'),
          ('Faut-il déjà jouer la Sicilienne ?', 'Non. Le livre commence au premier coup.'),
