@@ -310,7 +310,7 @@ def heroes(L, kind):
     x, o, vs = X[L], '', (GIFT if kind == 'gift' else PLAY)[L]
     for k, eb, l1, l2, sub, im, bg, fg, pos, lt in vs:
         o += ('<div class="hv%s" data-show="%s" style="--bg:%s;--fg:%s;--ac:%s;--pos:%s"><div class="in"><div class="tx">%s<h1%s><span>%s</span><em>%s</em></h1><p class="what">%s</p><div class="buy">%s<span class="pl">%s%s</span></div><p class="sub">%s</p><p class="note">%s</p></div><div class="ph">%s</div></div></div>'
-              % (' po' if SIZE[im][1] > SIZE[im][0] else '', k, bg, fg, ACC_D[kind] if k == 'd' else ACC[k], pos, ('<p class="eb">%s</p>' % eb) if eb else '', ' class="long"' if len(l1) > 30 and '<br>' not in l1 or len(l2) > 22 else '', l1, l2, x['what_' + kind], btn(L, 'hero', ' lt' if lt else ''), price(), ('<span class="lang">%s</span>' % x['lang']) if x['lang'] else '', sub, x['note'], pic(im, ALTS[L][im])))
+              % (' po' if SIZE[im][1] > SIZE[im][0] else '', k, bg, fg, ACC_D[kind] if k == 'd' else ACC[k], pos, ('<p class="eb">%s</p>' % eb) if eb else '', ' class="long"' if len(l1) > 30 or len(l2) > 22 else '', l1, l2, x['what_' + kind], btn(L, 'hero', ' lt' if lt else ''), price(), ('<span class="lang">%s</span>' % x['lang']) if x['lang'] else '', sub, x['note'], pic(im, ALTS[L][im])))
     return '<div class="hero">%s</div>' % o
 
 
