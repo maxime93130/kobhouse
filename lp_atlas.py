@@ -1,0 +1,368 @@
+# -*- coding: utf-8 -*-
+"""The Opening Atlas landing pages for paid social. Called by build_lp.py.
+
+/go/opening-atlas/       /fr/go/opening-atlas/        gift page   ?v= (default) | bed | socks | roses | shelf
+/go/opening-atlas-play/  /fr/go/opening-atlas-play/   player page ?v= (default) | lemons | newyear | app | back | answer
+?m= forces the Amazon marketplace on the English pages (French pages always go to amazon.fr).
+Every ?v= repeats the headline and the photo of one ad. ?v=which stays closed until three volumes are on sale.
+Volumes on sale come from data/atlas.json (status "out" + asin): nothing to change here when a new one is released.
+Amazon Attribution: one tag per ad, in ATTR below, keyed by marketplace then by utm_content.
+"""
+import json, os, html
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+E = html.escape
+D = json.load(open(os.path.join(ROOT, 'data/atlas.json')))
+T = D['tomes']
+T1 = T[0]
+OUT = [t for t in T if t.get('status') == 'out' and t.get('asin')]
+PRICES = {'atlas': {**D['prices'], 'amazon.fr': '22,99 €'}}
+# {"amazon.co.uk": {"atlas-07-en": "maas=...&ref_=aa_maas&tag=maas"}} : filled in when the Attribution tags exist
+ATTR = {}
+A = '/assets/atlas/'
+SIZE = {'ad-socks': (1300, 844), 'ad-newyear': (1300, 859), 'ad-roses': (1300, 1016), 'ad-app': (1300, 737), 'ad-bed': (1300, 808), 'ad-linen': (1180, 1009),
+        't01-shelf': (1080, 1350), 'l-travertin': (1080, 1350), 't01-hero': (1080, 1350), 't01-board': (1080, 1350), 't01-hand': (1080, 1350), 'l-terrace': (1080, 1350), 'l-two': (1080, 1350)}
+
+CSS = '''
+@font-face{font-family:'Instrument Serif';src:url(/assets/fonts/instrument-serif-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Instrument Serif';font-style:italic;src:url(/assets/fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Anton';src:url(/assets/fonts/Anton-Regular.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'DM Sans';font-weight:400;src:url(/assets/fonts/dm-sans-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'DM Sans';font-weight:600;src:url(/assets/fonts/dm-sans-latin-600-normal.woff2) format('woff2');font-display:swap}
+:root{--cream:#F6EEDC;--ink:#1C1A17;--orange:#D9481F;--line:rgba(28,26,23,.18)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+h1,h2,.h{font-weight:400;margin:0;text-wrap:balance}
+.gift h1,.gift h2,.gift .h{font-family:'Instrument Serif',Georgia,serif;letter-spacing:-.015em;line-height:1}
+.play h1,.play h2,.play .h{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;line-height:1.04;letter-spacing:0}
+.gift h1 em{font-style:italic}
+.play h1 em,.play h2 em{font-style:normal}
+h2{font-size:clamp(38px,5.4vw,62px)}
+.play h2{font-size:clamp(34px,4.8vw,54px)}
+.lead{font-size:19px;max-width:620px;margin:16px 0 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px;max-width:1184px;margin:0 auto}
+.nav a.n{text-decoration:none;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:18px;line-height:1.2;min-height:56px;padding:9px 26px 9px 10px;border-radius:99px;transition:transform .15s}
+.btn img{width:38px;height:38px;border-radius:50%;background:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn.lt{background:var(--cream);color:var(--ink)}
+.btn.sm{min-height:44px;font-size:15px;padding:6px 18px 6px 7px}
+.btn.sm img{width:30px;height:30px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2E66C9;outline-offset:3px;border-radius:6px}
+.hv{background:var(--bg);color:var(--fg)}
+.hv .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:min(660px,82vh);max-width:1500px;margin:0 auto}
+.hv .tx{padding:48px 44px 48px max(22px,calc((100vw - 1140px)/2));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hv .ph{position:relative;min-height:320px}
+.hv .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+.gift h1{font-size:clamp(50px,6.2vw,88px)}
+.gift h1.long{font-size:clamp(40px,4.7vw,66px)}
+.play h1{font-size:clamp(44px,5.7vw,82px)}
+.play h1.long{font-size:clamp(34px,4.3vw,60px)}
+.nav a.n,.btn.sm{white-space:nowrap}
+h1 span,h1 em{display:block}
+.eb{font-weight:600;margin:0 0 16px}
+.sub{font-size:19px;margin:20px 0 26px;max-width:500px}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.price{font-size:24px;font-weight:600}
+.price:empty{display:none}
+.note{font-size:15px;margin:18px 0 0}
+.lang{display:inline-block;border:2px solid currentColor;border-radius:99px;padding:5px 14px;font-weight:600;font-size:16px;margin:0 0 20px}
+section.s{padding:84px 0}
+.dark{background:var(--ink);color:var(--cream)}
+.or{background:var(--orange);color:#fff}
+.obj{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.obj img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:44px 0 0;padding:0;list-style:none}
+.facts li{border-top:2px solid var(--ink);padding-top:14px;font-size:16px}
+.facts b,.steps b,.in2 b{display:block;font-weight:600;font-size:19px;margin-bottom:4px}
+.vols{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;margin-top:42px}
+.v1{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center}
+.v1 .h{font-size:42px}
+.play .v1 .h{font-size:34px}
+.soon{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.soon img{opacity:.9}
+.soon p{font-size:14.5px;margin:10px 0 0;line-height:1.35}
+.spread{margin-top:40px}
+.spread .m{display:none}
+.cap{font-size:15px;margin:14px 0 0;opacity:.85}
+.in2{display:grid;grid-template-columns:1fr 1fr;gap:18px 56px;margin:36px 0 0;padding:0;list-style:none}
+.in2 li{border-top:1px solid rgba(246,238,220,.3);padding-top:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:42px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid currentColor;padding-top:16px}
+.steps li:before{content:counter(s);font-family:'Anton',Impact,sans-serif;font-size:44px;line-height:1.1;display:block;margin-bottom:8px;color:var(--orange)}
+.or .steps li:before,.dark .steps li:before{color:inherit}
+.rl{list-style:none;padding:0;margin:36px 0 0}
+.rl li{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:baseline;border-top:1px solid rgba(255,255,255,.4);padding:16px 0;font-size:22px;line-height:1.35}
+.rl li span{font-family:'Anton',Impact,sans-serif;font-size:32px}
+.faq{max-width:820px;margin-top:32px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:600;font-size:19px;padding:18px 40px 18px 0;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:'+';position:absolute;right:6px;top:12px;font-size:28px;font-weight:400}
+.faq details[open] summary:after{content:'\\2212'}
+.faq p{margin:0;padding:0 0 20px;max-width:680px}
+.fin{text-align:center}
+.fin h2{font-size:clamp(46px,7vw,88px)}
+.fin .buy{justify-content:center;margin-top:30px}
+.fin .note{margin-top:22px}
+footer{background:#000;color:#fff;font-size:14px;padding:24px 0 96px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.cklink{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--cream);border-top:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s;visibility:hidden}
+.bar.on{transform:none;visibility:visible}
+.bar .t{flex:1;min-width:0;line-height:1.25;font-size:14px}
+.bar .t b{display:block;font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:560px;margin:0 auto;background:#fff;color:#000;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.28);padding:16px 18px;font-size:14.5px;line-height:1.45}
+.ck p{margin:0 0 12px}
+.ck .r{display:flex;gap:10px}
+.ck button{flex:1;min-height:44px;font:600 15px 'DM Sans',system-ui,sans-serif;border:2px solid #000;border-radius:99px;background:#fff;color:#000;cursor:pointer;padding:8px 12px}
+@media(min-width:861px){.bar{display:none}}
+@media(max-width:860px){
+ .hv .in{grid-template-columns:1fr;min-height:0}
+ .hv .tx{padding:26px 22px 34px;order:2}
+ .hv .ph{min-height:0;aspect-ratio:1/.76}
+ .lang{margin-bottom:14px;font-size:15px;padding:4px 12px}
+ .eb{margin-bottom:10px}
+ .buy{gap:12px}
+ .buy .btn{width:100%}
+ .sub,.lead{font-size:17.5px}
+ .sub{margin:14px 0 20px}
+ section.s{padding:60px 0}
+ .obj{grid-template-columns:1fr 1fr;gap:10px}
+ .obj img:first-child{grid-column:1/-1;aspect-ratio:1/1}
+ .facts{grid-template-columns:1fr 1fr;gap:22px}
+ .vols{grid-template-columns:1fr;gap:44px}
+ .v1{grid-template-columns:120px 1fr;gap:18px}
+ .v1 .h{font-size:34px}
+ .v1 .btn{font-size:16px;gap:8px;padding-right:12px;white-space:nowrap}
+ .v1 .btn img{width:34px;height:34px}
+ .spread .w{display:none}.spread .m{display:block}
+ .in2,.steps{grid-template-columns:1fr;gap:20px}
+ .rl li{grid-template-columns:40px 1fr;font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+'''
+
+# key: (eyebrow, line 1, line 2, sub, photo, background, text colour, object-position, light button)
+GIFT = {
+ 'en': [
+  ('d', '', 'He has the board. He has the clock. He has the mug.', 'He doesn’t have this.', 'A hardcover about one chess opening: its story, its moves, its traps. Made to be read, then left out on the table.', 't01-shelf', '#F6EEDC', '#1C1A17', '50% 60%', 0),
+  ('bed', 'Behind every great player', '“Are you coming', 'to bed?”', 'For the one who never stops at one last game: a hardcover about one chess opening, made for the bedside table.', 'ad-bed', '#13211C', '#F6EEDC', '88% 50%', 1),
+  ('socks', '', 'Checkmate,', 'socks.', 'A chess gift that won’t end up in a drawer: a hardcover about one opening, with a cover worth showing.', 'ad-socks', '#C3D3B7', '#4B0F1E', '50% 50%', 0),
+  ('roses', '', 'Roses are red.', 'This one bites back.', 'The Sicilian Defence, in a hardcover made to be given. For the player who has everything except this.', 'ad-roses', '#5E0A12', '#FBD9DE', '50% 50%', 1),
+  ('shelf', '', 'Judge this book', 'by its cover.', 'Then open it. One chess opening, its story and its legendary games, in a hardcover designed like an art print.', 'l-travertin', '#E9DFCD', '#1C1A17', '50% 50%', 0)],
+ 'fr': [
+  ('d', '', 'Il a l’échiquier. Il a la pendule. Il a le mug.', 'Il n’a pas ça.', 'Un beau livre relié sur une ouverture d’échecs : son histoire, ses coups, ses pièges. À lire, puis à laisser sur la table.', 't01-shelf', '#F6EEDC', '#1C1A17', '50% 60%', 0),
+  ('bed', 'Derrière chaque grand joueur', '« Tu viens', 'te coucher ? »', 'Pour celui qui ne s’arrête jamais à une dernière partie : un beau livre sur une ouverture d’échecs, parfait sur la table de nuit.', 'ad-bed', '#13211C', '#F6EEDC', '88% 50%', 1),
+  ('socks', '', 'Échec et mat,', 'les chaussettes.', 'Un cadeau d’échecs qui ne finira pas dans un tiroir : un livre relié sur une ouverture, avec une couverture qu’on a envie de montrer.', 'ad-socks', '#C3D3B7', '#4B0F1E', '50% 50%', 0),
+  ('roses', '', 'Les roses fanent.', 'Son ouverture, jamais.', 'La défense sicilienne, dans un livre relié fait pour être offert. Pour le joueur qui a déjà tout, sauf ça.', 'ad-roses', '#5E0A12', '#FBD9DE', '50% 50%', 1),
+  ('shelf', '', 'Jugez ce livre', 'à sa couverture.', 'Ensuite, ouvrez-le. Une ouverture d’échecs, son histoire et ses parties légendaires, dans un livre relié dessiné comme une affiche.', 'l-travertin', '#E9DFCD', '#1C1A17', '50% 50%', 0)],
+}
+PLAY = {
+ 'en': [
+  ('d', 'N° 01 is out. More volumes are coming.', 'One opening.', 'One book.', 'Stop collecting openings you never play. The Sicilian Defence as one simple system, one idea per page.', 'ad-linen', '#EFEBE4', '#1C1A17', '50% 20%', 0),
+  ('lemons', '', 'When life gives you lemons,', 'play the Sicilian.', 'One clear answer to 1.e4, explained one move per page, with a real plan once the opening is over.', 't01-hero', '#8CC4DF', '#1C1A17', '50% 50%', 0),
+  ('newyear', '', 'New year.', 'New opening.', 'This year, learn one properly. The Sicilian Defence as one simple system, one idea per page.', 'ad-newyear', '#F6A9BC', '#8F1218', '70% 50%', 0),
+  ('app', '', 'Close the app.', 'Open the book.', 'No feed, no engine, no autoplay. One chess opening on paper, one idea per page, next to your board.', 'ad-app', '#1C7F95', '#FFFFFF', '35% 50%', 1),
+  ('back', '', 'You never forget your first opening.', 'Just move four.', 'Your club days want a rematch. Come back with one opening you understand, not twenty you half remember.', 't01-board', '#E9DFCD', '#1C1A17', '50% 60%', 0),
+  ('answer', '', '1.e4. Your turn.', 'Have an answer.', 'It is the first move you will meet most often. This book gives you one reply, one setup and one plan.', 'l-terrace', '#E9DFCD', '#1C1A17', '50% 50%', 0)],
+ 'fr': [
+  ('d', 'Le N° 01 est sorti. D’autres volumes arrivent.', 'Une ouverture.', 'Un livre.', 'Arrêtez de collectionner des ouvertures que vous ne jouez jamais. La Sicilienne en un seul système simple, une idée par page.', 'ad-linen', '#EFEBE4', '#1C1A17', '50% 20%', 0),
+  ('lemons', '', 'Quand la vie vous donne des citrons,', 'jouez la Sicilienne.', 'Une réponse claire à 1.e4, expliquée un coup par page, avec un vrai plan une fois l’ouverture terminée.', 't01-hero', '#8CC4DF', '#1C1A17', '50% 50%', 0),
+  ('newyear', '', 'Nouvelle année.', 'Nouvelle ouverture.', 'Cette année, apprenez-en une pour de bon. La Sicilienne en un seul système simple, une idée par page.', 'ad-newyear', '#F6A9BC', '#8F1218', '70% 50%', 0),
+  ('app', '', 'Fermez l’appli.', 'Ouvrez le livre.', 'Ni fil d’actu, ni moteur, ni vidéo suivante. Une ouverture d’échecs sur papier, une idée par page, à côté de votre échiquier.', 'ad-app', '#1C7F95', '#FFFFFF', '35% 50%', 1),
+  ('back', '', 'On n’oublie jamais sa première ouverture.', 'Juste le quatrième coup.', 'Vos années club réclament une revanche. Revenez avec une ouverture que vous comprenez, pas vingt à moitié oubliées.', 't01-board', '#E9DFCD', '#1C1A17', '50% 60%', 0),
+  ('answer', '', '1.e4. À vous.', 'Ayez enfin une réponse.', 'C’est le premier coup que vous rencontrerez le plus souvent. Ce livre vous donne une réponse, une mise en place et un plan.', 'l-terrace', '#E9DFCD', '#1C1A17', '50% 50%', 0)],
+}
+
+X = {
+ 'en': dict(shop='Shop on <span class="mk">Amazon</span>', top='Shop on Amazon', lang='', note='Hardcover, 96 pages. Printed and shipped by Amazon.', bar='N° 01 Sicilian Defence', hard='Hardcover',
+   coming='Coming soon', alt1='Front cover of The Opening Atlas N° 01, Sicilian Defence', url='amazon.com',
+   spread='Pages 18 and 19 of N° 01: why a lemon, then the first move on a diagram.', legal='Legal notice', foot='© 2026 Kob House'),
+ 'fr': dict(shop='Voir sur Amazon', top='Voir sur Amazon', lang='Livre en anglais', note='Livre relié, 96 pages, en anglais. Imprimé et expédié par Amazon.', bar='N° 01 Sicilian Defence', hard='Relié, en anglais',
+   coming='À paraître', alt1='Couverture de The Opening Atlas N° 01, Sicilian Defence', url='amazon.fr',
+   spread='Pages 18 et 19 du N° 01 : pourquoi un citron, puis le premier coup sur un diagramme.', legal='Mentions légales', foot='© 2026 Kob House'),
+}
+NAMES_FR = {'sicilian-defence': 'La défense sicilienne', 'italian-game': 'L’Italienne', 'queens-gambit': 'Le gambit dame', 'spanish-game': 'L’Espagnole'}
+
+
+def btn(L, place, cls=''):
+    x = X[L]
+    return ('<a class="btn%s" data-asin="%s" data-book="atlas-01" data-place="%s" href="https://www.%s/dp/%s"><img src="%samazon.webp" width="160" height="160" alt=""><span>%s</span></a>'
+            % (cls, T1['asin'], place, x['url'], T1['asin'], A, x['top'] if place in ('top', 'bar', 'volume') else x['shop']))
+
+
+def price():
+    return '<span class="price" data-price="atlas"></span>'
+
+
+def pic(n, alt, extra=''):
+    w, h = SIZE[n]
+    return '<img src="%s%s.webp" srcset="%s%s-sm.webp %dw, %s%s.webp %dw" sizes="(max-width:860px) 100vw, 55vw" width="%d" height="%d" alt="%s" loading="lazy"%s>' % (A, n, A, n, 540 if n[:3] != 'ad-' else 720, A, n, w, w, h, E(alt), extra)
+
+
+ALTS = {'en': {'ad-bed': 'A player moves a knight on a chessboard in bed while his partner hides under a sleep mask, the book on the bedside table', 'ad-socks': 'The book standing over a defeated pair of grey socks and a fallen chess king',
+  'ad-roses': 'The book among red roses, one of them bitten, next to a chess knight', 'ad-linen': 'Six covers of The Opening Atlas on white linen', 'ad-newyear': 'The book next to a champagne bottle being popped', 'ad-app': 'The book on an orange towel by a pool, a phone switched off beside it',
+  't01-shelf': 'The book standing on a kitchen shelf next to lemons and a wooden king', 'l-travertin': 'The book on a travertine table with brass chess pieces', 't01-hero': 'The book on travertine with fresh lemons and wooden chess pieces', 't01-board': 'The book on a chessboard in the middle of a game',
+  'l-terrace': 'Hands holding the book on a terrace above the sea', 'l-two': 'Two copies of the book on a walnut table', 't01-hand': 'The book held up in a sunny street'},
+ 'fr': {'ad-bed': 'Un joueur déplace un cavalier au lit pendant que sa compagne se cache sous un masque, le livre sur la table de nuit', 'ad-socks': 'Le livre debout au-dessus d’une paire de chaussettes grises vaincue et d’un roi couché',
+  'ad-roses': 'Le livre au milieu de roses rouges, dont une mordue, à côté d’un cavalier', 'ad-linen': 'Six couvertures de The Opening Atlas sur du lin blanc', 'ad-newyear': 'Le livre à côté d’une bouteille de champagne qu’on débouche', 'ad-app': 'Le livre sur une serviette orange au bord d’une piscine, un téléphone éteint à côté',
+  't01-shelf': 'Le livre debout sur une étagère de cuisine, à côté de citrons et d’un roi en bois', 'l-travertin': 'Le livre sur une table en travertin avec des pièces en laiton', 't01-hero': 'Le livre sur du travertin avec des citrons et des pièces en bois', 't01-board': 'Le livre posé sur un échiquier en pleine partie',
+  'l-terrace': 'Deux mains tiennent le livre sur une terrasse au-dessus de la mer', 'l-two': 'Deux exemplaires du livre sur une table en noyer', 't01-hand': 'Le livre tenu à bout de bras dans une rue ensoleillée'}}
+
+
+def heroes(L, vs):
+    x, o = X[L], ''
+    for k, eb, l1, l2, sub, im, bg, fg, pos, lt in vs:
+        o += ('<div class="hv" data-show="%s" style="--bg:%s;--fg:%s;--pos:%s"><div class="in"><div class="tx">%s%s<h1%s><span>%s</span><em>%s</em></h1><p class="sub">%s</p><div class="buy">%s%s</div><p class="note">%s</p></div><div class="ph">%s</div></div></div>'
+              % (k, bg, fg, pos, ('<p class="lang">%s</p>' % x['lang']) if x['lang'] else '', ('<p class="eb">%s</p>' % eb) if eb else '', ' class="long"' if len(l1) > 30 else '', l1, l2, sub, btn(L, 'hero', ' lt' if lt else ''), price(), x['note'], pic(im, ALTS[L][im])))
+    return '<div class="hero">%s</div>' % o
+
+
+def spread(L):
+    c = X[L]['spread']
+    return ('<div class="spread"><img class="w" src="%sspread01.webp" width="1600" height="1150" alt="%s" loading="lazy"><img class="m" src="%sspread01-right.webp" width="800" height="1150" alt="%s" loading="lazy"><p class="cap">%s</p></div>' % (A, E(c), A, E(c), c))
+
+
+def volumes(L, title, lead, text):
+    fr = L == 'fr'
+    soon = [t for t in T[1:4] if t not in OUT]
+    cards = ''.join('<div><img src="%scover%s-sm.webp" width="450" height="642" alt="%s" loading="lazy"><p><b>N° %s</b> %s<br>%s</p></div>' % (A, t['num'], E(t['name']), t['num'], E(NAMES_FR.get(t['slug'], t['name']) if fr else t['name']), X[L]['coming']) for t in soon)
+    return ('<section class="s"><div class="wrap"><h2>%s</h2><p class="lead">%s</p><div class="vols"><div class="v1"><img src="%scover01.webp" width="900" height="1284" alt="%s" loading="lazy"><div><p class="h">%s</p><p>%s</p><div class="buy">%s%s</div></div></div><div class="soon">%s</div></div></div></section>'
+            % (title, lead, A, E(X[L]['alt1']), 'N° 01<br>Sicilian Defence', text, btn(L, 'volume'), price(), cards))
+
+
+def ul(cls, items):
+    return '<ul class="%s">%s</ul>' % (cls, ''.join('<li><b>%s</b>%s</li>' % i for i in items))
+
+
+def faq(title, items):
+    return '<section class="s"><div class="wrap"><h2>%s</h2><div class="faq">%s</div></div></section>' % (title, ''.join('<details><summary>%s</summary><p>%s</p></details>' % i for i in items))
+
+
+def final(L, a, b, line):
+    return '<section class="s fin or"><div class="wrap"><h2>%s<br>%s</h2><div class="buy">%s%s</div><p class="note">%s</p></div></section>' % (a, '<em>%s</em>' % b, btn(L, 'final', ' lt'), price(), line)
+
+
+def gift_body(L):
+    if L == 'en':
+        return (heroes(L, GIFT[L])
+          + '<section class="s"><div class="wrap"><h2>A chess book that looks good closed</h2><p class="lead">On the coffee table, on the shelf, next to the board. The cover is a chessboard, the title is written in its squares, and the lemon is a clue.</p><div class="obj">%s%s%s</div>%s</div></section>' % (pic('l-two', ALTS[L]['l-two']), pic('t01-hand', ALTS[L]['t01-hand']), pic('t01-hero', ALTS[L]['t01-hero']),
+             ul('facts', [('Hardcover', '7 x 10 inches, matte cover, numbered spine.'), ('96 pages', 'Short enough to finish, good enough to keep.'), ('Black and white inside', 'Vintage engravings and clear diagrams on cream paper. The colour is on the cover.'), ('Printed on demand', 'Ordered, printed and shipped by Amazon.')]))
+          + volumes(L, 'Not sure which one to pick?', 'Start with N° 01. The Sicilian is a favourite of many of the world’s best players, and you don’t need to know the first thing about it to give it.', 'For the player who would rather hit back than wait.')
+          + '<section class="s dark"><div class="wrap"><h2>Then they open it</h2><p class="lead">One idea per page, big diagrams, and stories you can enjoy without a board.</p>%s%s</div></section>' % (spread(L), ul('in2', [('The story', 'A Sicilian priest, a book printed in 1617, and why there is a lemon on the cover.'), ('The moves', 'One simple system, one move per page.'), ('Four traps', 'To set, and to stop falling into.'), ('Two legendary games', 'London 1834 and Moscow 1985, told move by move.')]))
+          + faq('Before you give it', [('I don’t play chess. Can I still choose it?', 'Yes. If they play, they will meet this opening sooner or later. And if they already play it, they get the story, the famous games and a beautiful object.'),
+             ('Is it too easy or too hard?', 'It is written for players who know how the pieces move and want to understand one opening. A strong club player will know most of the moves, less so the stories.'),
+             ('Are the pages in colour?', 'No. The inside is black and white on cream paper, with vintage engravings and diagrams. Only the cover is in colour.'),
+             ('Is it part of a series?', 'Yes. Twelve openings are planned, one per book, each with its own colour. N° 01 is out now, the next volumes are coming.'),
+             ('Where does it ship from?', 'Amazon prints and ships it. The delivery date and gift options are on the Amazon page.')])
+          + final(L, 'They have the mug.', 'Give them their opening.', X[L]['note']))
+    return (heroes(L, GIFT[L])
+      + '<section class="s"><div class="wrap"><h2>Un livre d’échecs qui reste beau fermé</h2><p class="lead">Sur la table basse, sur l’étagère, à côté de l’échiquier. La couverture est un échiquier, le titre s’écrit dans ses cases, et le citron est un indice.</p><div class="obj">%s%s%s</div>%s</div></section>' % (pic('l-two', ALTS[L]['l-two']), pic('t01-hand', ALTS[L]['t01-hand']), pic('t01-hero', ALTS[L]['t01-hero']),
+         ul('facts', [('Relié', '17,8 x 25,4 cm, couverture mate, dos numéroté.'), ('96 pages, en anglais', 'Un anglais simple, beaucoup de diagrammes.'), ('Intérieur noir et blanc', 'Gravures anciennes et diagrammes clairs sur papier crème. La couleur est sur la couverture.'), ('Imprimé à la demande', 'Commandé, imprimé et expédié par Amazon.')]))
+      + volumes(L, 'Vous hésitez ?', 'Commencez par le N° 01. La Sicilienne est une des réponses favorites des meilleurs joueurs du monde, et vous n’avez pas besoin d’y connaître quoi que ce soit pour l’offrir.', 'La défense sicilienne, pour le joueur qui préfère riposter plutôt qu’attendre.')
+      + '<section class="s dark"><div class="wrap"><h2>Et puis il l’ouvre</h2><p class="lead">Une idée par page, de grands diagrammes, et des histoires qui se lisent sans échiquier. Le texte est en anglais.</p>%s%s</div></section>' % (spread(L), ul('in2', [('L’histoire', 'Un prêtre sicilien, un livre imprimé en 1617, et la raison du citron sur la couverture.'), ('Les coups', 'Un seul système simple, un coup par page.'), ('Quatre pièges', 'À tendre, et à ne plus subir.'), ('Deux parties légendaires', 'Londres 1834 et Moscou 1985, racontées coup par coup.')]))
+      + faq('Avant de l’offrir', [('Le livre est-il en français ?', 'Non, il est en anglais. Le texte est court et simple, avec un grand diagramme presque à chaque page. Les pièces sont notées à l’anglaise : K pour le roi, Q pour la dame, R pour la tour, B pour le fou, N pour le cavalier.'),
+         ('Je ne joue pas aux échecs. Je peux quand même le choisir ?', 'Oui. S’il joue, il croisera cette ouverture tôt ou tard. Et s’il la joue déjà, il lui reste l’histoire, les parties célèbres et un bel objet.'),
+         ('Trop facile ou trop difficile ?', 'Il est écrit pour ceux qui savent déplacer les pièces et veulent comprendre une ouverture. Un bon joueur de club connaîtra la plupart des coups, moins les histoires.'),
+         ('Les pages sont-elles en couleur ?', 'Non. L’intérieur est en noir et blanc sur papier crème, avec des gravures anciennes et des diagrammes. Seule la couverture est en couleur.'),
+         ('Est-ce une collection ?', 'Oui. Douze ouvertures sont prévues, une par livre, chacune avec sa couleur. Le N° 01 est disponible, les volumes suivants sont à paraître.')])
+      + final(L, 'Le mug, c’est déjà fait.', 'Offrez-lui son ouverture.', X[L]['note']))
+
+
+def rules():
+    return '<ol class="rl">%s</ol>' % ''.join('<li><span>%d</span>%s</li>' % (i + 1, E(r)) for i, r in enumerate(T1['rules']))
+
+
+RULES_FR = ['Roquez avant de jouer ...d6.', 'Le fou en g7 est votre dragon. Ne l’échangez pas pour rien.', 'La colonne c est à vous : tour en c8.', 'Si ...d5 est sans danger, jouez-le.', 'Fou blanc en c4 avant d4 ? Répondez ...e6 puis ...d5.']
+
+
+def play_body(L):
+    fr = L == 'fr'
+    r = rules() if not fr else '<ol class="rl">%s</ol>' % ''.join('<li><span>%d</span>%s</li>' % (i + 1, t) for i, t in enumerate(RULES_FR))
+    if not fr:
+        return (heroes(L, PLAY[L])
+          + '<section class="s"><div class="wrap"><h2>One system, not a wall of variations</h2><p class="lead">N° 01 teaches the Sicilian through one setup, the Accelerated Dragon. You build it the same way in most games.</p>%s</div></section>' % ul('steps', [('Answer 1.e4 with c5', 'You fight for the centre from the side, and the game is unbalanced from move one.'), ('Build the dragon', 'Knight to c6, pawn to g6, bishop to g7. That bishop looks down the whole board.'), ('Castle, then strike', 'King safe, rook to c8, and ...d5 when it is safe. That is your plan, even after the book moves end.')])
+          + '<section class="s dark"><div class="wrap"><h2>One move, one page</h2><p class="lead">Twelve pages for the first moves. A big diagram, a few lines on why, and a box when your opponent leaves the road.</p>%s%s</div></section>' % (spread(L), ul('in2', [('When White tries something else', 'Four chapters: the bishop on c4, the c3 family, the closed lines and the bishop on b5.'), ('Four traps', 'To set tonight, and to stop falling into.'), ('Two legendary games', 'London 1834 and Moscow 1985, to see the ideas at work.'), ('Play It Tonight', 'The whole system on a few pages, to keep next to the board.')]))
+          + '<section class="s or"><div class="wrap"><h2>Five golden rules</h2><p class="lead">They appear along the book, one by one. Here they are, all five.</p>%s</div></section>' % r
+          + volumes(L, 'Start with N° 01', 'One opening per book, one colour per opening. The next volumes are coming.', 'One answer to 1.e4, one plan, and the story behind it.')
+          + faq('Before you buy', [('What level is it for?', 'You need to know how the pieces move and castle. It is written for improving players, not for masters looking for new theory.'),
+             ('Do I need to play the Sicilian already?', 'No. The book starts at move one.'),
+             ('Isn’t the Sicilian full of theory?', 'It can be. That is why the book sticks to one setup and explains the ideas, so you know what to do when the moves run out.'),
+             ('Does it cover both sides?', 'It is written from the side that answers 1.e4, so for your games with the black pieces.'),
+             ('Are the pages in colour?', 'No. Black and white on cream paper, with large diagrams and vintage engravings. Only the cover is in colour.')])
+          + final(L, 'Learn one.', 'Play it tonight.', X[L]['note']))
+    return (heroes(L, PLAY[L])
+      + '<section class="s"><div class="wrap"><h2>Un système, pas un mur de variantes</h2><p class="lead">Le N° 01 enseigne la Sicilienne avec une seule mise en place, le Dragon accéléré. Vous la construisez de la même façon dans la plupart des parties.</p>%s</div></section>' % ul('steps', [('Répondez c5 à 1.e4', 'Vous disputez le centre par le côté, et la partie est déséquilibrée dès le premier coup.'), ('Construisez le dragon', 'Cavalier en c6, pion en g6, fou en g7. Ce fou surveille tout l’échiquier.'), ('Roquez, puis frappez', 'Roi à l’abri, tour en c8, et ...d5 quand c’est sans danger. Voilà votre plan, même après les coups du livre.')])
+      + '<section class="s dark"><div class="wrap"><h2>Un coup, une page</h2><p class="lead">Douze pages pour les premiers coups. Un grand diagramme, quelques lignes pour comprendre, et un encadré quand l’adversaire sort du chemin. Le texte est en anglais.</p>%s%s</div></section>' % (spread(L), ul('in2', [('Quand l’adversaire joue autre chose', 'Quatre chapitres : le fou en c4, la famille c3, les lignes fermées et le fou en b5.'), ('Quatre pièges', 'À tendre ce soir, et à ne plus subir.'), ('Deux parties légendaires', 'Londres 1834 et Moscou 1985, pour voir les idées en action.'), ('Play It Tonight', 'Tout le système en quelques pages, à garder près de l’échiquier.')]))
+      + '<section class="s or"><div class="wrap"><h2>Cinq règles d’or</h2><p class="lead">Elles arrivent une par une au fil du livre. Les voici toutes, en français.</p>%s</div></section>' % r
+      + volumes(L, 'Commencez par le N° 01', 'Une ouverture par livre, une couleur par ouverture. Les volumes suivants sont à paraître.', 'La défense sicilienne : une réponse à 1.e4, un plan, et l’histoire qui va avec.')
+      + faq('Avant d’acheter', [('Le livre est-il en français ?', 'Non, il est en anglais. Le texte est court et simple, avec un grand diagramme presque à chaque page. Les pièces sont notées à l’anglaise : K pour le roi, Q pour la dame, R pour la tour, B pour le fou, N pour le cavalier.'),
+         ('Quel niveau faut-il ?', 'Il suffit de savoir déplacer les pièces et roquer. Le livre est écrit pour les joueurs qui progressent, pas pour les maîtres en quête de nouveautés.'),
+         ('Faut-il déjà jouer la Sicilienne ?', 'Non. Le livre commence au premier coup.'),
+         ('La Sicilienne, ce n’est pas trop de théorie ?', 'Ça peut l’être. C’est pour cela que le livre s’en tient à une seule mise en place et explique les idées : vous savez quoi faire quand les coups appris s’arrêtent.'),
+         ('Les pages sont-elles en couleur ?', 'Non. Noir et blanc sur papier crème, avec de grands diagrammes et des gravures anciennes. Seule la couverture est en couleur.')])
+      + final(L, 'Apprenez-en une.', 'Jouez-la ce soir.', X[L]['note']))
+
+
+def page(L, kind, base):
+    x = X[L]
+    en, frp = {'gift': ('/go/opening-atlas/', '/fr/go/opening-atlas/'), 'play': ('/go/opening-atlas-play/', '/fr/go/opening-atlas-play/')}[kind]
+    url = en if L == 'en' else frp
+    vs = (GIFT if kind == 'gift' else PLAY)[L]
+    title = {('en', 'gift'): 'The Opening Atlas: the chess gift they will keep out', ('fr', 'gift'): 'The Opening Atlas : le cadeau d’échecs qu’on laisse sur la table', ('en', 'play'): 'The Opening Atlas: one opening, one book', ('fr', 'play'): 'The Opening Atlas : une ouverture, un livre'}[(L, kind)]
+    desc = {'en': 'N° 01 Sicilian Defence. A 96-page hardcover about one chess opening: the story, the moves, the traps and the legendary games.', 'fr': 'N° 01 Sicilian Defence, livre en anglais. 96 pages reliées sur une ouverture d’échecs : l’histoire, les coups, les pièges et les parties légendaires.'}[L]
+    js = base['JS'].replace('@PRICES@', json.dumps(PRICES, ensure_ascii=False)).replace('@PIXEL@', base['PIXEL_ID'])
+    # KDP does not sell hardcovers in Canada or Australia: send them to amazon.com
+    js = js.replace('ca:"amazon.ca",au:"amazon.com.au"', 'ca:"amazon.com",au:"amazon.com"').replace('return "amazon.ca"', 'return "amazon.com"').replace('return "amazon.com.au"', 'return "amazon.com"')
+    a, z = js.index('var ATTR='), js.index('document.querySelectorAll("[data-asin]")')
+    js = js[:a] + ('var ATTR=%s;\nvar ad=(Q.get("utm_content")||"").toLowerCase();\ntry{if(ad)sessionStorage.setItem("kh_ad",ad);else ad=sessionStorage.getItem("kh_ad")||"";}catch(e){}\nfunction attrQ(){var t=(ATTR[host]||{})[ad];return t?"?"+t:"";}\n' % json.dumps(ATTR)) + js[z:]
+    # the ad headline shown on screen decides which hero button drives the sticky bar
+    js = js.replace('hb=document.querySelector(".hero .btn")', 'hb=[].slice.call(document.querySelectorAll(".hero .btn")).filter(function(b){return b.offsetParent;})[0]')
+    assert 'offsetParent' in js and 'amazon.ca"' not in js
+    keys = [v[0] for v in vs[1:]]
+    show = '[data-show]:not([data-show="d"]){display:none}' + ''.join('html[data-v="%s"] [data-show="d"]{display:none}html[data-v="%s"] [data-show="%s"]{display:block}' % (k, k, k) for k in keys)
+    imgs = {v[0]: A + v[5] + '.webp' for v in vs}
+    # only the hero photo that will be shown is preloaded
+    head = '(function(){var I=%s,v=new URLSearchParams(location.search).get("v");if(!I[v])v="d";document.documentElement.setAttribute("data-v",v);var l=document.createElement("link");l.rel="preload";l.as="image";l.href=I[v];l.setAttribute("imagesrcset",I[v].replace(".webp","-sm.webp")+" "+(I[v].indexOf("/ad-")>0?720:540)+"w, "+I[v]+" "+(I[v].indexOf("ad-linen")>0?1180:I[v].indexOf("/ad-")>0?1300:1080)+"w");l.setAttribute("imagesizes","(max-width:860px) 100vw, 55vw");document.head.appendChild(l);})();' % json.dumps(imgs)
+    body = ('<header class="nav"><a class="n" href="/opening-atlas/">The Opening Atlas</a>%s</header><main>%s</main>' % (btn(L, 'top', ' sm'), (gift_body if kind == 'gift' else play_body)(L))
+            + '<footer><div class="wrap"><div>%s</div><div><a href="/legal.html">%s</a> · <button type="button" class="cklink">Cookies</button> · <a href="mailto:contact@kobhouse.com">contact@kobhouse.com</a></div></div></footer>' % (x['foot'], x['legal'])
+            + '<div class="bar"><div class="t"><b>%s</b><span data-price="atlas"></span> · %s</div>%s</div>' % (x['bar'], x['hard'], btn(L, 'bar', ' sm')) + base['consent'](L))
+    out = '''<!doctype html>
+<html lang="%s">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>%s</title>
+<meta name="description" content="%s">
+<meta property="og:type" content="product">
+<meta property="og:title" content="%s">
+<meta property="og:description" content="%s">
+<meta property="og:image" content="https://kobhouse.com%sog-sicilian-defence.png">
+<meta property="og:url" content="https://kobhouse.com%s">
+<meta name="theme-color" content="#F6EEDC">
+<link rel="canonical" href="https://kobhouse.com%s">
+<link rel="alternate" hreflang="en" href="https://kobhouse.com%s">
+<link rel="alternate" hreflang="fr" href="https://kobhouse.com%s">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/%s" crossorigin>
+<script>%s</script>
+<style>%s</style>
+</head>
+<body class="%s"%s>
+%s
+<script>%s</script>
+</body>
+</html>
+''' % (L, E(title), E(desc), E(title), E(desc), A, url, url, en, frp, 'instrument-serif-latin-400-normal.woff2' if kind == 'gift' else 'Anton-Regular.woff2', head, CSS + show, kind, ' data-host="amazon.fr"' if L == 'fr' else '', body, js)
+    return base['write'](url, out)
+
+
+def build(base):
+    return [page(L, k, base) for k in ('gift', 'play') for L in ('en', 'fr')]
