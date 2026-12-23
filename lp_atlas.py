@@ -52,12 +52,13 @@ h2{font-size:clamp(33px,4.4vw,54px)}
 .btn.sm img{width:30px;height:30px}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2E66C9;outline-offset:3px;border-radius:6px}
 .hv{background:var(--bg);color:var(--fg)}
-.hv .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:min(660px,82vh);max-width:1500px;margin:0 auto}
+.hv .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:min(720px,86vh)}
+.hv.po .in{grid-template-columns:minmax(0,1fr) min(50vw,max(480px,min(660px,79vh)))}
 .hv .tx{padding:48px 44px 48px max(22px,calc((100vw - 1140px)/2));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .hv .ph{position:relative;min-height:320px}
 .hv .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
-h1{font-size:clamp(41px,5.1vw,74px)}
-h1.long{font-size:clamp(33px,4vw,56px)}
+h1{font-size:clamp(41px,4.2vw,62px)}
+h1.long{font-size:clamp(33px,3.7vw,54px)}
 .nav a.n,.btn.sm{white-space:nowrap}
 h1 span,h1 em{display:block}
 .eb{font:500 14px/1.45 'DM Mono',monospace;letter-spacing:.04em;margin:0 0 16px}
@@ -138,9 +139,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
  .nav{padding:12px 16px;gap:10px}
  .nav a.n{font-size:19px}
  .nav .btn{flex:none;font-size:14px;gap:8px;padding:6px 14px 6px 7px}
- .hv .in{grid-template-columns:1fr;min-height:0}
+ .hv .in,.hv.po .in{grid-template-columns:1fr;min-height:0}
  .hv .tx{padding:16px 22px 28px;order:2}
- .hv .ph{min-height:0;aspect-ratio:1/.64}
+ .hv .ph{min-height:0;aspect-ratio:1/.9}
  .eb{margin-bottom:10px}
  .buy{gap:12px}
  .buy .btn{width:100%}
@@ -172,6 +173,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
  .ck button{padding:4px 10px;border-width:1.5px;font-size:14px}
  .col .v1{display:none}
 }
+@media(max-width:860px) and (max-height:800px){.hv .ph{aspect-ratio:1/.64}}
 @media(max-width:860px) and (max-height:740px){.hv .ph{aspect-ratio:1/.5}.hv .tx{padding-top:13px}.what{margin:8px 0 12px}h1{font-size:38px}h1.long{font-size:30px}.hv .btn{min-height:52px}.eb{margin-bottom:6px}}
 @media(max-width:365px) and (max-height:740px){.hv .ph{aspect-ratio:1/.42}}
 @media(max-width:350px){h1{font-size:32px}h1.long{font-size:27px}.hv .ph{aspect-ratio:1/.34!important}.what{font-size:16px}.hv .btn{font-size:15px}.hv .price{font-size:20px}.nav .btn img{display:none}.nav .btn{padding-left:14px}.shelf{padding:0 6px}.shelf img{width:19px}}
@@ -251,8 +253,8 @@ ALTS = {'en': {'ad-bed': 'A player moves a knight on a chessboard in bed while h
 def heroes(L, kind):
     x, o, vs = X[L], '', (GIFT if kind == 'gift' else PLAY)[L]
     for k, eb, l1, l2, sub, im, bg, fg, pos, lt in vs:
-        o += ('<div class="hv" data-show="%s" style="--bg:%s;--fg:%s;--ac:%s;--pos:%s"><div class="in"><div class="tx">%s<h1%s><span>%s</span><em>%s</em></h1><p class="what">%s</p><div class="buy">%s<span class="pl">%s%s</span></div><p class="sub">%s</p><p class="note">%s</p></div><div class="ph">%s</div></div></div>'
-              % (k, bg, fg, ACC[k], pos, ('<p class="eb">%s</p>' % eb) if eb else '', ' class="long"' if len(l1) > 30 else '', l1, l2, x['what_' + kind], btn(L, 'hero', ' lt' if lt else ''), price(), ('<span class="lang">%s</span>' % x['lang']) if x['lang'] else '', sub, x['note'], pic(im, ALTS[L][im])))
+        o += ('<div class="hv%s" data-show="%s" style="--bg:%s;--fg:%s;--ac:%s;--pos:%s"><div class="in"><div class="tx">%s<h1%s><span>%s</span><em>%s</em></h1><p class="what">%s</p><div class="buy">%s<span class="pl">%s%s</span></div><p class="sub">%s</p><p class="note">%s</p></div><div class="ph">%s</div></div></div>'
+              % (' po' if SIZE[im][1] > SIZE[im][0] else '', k, bg, fg, ACC[k], pos, ('<p class="eb">%s</p>' % eb) if eb else '', ' class="long"' if len(l1) > 30 else '', l1, l2, x['what_' + kind], btn(L, 'hero', ' lt' if lt else ''), price(), ('<span class="lang">%s</span>' % x['lang']) if x['lang'] else '', sub, x['note'], pic(im, ALTS[L][im])))
     return '<div class="hero">%s</div>' % o
 
 
