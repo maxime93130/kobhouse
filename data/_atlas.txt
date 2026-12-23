@@ -307,7 +307,7 @@ def _book_ld(t):
                'url': 'https://www.%s/dp/%s' % (h, t['asin']), 'seller': {'@type': 'Organization', 'name': 'Amazon'}} for c, p, h in ATLAS['offers']]
     if t['status'] != 'out': offers = []
     b = {'@context': 'https://schema.org', '@type': 'Book', 'name': t['name'], 'alternateName': t['name'] + ': ' + t['kdp_subtitle'],
-            'url': 'https://kobhouse.com' + t['url'], 'image': 'https://kobhouse.com/assets/atlas/cover%s.webp' % t['num'],
+            'url': 'https://kobhouse.com' + t['url'], 'image': ['https://kobhouse.com/assets/atlas/cover%s.webp' % t['num']] + ['https://kobhouse.com/assets/atlas/%s.webp' % g for g, _ in t.get('photos', [])[:3]],
             'isbn': t['isbn'], 'bookFormat': 'https://schema.org/Hardcover', 'numberOfPages': 96, 'inLanguage': 'en',
             'author': BOOK_ORG, 'publisher': BOOK_ORG, 'description': t['blurb'],
             'isPartOf': SERIES_LD, 'position': int(t['num']), 'offers': offers}
@@ -424,6 +424,15 @@ summary span{flex:1}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .gal figure{margin:0;border:4px solid #000;box-shadow:8px 8px 0 var(--bg)}
 .gal img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.t-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s var(--ease);pointer-events:none}
+@media (hover:hover){.tome:hover .t-ph{opacity:1}}
+.places .pl-row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;margin-top:32px}
+.pl{flex:0 0 260px;margin:0;scroll-snap-align:start;border:4px solid #000;box-shadow:8px 8px 0 var(--bg);background:#FFFBF2;color:inherit;text-decoration:none;display:block;transition:transform .35s var(--ease)}
+a.pl:hover{transform:translate(-3px,-3px)}
+.pl img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-bottom:4px solid #000}
+.pl figcaption{padding:12px 14px 14px;font:12px/1.4 'DM Mono',monospace;letter-spacing:.04em}
+.pl figcaption b{display:block;font:22px/1.1 'Atlas Display',sans-serif;letter-spacing:0;margin-top:4px}
+.pl figcaption i{display:block;font-style:normal;opacity:.6;margin-top:4px}
 .vspread .spread{border:4px solid #000;box-shadow:12px 12px 0 var(--bg)}
 .rulesec{background:var(--bg);color:var(--txt);border-top:4px solid #000;border-bottom:4px solid #000}
 .rulecards{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
@@ -503,7 +512,7 @@ def atlas_collection():
     t0 = AT[0]
     stline = _chip(t0) + ('<a class="lnk" href="%s">See the book</a>' % t0['url'] if t0['page'] else '')
     feat = ''
-    for t in AT[:2]:
+    for t in (PAGES or AT[:2]):
         link = t['url'] if t['page'] else '#all'
         feat += '''<article class="fbook" style="--bg:%(bg)s;--oc:%(oc)s">
   <a class="plate" href="%(link)s"><span class="badge" style="color:%(bg)s">%(icon)s</span><img src="/assets/atlas/cover%(num)s-sm.webp" srcset="/assets/atlas/cover%(num)s-sm.webp 450w, /assets/atlas/cover%(num)s.webp 900w" sizes="(max-width:900px) 70vw, 240px" width="450" height="642" alt="The Opening Atlas N° %(num)s, %(ename)s, cover" loading="lazy"></a>
@@ -517,7 +526,8 @@ def atlas_collection():
         out = t['page']
         img = '<img src="/assets/atlas/cover%s-sm.webp" srcset="/assets/atlas/cover%s-sm.webp 450w, /assets/atlas/cover%s.webp 900w" sizes="(max-width:900px) 45vw, 260px" width="450" height="642" alt="The Opening Atlas N° %s, %s, cover" loading="lazy">' % (t['num'], t['num'], t['num'], t['num'], _E(t['full']))
         ic = '<span class="t-ic" style="color:%s">%s</span>' % (t['oc'], _ic(t['shape']))
-        field = '<a class="t-field" href="%s">%s%s</a>' % (t['url'], img, ic) if out else '<div class="t-field">%s%s</div>' % (img, ic)
+        ph = ('<img class="t-ph" src="/assets/atlas/%s-sm.webp" width="540" height="675" alt="" loading="lazy">' % t['photos'][2][0]) if t.get('photos') else ''
+        field = '<a class="t-field" href="%s">%s%s%s</a>' % (t['url'], img, ph, ic) if out else '<div class="t-field">%s%s%s</div>' % (img, ph, ic)
         name = '<a href="%s">%s</a>' % (t['url'], _E(t['name'])) if out else _E(t['name'])
         foot = ('<p class="t-buy">%s<a class="lnk" href="%s">See the book</a></p>' % ('<span class="price" data-price></span>' if t['status'] == 'out' else '', t['url'])) if out else ''
         grid += '''<article class="tome" style="--bg:%s;--oc:%s">%s<div class="t-body"><p class="t-meta"><span class="t-num">N° %s</span><span>%s</span></p><h3 class="t-name">%s</h3>%s<p class="t-moves">%s</p><p class="t-blurb">%s</p>%s%s</div></article>''' % (
@@ -531,6 +541,14 @@ def atlas_collection():
             you += '<a class="ycard" href="%s" style="--bg:%s;--txt:%s">%s</a>' % (t['url'], t['bg'], t['txt'], inner)
         else:
             you += '<div class="ycard" style="--bg:%s;--txt:%s">%s</div>' % (t['bg'], t['txt'], inner)
+    places = ''
+    for t in AT:
+        if not t.get('photos'):
+            continue
+        g, a = t['photos'][0]
+        fig = '<img src="/assets/atlas/%s-sm.webp" srcset="/assets/atlas/%s-sm.webp 540w, /assets/atlas/%s.webp 1080w" sizes="(max-width:900px) 66vw, 280px" width="540" height="675" alt="%s" loading="lazy"><figcaption><span class="t-num">N° %s</span> %s<b>%s</b>%s</figcaption>' % (
+            g, g, g, _E(a), t['num'], t['place'], _E(t['name']), '' if t['page'] else '<i>Coming soon</i>')
+        places += ('<a class="pl" href="%s" style="--bg:%s">%s</a>' % (t['url'], t['bg'], fig)) if t['page'] else ('<figure class="pl" style="--bg:%s">%s</figure>' % (t['bg'], fig))
     first = OUT[0]
     icons_row = ''.join('<span style="background:%s;color:%s">%s</span>' % (t['bg'], t['acx'] if _cr(t['ac'], t['bg']) >= 1.8 else t['fg'], _ic(t['shape'])) for t in AT)
     parts = [('sun', 'The story', 'Twelve pages on where the name comes from, with old engravings.'),
@@ -563,7 +581,7 @@ def atlas_collection():
 <section id="out" class="ink"><div class="wrap">
   <p class="sec-k">%(ic_lemon)s Out now and next</p>
   <h2>On the shelf now</h2>
-  <p class="lead">Start with the Sicilian, the answer the best players choose against 1.e4. The Italian Game follows, for when you have the white pieces.</p>
+  <p class="lead">Start with the Sicilian, the answer the best players choose against 1.e4. Three more follow: the Italian Game and the Spanish for when you have the white pieces after 1.e4, and the Queen's Gambit for 1.d4.</p>
   <div class="feat">%(feat)s</div>
 </div></section>
 <section class="statement"><div class="wrap">
@@ -585,6 +603,12 @@ def atlas_collection():
   <h2>The whole atlas</h2>
   <p class="lead">Twelve volumes, one per opening, each in its own colours and with its own symbol. Numbered, so the shelf stays in order.</p>
   <div class="grid">%(grid)s</div>
+</div></section>
+<section class="places"><div class="wrap">
+  <p class="sec-k">%(ic_sun2)s Where they come from</p>
+  <h2>Twelve openings, twelve places</h2>
+  <p class="lead">Every cover carries a place and a date, where the story of its opening begins. So each volume brings a bit of that place home: lemons for Sicily, an olive branch for Italy, tiles for Spain, a café table for Paris and Vienna.</p>
+  <div class="pl-row">%(places)s</div>
 </div></section>
 <section class="life"><div class="wrap">
   <figure class="life-band"><img src="/assets/atlas/l-band-table.webp" srcset="/assets/atlas/l-band-table-sm.webp 960w, /assets/atlas/l-band-table.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Opening Atlas volumes stacked on a travertine coffee table in a bright living room, next to a chess set" loading="lazy"><figcaption>Made to be left out.</figcaption></figure>
@@ -636,7 +660,7 @@ def atlas_collection():
   <a class="strip" href="#all" aria-label="See all 12 volumes of The Opening Atlas">%(strip)s</a>
 </div></section>
 ''' % dict(spines=spines, n0=t0['num'], name0=_E(t0['full']), place0=t0['place'], oc0=t0['oc'], s0=t0['shape'], stline=stline, damier=DAMIER,
-           feat=feat, grid=grid, icons_row=icons_row, you=you,
+           feat=feat, grid=grid, icons_row=icons_row, you=you, places=places, ic_sun2=_ic('sun', color='#E4572E'),
            made=''.join('<li>%s<div><b>%s</b><span>%s</span></div></li>' % (_ic(i), a, b) for i, a, b in MADE),
            ic_lemon2=_ic('lemon', color='#E4572E'),
            parts=''.join('<li>%s<b>%s</b><span>%s</span></li>' % (_ic(i), a, b) for i, a, b in parts),

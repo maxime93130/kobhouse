@@ -115,8 +115,20 @@
    "shape": "lemon",
    "gallery": [
     [
-     "l-travertin",
-     "N° 01 Sicilian Defence on travertine, next to brass chess pieces and a cup of coffee"
+     "t01-hero",
+     "N° 01 Sicilian Defence on sun-warmed travertine with fresh lemons, a blue majolica dish and wooden chess pieces"
+    ],
+    [
+     "t01-hand",
+     "N° 01 Sicilian Defence held up in a sunny Sicilian street with lemon trees"
+    ],
+    [
+     "t01-shelf",
+     "N° 01 Sicilian Defence standing on a white-washed Sicilian kitchen shelf next to a bowl of lemons and a wooden king"
+    ],
+    [
+     "t01-board",
+     "N° 01 Sicilian Defence on a wooden chessboard in the middle of a game, on travertine"
     ],
     [
      "l-two",
@@ -136,6 +148,24 @@
     "You play Black and want one answer to 1.e4",
     "You would rather fight than defend",
     "You want a chess book that looks good on the table"
+   ],
+   "photos": [
+    [
+     "t01-hero",
+     "N° 01 Sicilian Defence on sun-warmed travertine with fresh lemons, a blue majolica dish and wooden chess pieces"
+    ],
+    [
+     "t01-shelf",
+     "N° 01 Sicilian Defence standing on a white-washed Sicilian kitchen shelf next to a bowl of lemons and a wooden king"
+    ],
+    [
+     "t01-hand",
+     "N° 01 Sicilian Defence held up in a sunny Sicilian street with lemon trees"
+    ],
+    [
+     "t01-board",
+     "N° 01 Sicilian Defence on a wooden chessboard in the middle of a game, on travertine"
+    ]
    ]
   },
   {
@@ -227,8 +257,20 @@
    "shape": "cypress",
    "gallery": [
     [
-     "l-n02-linen",
-     "N° 02 Italian Game on cream linen, next to an olive branch and chess pieces"
+     "t02-hero",
+     "N° 02 Italian Game on rough Tuscan stone with an olive branch, an espresso and wooden chess pieces"
+    ],
+    [
+     "t02-hand",
+     "N° 02 Italian Game held up on a Tuscan terrace with cypress trees behind"
+    ],
+    [
+     "t02-shelf",
+     "N° 02 Italian Game standing on a rustic Tuscan sideboard next to a terracotta jug and a wooden king"
+    ],
+    [
+     "t02-board",
+     "N° 02 Italian Game on a wooden chessboard in the middle of a game, next to an espresso"
     ],
     [
      "l-shelf",
@@ -248,6 +290,24 @@
     "You play White and like a calm, classical start",
     "You like having a few traps up your sleeve",
     "You want a chess book that looks good on the table"
+   ],
+   "photos": [
+    [
+     "t02-hero",
+     "N° 02 Italian Game on rough Tuscan stone with an olive branch, an espresso and wooden chess pieces"
+    ],
+    [
+     "t02-shelf",
+     "N° 02 Italian Game standing on a rustic Tuscan sideboard next to a terracotta jug and a wooden king"
+    ],
+    [
+     "t02-hand",
+     "N° 02 Italian Game held up on a Tuscan terrace with cypress trees behind"
+    ],
+    [
+     "t02-board",
+     "N° 02 Italian Game on a wooden chessboard in the middle of a game, next to an espresso"
+    ]
    ]
   },
   {
@@ -349,8 +409,20 @@
    ],
    "gallery": [
     [
-     "l-n03-marble",
-     "N° 03 Queen’s Gambit on white marble next to crystal chess pieces"
+     "t03-hero",
+     "N° 03 Queen's Gambit on a dark oak desk with a leather blotter, a brass lamp and wooden chess pieces"
+    ],
+    [
+     "t03-hand",
+     "N° 03 Queen's Gambit held up in the stone courtyard of an old university town"
+    ],
+    [
+     "t03-shelf",
+     "N° 03 Queen's Gambit standing on an old library shelf of leather-bound books next to a wooden king"
+    ],
+    [
+     "t03-board",
+     "N° 03 Queen's Gambit on a wooden chessboard in the middle of a game, on an oak desk"
     ],
     [
      "l-table",
@@ -363,7 +435,25 @@
    ],
    "isbn": "9798155578796",
    "asin": "",
-   "kdp_subtitle": "An Illustrated Chess Opening Book for Beginners: The Story, the Moves, the Traps and the Legendary Games of the Accepted, the Declined and the Slav"
+   "kdp_subtitle": "An Illustrated Chess Opening Book for Beginners: The Story, the Moves, the Traps and the Legendary Games of the Accepted, the Declined and the Slav",
+   "photos": [
+    [
+     "t03-hero",
+     "N° 03 Queen's Gambit on a dark oak desk with a leather blotter, a brass lamp and wooden chess pieces"
+    ],
+    [
+     "t03-shelf",
+     "N° 03 Queen's Gambit standing on an old library shelf of leather-bound books next to a wooden king"
+    ],
+    [
+     "t03-hand",
+     "N° 03 Queen's Gambit held up in the stone courtyard of an old university town"
+    ],
+    [
+     "t03-board",
+     "N° 03 Queen's Gambit on a wooden chessboard in the middle of a game, on an oak desk"
+    ]
+   ]
   },
   {
    "num": "04",
@@ -450,16 +540,28 @@
    ],
    "gallery": [
     [
+     "t04-hero",
+     "N° 04 Spanish Game on blue and white Andalusian tiles with bitter oranges and wooden chess pieces"
+    ],
+    [
+     "t04-hand",
+     "N° 04 Spanish Game held up in a sunny Andalusian patio with orange trees"
+    ],
+    [
+     "t04-shelf",
+     "N° 04 Spanish Game standing on a wrought-iron shelf in a white-washed Spanish room, next to a wooden king"
+    ],
+    [
+     "t04-board",
+     "N° 04 Spanish Game on a wooden chessboard in the middle of a game, on Andalusian tiles"
+    ],
+    [
      "l-board",
      "Four Opening Atlas volumes, N° 04 Spanish among them, on a wooden chessboard"
     ],
     [
      "l-console",
      "Six Opening Atlas volumes stacked on a marble console, spines out, with a black king on top"
-    ],
-    [
-     "l-pedestal",
-     "A stack of Opening Atlas volumes on a white plinth with a white king on top"
     ]
    ],
    "isbn": "",
@@ -474,7 +576,25 @@
      "One Move Too Soon"
     ]
    ],
-   "story_k": "Four traps, pages 59 to 67"
+   "story_k": "Four traps, pages 59 to 67",
+   "photos": [
+    [
+     "t04-hero",
+     "N° 04 Spanish Game on blue and white Andalusian tiles with bitter oranges and wooden chess pieces"
+    ],
+    [
+     "t04-shelf",
+     "N° 04 Spanish Game standing on a wrought-iron shelf in a white-washed Spanish room, next to a wooden king"
+    ],
+    [
+     "t04-hand",
+     "N° 04 Spanish Game held up in a sunny Andalusian patio with orange trees"
+    ],
+    [
+     "t04-board",
+     "N° 04 Spanish Game on a wooden chessboard in the middle of a game, on Andalusian tiles"
+    ]
+   ]
   },
   {
    "num": "05",
@@ -494,7 +614,25 @@
     "Black stays calm."
    ],
    "profile": "Calm under fire. Solid first, clever later.",
-   "side": "Black"
+   "side": "Black",
+   "photos": [
+    [
+     "t05-hero",
+     "N° 05 Caro-Kann Defence on pale concrete with a steel ruler, a white cup and wooden chess pieces"
+    ],
+    [
+     "t05-shelf",
+     "N° 05 Caro-Kann Defence standing on a mid-century shelf in a bright Berlin flat, next to a wooden king"
+    ],
+    [
+     "t05-hand",
+     "N° 05 Caro-Kann Defence held up in a Berlin street"
+    ],
+    [
+     "t05-board",
+     "N° 05 Caro-Kann Defence on a wooden chessboard in the middle of a game, on pale concrete"
+    ]
+   ]
   },
   {
    "num": "06",
@@ -514,7 +652,25 @@
     "Black digs in."
    ],
    "profile": "Stubborn in the best way. You dig in, then strike back.",
-   "side": "Black"
+   "side": "Black",
+   "photos": [
+    [
+     "t06-hero",
+     "N° 06 French Defence on a white marble café table with a croissant, a café crème and wooden chess pieces"
+    ],
+    [
+     "t06-shelf",
+     "N° 06 French Defence standing on a Paris mantelpiece with peonies and a gilt mirror, next to a wooden king"
+    ],
+    [
+     "t06-hand",
+     "N° 06 French Defence held up on a Paris café terrace"
+    ],
+    [
+     "t06-board",
+     "N° 06 French Defence on a wooden chessboard in the middle of a game, on a marble café table"
+    ]
+   ]
   },
   {
    "num": "07",
@@ -534,7 +690,25 @@
     "Every single game."
    ],
    "profile": "A plan for life. Same setup, every single game.",
-   "side": "White"
+   "side": "White",
+   "photos": [
+    [
+     "t07-hero",
+     "N° 07 London System on dark tweed with a cup of tea, an umbrella and wooden chess pieces"
+    ],
+    [
+     "t07-shelf",
+     "N° 07 London System standing on a dark green London bookshelf next to a wooden king"
+    ],
+    [
+     "t07-hand",
+     "N° 07 London System held up in a London street of red brick houses"
+    ],
+    [
+     "t07-board",
+     "N° 07 London System on a wooden chessboard in the middle of a game, on dark tweed"
+    ]
+   ]
   },
   {
    "num": "08",
@@ -554,7 +728,25 @@
     "Black strikes first."
    ],
    "profile": "No small talk. You hit the centre on move one.",
-   "side": "Black"
+   "side": "Black",
+   "photos": [
+    [
+     "t08-hero",
+     "N° 08 Scandinavian Defence on pale birch and linen with a candle, a stoneware cup and wooden chess pieces"
+    ],
+    [
+     "t08-shelf",
+     "N° 08 Scandinavian Defence standing on a bright Scandinavian shelf with ceramics and dried grass, next to a wooden king"
+    ],
+    [
+     "t08-hand",
+     "N° 08 Scandinavian Defence held up on a wooden jetty by the Nordic sea"
+    ],
+    [
+     "t08-board",
+     "N° 08 Scandinavian Defence on a wooden chessboard in the middle of a game, on linen"
+    ]
+   ]
   },
   {
    "num": "09",
@@ -574,7 +766,25 @@
     "Black burns it down."
    ],
    "profile": "Let them build. Then burn it down.",
-   "side": "Black"
+   "side": "Black",
+   "photos": [
+    [
+     "t09-hero",
+     "N° 09 King's Indian Defence on a block-printed terracotta and indigo cloth with marigolds, a brass bowl and wooden chess pieces"
+    ],
+    [
+     "t09-shelf",
+     "N° 09 King's Indian Defence standing in a carved wooden niche with brass and marigolds, next to a wooden king"
+    ],
+    [
+     "t09-hand",
+     "N° 09 King's Indian Defence held up in a terracotta courtyard"
+    ],
+    [
+     "t09-board",
+     "N° 09 King's Indian Defence on a wooden chessboard in the middle of a game, on a printed cloth"
+    ]
+   ]
   },
   {
    "num": "10",
@@ -594,7 +804,25 @@
     "from the side."
    ],
    "profile": "You take the side road and still get there first.",
-   "side": "White"
+   "side": "White",
+   "photos": [
+    [
+     "t10-hero",
+     "N° 10 English Opening on a mahogany table with tea, reading glasses and wooden chess pieces"
+    ],
+    [
+     "t10-shelf",
+     "N° 10 English Opening standing in a leather and mahogany library next to a wooden king"
+    ],
+    [
+     "t10-hand",
+     "N° 10 English Opening held up in a London park in autumn"
+    ],
+    [
+     "t10-board",
+     "N° 10 English Opening on a wooden chessboard in the middle of a game, on mahogany"
+    ]
+   ]
   },
   {
    "num": "11",
@@ -614,7 +842,25 @@
     "straight away."
    ],
    "profile": "Straight to the point. Why wait?",
-   "side": "White"
+   "side": "White",
+   "photos": [
+    [
+     "t11-hero",
+     "N° 11 Scotch Game on a green and sand tartan with thistle, shortbread and wooden chess pieces"
+    ],
+    [
+     "t11-shelf",
+     "N° 11 Scotch Game standing on a stone window seat with a tartan cushion, next to a wooden king"
+    ],
+    [
+     "t11-hand",
+     "N° 11 Scotch Game held up in an Edinburgh close"
+    ],
+    [
+     "t11-board",
+     "N° 11 Scotch Game on a wooden chessboard in the middle of a game, on tartan"
+    ]
+   ]
   },
   {
    "num": "12",
@@ -634,7 +880,25 @@
     "into the fight."
    ],
    "profile": "Elegant, with a sting.",
-   "side": "White"
+   "side": "White",
+   "photos": [
+    [
+     "t12-hero",
+     "N° 12 Vienna Game on a Viennese marble café table with chocolate cake, coffee and wooden chess pieces"
+    ],
+    [
+     "t12-shelf",
+     "N° 12 Vienna Game standing on a Viennese café table with a velvet banquette behind, next to a wooden king"
+    ],
+    [
+     "t12-hand",
+     "N° 12 Vienna Game held up in a Vienna street of baroque façades"
+    ],
+    [
+     "t12-board",
+     "N° 12 Vienna Game on a wooden chessboard in the middle of a game, on a marble café table"
+    ]
+   ]
   }
  ]
 }
