@@ -726,4 +726,6 @@ def map_page(key):
 
 if __name__ == '__main__':
     done = [mate_page(k) for k in MATE] + [mate_series()] + [mate_fr_page(k) for k in MATE_FR] + [mate_fr_series()] + [map_page(k) for k in MAP]
+    import lp_atlas  # The Opening Atlas has its own look: see lp_atlas.py
+    done += lp_atlas.build(globals())
     print('\n'.join(done))
