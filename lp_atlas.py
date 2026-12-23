@@ -24,9 +24,9 @@ SIZE = {'ad-socks': (1300, 844), 'ad-newyear': (1300, 859), 'ad-roses': (1300, 1
         't01-shelf': (1080, 1350), 'l-travertin': (1080, 1350), 't01-hero': (1080, 1350), 't01-board': (1080, 1350), 't01-hand': (1080, 1350), 'l-terrace': (1080, 1350), 'l-two': (1080, 1350)}
 
 CSS = '''
-@font-face{font-family:'Instrument Serif';src:url(/assets/fonts/instrument-serif-latin-400-normal.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'Instrument Serif';font-style:italic;src:url(/assets/fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'Anton';src:url(/assets/fonts/Anton-Regular.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Atlas Display';src:url(/assets/fonts/atlas.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'DM Mono';font-weight:400;src:url(/assets/fonts/dm-mono-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'DM Mono';font-weight:500;src:url(/assets/fonts/dm-mono-latin-500-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'DM Sans';font-weight:400;src:url(/assets/fonts/dm-sans-latin-400-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'DM Sans';font-weight:600;src:url(/assets/fonts/dm-sans-latin-600-normal.woff2) format('woff2');font-display:swap}
 :root{--cream:#F6EEDC;--ink:#1C1A17;--orange:#D9481F;--line:rgba(28,26,23,.18)}
@@ -37,15 +37,13 @@ img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
 h1,h2,.h{font-weight:400;margin:0;text-wrap:balance}
-.gift h1,.gift h2,.gift .h{font-family:'Instrument Serif',Georgia,serif;letter-spacing:-.015em;line-height:1}
-.play h1,.play h2,.play .h{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;line-height:1.04;letter-spacing:0}
-.gift h1 em{font-style:italic}
-.play h1 em,.play h2 em{font-style:normal}
-h2{font-size:clamp(38px,5.4vw,62px)}
-.play h2{font-size:clamp(34px,4.8vw,54px)}
+h1,h2,.h{font-family:'Atlas Display',sans-serif;line-height:1.02}
+em{font-style:normal}
+.hv h1 em{color:var(--ac)}
+h2{font-size:clamp(33px,4.4vw,54px)}
 .lead{font-size:19px;max-width:620px;margin:16px 0 0}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px;max-width:1184px;margin:0 auto}
-.nav a.n{text-decoration:none;font-weight:600}
+.nav a.n{text-decoration:none;font:400 21px/1 'Atlas Display',sans-serif}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:18px;line-height:1.2;min-height:56px;padding:9px 26px 9px 10px;border-radius:99px;transition:transform .15s}
 .btn img{width:38px;height:38px;border-radius:50%;background:#fff}
 .btn:hover{transform:translateY(-2px)}
@@ -58,19 +56,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2E
 .hv .tx{padding:48px 44px 48px max(22px,calc((100vw - 1140px)/2));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .hv .ph{position:relative;min-height:320px}
 .hv .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
-.gift h1{font-size:clamp(50px,6.2vw,88px)}
-.gift h1.long{font-size:clamp(40px,4.7vw,66px)}
-.play h1{font-size:clamp(44px,5.7vw,82px)}
-.play h1.long{font-size:clamp(34px,4.3vw,60px)}
+h1{font-size:clamp(41px,5.1vw,74px)}
+h1.long{font-size:clamp(33px,4vw,56px)}
 .nav a.n,.btn.sm{white-space:nowrap}
 h1 span,h1 em{display:block}
-.eb{font-weight:600;margin:0 0 16px}
+.eb{font:500 14px/1.45 'DM Mono',monospace;letter-spacing:.04em;margin:0 0 16px}
 .sub{font-size:19px;margin:20px 0 26px;max-width:500px}
 .buy{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
-.price{font-size:24px;font-weight:600}
+.price{font:400 27px/1 'Atlas Display',sans-serif}
 .price:empty{display:none}
-.note{font-size:15px;margin:18px 0 0}
-.lang{display:inline-block;border:2px solid currentColor;border-radius:99px;padding:5px 14px;font-weight:600;font-size:16px;margin:0 0 20px}
+.note{font:400 13.5px/1.5 'DM Mono',monospace;margin:18px 0 0}
+.lang{display:inline-block;border:2px solid currentColor;padding:7px 11px;font:500 14px/1.2 'DM Mono',monospace;letter-spacing:.04em;margin:0 0 20px}
 section.s{padding:84px 0}
 .dark{background:var(--ink);color:var(--cream)}
 .or{background:var(--orange);color:#fff}
@@ -78,36 +74,36 @@ section.s{padding:84px 0}
 .obj img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:44px 0 0;padding:0;list-style:none}
 .facts li{border-top:2px solid var(--ink);padding-top:14px;font-size:16px}
-.facts b,.steps b,.in2 b{display:block;font-weight:600;font-size:19px;margin-bottom:4px}
+.facts b,.steps b,.in2 b{display:block;font:400 21px/1.15 'Atlas Display',sans-serif;margin-bottom:7px}
 .vols{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;margin-top:42px}
 .v1{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center}
-.v1 .h{font-size:42px}
-.play .v1 .h{font-size:34px}
+.v1 .h{font-size:32px}
 .soon{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .soon img{opacity:.9}
-.soon p{font-size:14.5px;margin:10px 0 0;line-height:1.35}
+.soon p{font:400 13px/1.45 'DM Mono',monospace;margin:10px 0 0}
+.soon p b{font-weight:500}
 .spread{margin-top:40px}
 .spread .m{display:none}
-.cap{font-size:15px;margin:14px 0 0;opacity:.85}
+.cap{font:400 13px/1.5 'DM Mono',monospace;margin:14px 0 0;opacity:.85}
 .in2{display:grid;grid-template-columns:1fr 1fr;gap:18px 56px;margin:36px 0 0;padding:0;list-style:none}
 .in2 li{border-top:1px solid rgba(246,238,220,.3);padding-top:12px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:42px;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;border-top:2px solid currentColor;padding-top:16px}
-.steps li:before{content:counter(s);font-family:'Anton',Impact,sans-serif;font-size:44px;line-height:1.1;display:block;margin-bottom:8px;color:var(--orange)}
+.steps li:before{content:counter(s);font-family:'Atlas Display',sans-serif;font-size:44px;line-height:1.1;display:block;margin-bottom:8px;color:var(--orange)}
 .or .steps li:before,.dark .steps li:before{color:inherit}
 .rl{list-style:none;padding:0;margin:36px 0 0}
 .rl li{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:baseline;border-top:1px solid rgba(255,255,255,.4);padding:16px 0;font-size:22px;line-height:1.35}
-.rl li span{font-family:'Anton',Impact,sans-serif;font-size:32px}
+.rl li span{font-family:'Atlas Display',sans-serif;font-size:32px}
 .faq{max-width:820px;margin-top:32px}
 .faq details{border-top:1px solid var(--line)}
 .faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;font-weight:600;font-size:19px;padding:18px 40px 18px 0;list-style:none;position:relative}
+.faq summary{cursor:pointer;font:400 21px/1.2 'Atlas Display',sans-serif;padding:19px 40px 19px 0;list-style:none;position:relative}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:'+';position:absolute;right:6px;top:12px;font-size:28px;font-weight:400}
+.faq summary:after{content:'+';position:absolute;right:6px;top:17px;font:500 22px/1.2 'DM Mono',monospace}
 .faq details[open] summary:after{content:'\\2212'}
 .faq p{margin:0;padding:0 0 20px;max-width:680px}
 .fin{text-align:center}
-.fin h2{font-size:clamp(46px,7vw,88px)}
+.fin h2{font-size:clamp(38px,6vw,76px)}
 .fin .buy{justify-content:center;margin-top:30px}
 .fin .note{margin-top:22px}
 footer{background:#000;color:#fff;font-size:14px;padding:24px 0 96px}
@@ -116,17 +112,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--cream);border-top:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s;visibility:hidden}
 .bar.on{transform:none;visibility:visible}
 .bar .t{flex:1;min-width:0;line-height:1.25;font-size:14px}
-.bar .t b{display:block;font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t b{display:block;font:400 17px/1.2 'Atlas Display',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:560px;margin:0 auto;background:#fff;color:#000;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.28);padding:16px 18px;font-size:14.5px;line-height:1.45}
 .ck p{margin:0 0 12px}
 .ck .r{display:flex;gap:10px}
 .ck button{flex:1;min-height:44px;font:600 15px 'DM Sans',system-ui,sans-serif;border:2px solid #000;border-radius:99px;background:#fff;color:#000;cursor:pointer;padding:8px 12px}
 @media(min-width:861px){.bar{display:none}}
 @media(max-width:860px){
+ .nav{padding:12px 16px;gap:10px}
+ .nav a.n{font-size:19px}
+ .nav .btn{flex:none;font-size:14px;gap:8px;padding:6px 14px 6px 7px}
  .hv .in{grid-template-columns:1fr;min-height:0}
  .hv .tx{padding:26px 22px 34px;order:2}
  .hv .ph{min-height:0;aspect-ratio:1/.76}
- .lang{margin-bottom:14px;font-size:15px;padding:4px 12px}
+ .lang{margin-bottom:14px;font-size:13px;padding:6px 9px}
  .eb{margin-bottom:10px}
  .buy{gap:12px}
  .buy .btn{width:100%}
@@ -138,7 +137,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
  .facts{grid-template-columns:1fr 1fr;gap:22px}
  .vols{grid-template-columns:1fr;gap:44px}
  .v1{grid-template-columns:120px 1fr;gap:18px}
- .v1 .h{font-size:34px}
+ .v1 .h{font-size:26px}
  .v1 .btn{font-size:16px;gap:8px;padding-right:12px;white-space:nowrap}
  .v1 .btn img{width:34px;height:34px}
  .spread .w{display:none}.spread .m{display:block}
@@ -147,6 +146,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 '''
+ACC = {'d': '#D9481F', 'bed': '#F4C542', 'socks': '#A81C2C', 'roses': '#F4C542', 'shelf': '#D9481F', 'lemons': '#A81C2C', 'newyear': '#1C1A17', 'app': '#F4C542', 'back': '#D9481F', 'answer': '#D9481F'}
 
 # key: (eyebrow, line 1, line 2, sub, photo, background, text colour, object-position, light button)
 GIFT = {
@@ -219,8 +219,8 @@ ALTS = {'en': {'ad-bed': 'A player moves a knight on a chessboard in bed while h
 def heroes(L, vs):
     x, o = X[L], ''
     for k, eb, l1, l2, sub, im, bg, fg, pos, lt in vs:
-        o += ('<div class="hv" data-show="%s" style="--bg:%s;--fg:%s;--pos:%s"><div class="in"><div class="tx">%s%s<h1%s><span>%s</span><em>%s</em></h1><p class="sub">%s</p><div class="buy">%s%s</div><p class="note">%s</p></div><div class="ph">%s</div></div></div>'
-              % (k, bg, fg, pos, ('<p class="lang">%s</p>' % x['lang']) if x['lang'] else '', ('<p class="eb">%s</p>' % eb) if eb else '', ' class="long"' if len(l1) > 30 else '', l1, l2, sub, btn(L, 'hero', ' lt' if lt else ''), price(), x['note'], pic(im, ALTS[L][im])))
+        o += ('<div class="hv" data-show="%s" style="--bg:%s;--fg:%s;--ac:%s;--pos:%s"><div class="in"><div class="tx">%s%s<h1%s><span>%s</span><em>%s</em></h1><p class="sub">%s</p><div class="buy">%s%s</div><p class="note">%s</p></div><div class="ph">%s</div></div></div>'
+              % (k, bg, fg, ACC[k], pos, ('<p class="lang">%s</p>' % x['lang']) if x['lang'] else '', ('<p class="eb">%s</p>' % eb) if eb else '', ' class="long"' if len(l1) > 30 else '', l1, l2, sub, btn(L, 'hero', ' lt' if lt else ''), price(), x['note'], pic(im, ALTS[L][im])))
     return '<div class="hero">%s</div>' % o
 
 
@@ -360,7 +360,7 @@ def page(L, kind, base):
 <script>%s</script>
 </body>
 </html>
-''' % (L, E(title), E(desc), E(title), E(desc), A, url, url, en, frp, 'instrument-serif-latin-400-normal.woff2' if kind == 'gift' else 'Anton-Regular.woff2', head, CSS + show, kind, ' data-host="amazon.fr"' if L == 'fr' else '', body, js)
+''' % (L, E(title), E(desc), E(title), E(desc), A, url, url, en, frp, 'atlas.woff2', head, CSS + show, kind, ' data-host="amazon.fr"' if L == 'fr' else '', body, js)
     return base['write'](url, out)
 
 
