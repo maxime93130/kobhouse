@@ -5,7 +5,9 @@ One page per book, English under /go/, French under /fr/go/ (only the books that
 Pages are noindex: they exist for ad traffic, the catalogue pages stay the SEO pages.
 
 URL parameters, to match the ad the visitor clicked:
-  ?v=gift | chess | mystery          Murder Mate hero variants (default: the book's own hook)
+  ?v=gift | chess | mystery          Murder Mate hero variants, on every page
+  ?v=elementary | matetwo | defi | soir (EN) and echec | dame | defi | soir (FR): series pages only
+  utm_content of the ads already running picks the right headline even when several ads share a ?v= (UTM_V)
   ?v=gift | slow | city              Murder Map hero variants
   ?v=cadeau | enquete                French Murder Mate variants
   ?m=uk | us | fr | de | ca | au | se | ie | nl | be | es | it | pl   force the Amazon marketplace (default: browser language)
@@ -151,6 +153,7 @@ a{color:inherit}
 .logo .k svg{width:27px;margin:0 2px}
 .logo .h{font-family:'Space Mono',monospace;font-weight:700;font-size:8px;letter-spacing:5px;margin-left:4px;margin-top:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--acc);color:#000;text-decoration:none;font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:21px;letter-spacing:.6px;padding:15px 24px;border:3px solid #000;box-shadow:6px 6px 0 #000;transition:transform .12s,box-shadow .12s;cursor:pointer}
+.btn .nw{white-space:nowrap}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #000}
 .btn svg{width:22px;height:22px;flex:none}
 .btn.sm{font-size:15px;padding:8px 14px;box-shadow:4px 4px 0 #000}
@@ -161,7 +164,8 @@ a{color:inherit}
 .hero .d{font-size:clamp(40px,7.4vw,76px)}
 .hero .d span{display:block}
 .hero .d .b{color:var(--acc);text-shadow:3px 3px 0 #000}
-.hero .sub{font-size:19px;max-width:560px;margin:18px 0 16px}
+.hero .buy{margin-top:20px}
+.hero .sub{font-size:19px;max-width:560px;margin:20px 0 16px}
 .what{background:#fff;color:#000;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:12px 14px;font-size:17px;line-height:1.4;max-width:560px;margin:18px 0 0;transform:rotate(-.6deg)}
 .what b{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.4px;font-size:18px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
@@ -220,17 +224,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .bar .btn{font-size:16px;padding:10px 14px;box-shadow:4px 4px 0 #000}
 @media(min-width:861px){.bar{display:none}}
 @media(max-width:860px){
- .hero .wrap{grid-template-columns:1fr;gap:26px}
- .hero{padding:22px 0 38px}
- .cover{grid-row:1;max-width:165px;margin-top:4px}
+ .hero .wrap{grid-template-columns:1fr;gap:16px}
+ .hero{padding:16px 0 34px}
+ .cover{grid-row:1;max-width:142px;margin-top:0}
+ .hero .sticker span{display:none}
+ .hero .eyebrow{display:none}
+ .top .wrap{padding-top:8px;padding-bottom:8px}
  .sticker span{font-size:9px;padding:5px 7px;left:-30px;bottom:14px;max-width:120px}
- .hero .d{font-size:41px}
+ .hero .d{font-size:clamp(32px,9.6vw,39px)}
+ .hero .buy{margin-top:14px;flex-wrap:nowrap;gap:14px}.hero .buy .btn{width:auto;flex:1;padding:13px 12px;font-size:20px}.hero .price{font-size:22px;line-height:1.05;max-width:84px}
  .hero .sub{font-size:17px}
  .what{font-size:15.5px}
  .grid3,.grid4{grid-template-columns:1fr}
  .series{grid-template-columns:1fr 1fr}
  .buy .btn{width:100%}
- section.s{padding:44px 0}
+ section.s{padding:38px 0}
 }
 .ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:620px;margin:0 auto;background:#fff;color:#000;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:16px 18px;font-size:14.5px;line-height:1.45}
 .ck p{margin:0 0 12px}
@@ -238,6 +246,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .ck .r{display:flex;gap:10px;flex-wrap:wrap}
 .ck button{flex:1;min-width:130px;min-height:44px;font:700 15px 'Nunito',system-ui,sans-serif;border:3px solid #000;background:#fff;color:#000;cursor:pointer;padding:8px 12px}
 .ck button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:860px){.ck{left:0;right:0;bottom:0;border-width:3px 0 0;box-shadow:none;padding:9px 14px calc(9px + env(safe-area-inset-bottom));font-size:13px;line-height:1.3}.ck p{margin:0 0 7px}.ck button{padding:3px 10px;border-width:2px;font-size:14px}}
 .cklink{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 .vid .vidin{display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center}
 .vidbox{position:relative;border:3px solid #000;box-shadow:10px 10px 0 #000;background:#000;transform:rotate(-1.5deg)}
@@ -258,6 +267,92 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .badges li:before{content:'\\2713\\00a0';font-weight:700}
 .badges a{text-decoration:underline}
 @media(max-width:860px){.stats{grid-template-columns:1fr 1fr}.stat b{font-size:38px}.proof{margin-top:34px}}
+/* Murder Mate v2 */
+h2.d,.mh .d{text-wrap:balance}
+html[lang=fr] .s h2.d{line-height:1.17}
+.mh{background:var(--bg);color:var(--fg);border-bottom:3px solid #000}
+.mh .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(640px,82vh)}
+.mh .tx{align-self:center;justify-self:end;width:100%;max-width:560px;padding:36px 36px 36px 20px}
+.mh .d,.s h2.d{line-height:1.06}
+.mh .d{font-size:clamp(44px,5.6vw,80px)}
+.mh .d span{display:block}.mh .d .b{color:var(--acc);text-shadow:3px 3px 0 #000}
+.mh .d.long{font-size:clamp(38px,4.3vw,60px)}
+.mh .wh{font-size:20px;line-height:1.35;margin:16px 0 0;max-width:500px;font-weight:700}
+.mh .buy{margin:22px 0 0}
+.mh .sub{font-size:17px;margin:20px 0 0;max-width:500px}
+.mh .price{font-size:26px}
+.mh .note{margin-top:10px}
+.mh .ph{position:relative;border-left:3px solid #000;background:#000}
+.mh .ph [data-show]{position:absolute;inset:0}
+.mh .ph img{width:100%;height:100%;object-fit:cover}
+.case{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);column-gap:44px}
+.case .bd{grid-column:1;grid-row:1/3;align-self:center}.case .tt{align-self:end}
+.bd{display:grid;grid-template-columns:repeat(8,1fr);border:3px solid #000;box-shadow:8px 8px 0 #000;aspect-ratio:1;background:#fff}
+.bd i{position:relative;display:block;aspect-ratio:1}
+.bd i.k{background:var(--acc)}
+.bd i svg{position:absolute;inset:4%;width:92%;height:92%}
+.bd i b{position:absolute;right:0;top:0;background:#000;color:#fff;font:700 11px/16px 'Space Mono',monospace;width:16px;text-align:center;z-index:2}
+.bd i.on{box-shadow:inset 0 0 0 4px #D62828}
+.bd i.dead svg{transform:rotate(90deg)}
+.sus{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.sus button{display:flex;align-items:center;gap:10px;min-height:52px;background:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;font:400 19px/1 'Anton',Impact,sans-serif;text-transform:uppercase;padding:8px 12px;cursor:pointer;text-align:left;color:#000}
+.sus button b{background:#000;color:#fff;font:700 13px/22px 'Space Mono',monospace;width:22px;text-align:center;flex:none}
+.sus button[aria-pressed=true]{background:#E9E3D3;box-shadow:none}
+.sus button.ok{background:#1F9D55;color:#fff}
+.sus button:focus-visible,.btn:focus-visible{outline:3px solid #000;outline-offset:3px}
+.vd{min-height:52px;font-size:17px;margin:0}
+.vd b{font-weight:700}
+.vk{margin-top:14px}.vk p{margin:0 0 14px;font-size:17px}
+.case .lead{margin-bottom:16px}
+.how{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px;align-items:center}
+.how ol{list-style:none;margin:0;padding:0;counter-reset:n}
+.how li{counter-increment:n;position:relative;padding:0 0 16px 50px;font-size:16px}
+.how li:before{content:counter(n);position:absolute;left:0;top:0;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--fg);border:3px solid #000;font:400 18px/1 'Anton',Impact,sans-serif}
+.how li b{display:block;font:400 21px/1.15 'Anton',Impact,sans-serif;text-transform:uppercase}
+.band{background:var(--acc);border-top:3px solid #000;border-bottom:3px solid #000;padding:26px 0}
+.band .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.band .d{font-size:clamp(26px,3.6vw,40px)}
+.band .btn{background:#000;color:#fff;box-shadow:none}
+.lvl{list-style:none;margin:0;padding:0;border-top:3px solid #000}
+.lvl li{display:grid;grid-template-columns:230px 1fr auto;gap:18px;align-items:baseline;border-bottom:3px solid #000;padding:12px 2px}
+.lvl b{font:400 22px/1.1 'Anton',Impact,sans-serif;text-transform:uppercase}
+.lvl .mono{font-size:11px;letter-spacing:1px}
+.bks{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.bks.two{grid-template-columns:1fr 1fr;gap:36px}
+.bks>div{display:flex;flex-direction:column}
+.bks img{border:3px solid #000;box-shadow:6px 6px 0 #000;margin-bottom:14px;width:100%}
+.bks b{font:400 23px/1.05 'Anton',Impact,sans-serif;text-transform:uppercase}
+.bks p{margin:4px 0 12px;font-size:15px;flex:1}
+@media(min-width:861px){.bks.two>div{display:grid;grid-template-columns:210px 1fr;grid-template-rows:auto auto auto 1fr;column-gap:26px;align-items:start}.bks.two>div>a:first-child{grid-row:1/5}.bks.two b{font-size:32px}.bks.two p{font-size:17px}.bks.two .btn{justify-self:start}}
+.vid .badges{justify-content:flex-start}
+.tws{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tws b{display:block;font:400 21px/1.15 'Anton',Impact,sans-serif;text-transform:uppercase;border-top:6px solid var(--bg);padding-top:10px;margin-bottom:6px}
+.tws p{margin:0;font-size:16px}
+@media(max-width:860px){
+ .mh .in{display:flex;flex-direction:column;min-height:0}
+ .mh .ph{order:-1;border-left:0;border-bottom:3px solid #000}
+ .mh .ph [data-show]{position:static}
+ .mh .ph img{height:min(var(--mh,66vw),44vh)}
+ .mh .tx{max-width:none;padding:12px 16px 28px}
+ .mh .d,.mh .d.long{font-size:clamp(30px,9.6vw,39px)}
+ .mh .d.long{font-size:clamp(25px,7.6vw,31px)}
+ .mh .wh{font-size:15.5px;line-height:1.3;margin-top:7px}
+ .mh .buy{margin-top:11px;flex-wrap:nowrap;gap:12px}
+ .mh .buy .btn{width:auto;flex:1;padding:11px 10px;font-size:19px;box-shadow:4px 4px 0 #000}
+ .mh .price{font-size:21px;line-height:1.05;max-width:80px}
+ .mh .sub{font-size:16px;margin-top:16px}
+ .case,.how{grid-template-columns:1fr;gap:22px}
+ .case .bd{grid-column:auto;grid-row:auto;width:100%;max-width:440px}.case .lead{margin-bottom:0}.case{gap:18px}
+ .how .fig{overflow:hidden}.how .fig img{height:87vw;object-fit:cover;object-position:0 50%}
+ .lvl li{grid-template-columns:1fr auto;gap:2px 10px}.lvl li span:nth-child(2){grid-row:2;grid-column:1/3;font-size:15px}
+ .bks,.bks.two{grid-template-columns:1fr 1fr;gap:22px 16px}
+ .bks .btn{width:100%;padding:10px 4px;gap:7px;font-size:14.5px}
+ .tws{grid-template-columns:1fr;gap:18px}
+ .band .btn{width:100%}
+ .vidbox{max-width:250px}
+}
+@media(max-width:860px) and (max-height:600px){.mh .ph img{height:34vh}.mh .wh{font-size:14.5px}.cover{max-width:96px}.ck{font-size:12px}}
+@media(max-width:340px){.btn,.mh .buy .btn{font-size:16px;padding-left:8px;padding-right:8px;gap:7px}.mh .price{font-size:18px}.mh .d,.mh .d.long{font-size:25px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 '''
 
@@ -331,7 +426,22 @@ document.querySelectorAll('.vidbox').forEach(function(b){
 })();
 '''
 
-HEAD_JS = '''(function(){var v=new URLSearchParams(location.search).get("v");if(v&&/^[a-z]+$/.test(v))document.documentElement.setAttribute("data-v",v);})();'''
+# Ads that share a ?v= but not a headline: the ad number (utm_content) decides.
+UTM_V = {'13': 'd', '18': 'elementary', '30': 'elementary', '28': 'matetwo', '29': 'mystery', '23': 'enquete', '26': 'enquete', '27': 'enquete', '24': 'echec', '25': 'dame', '07': 'd', '22': 'd'}
+# Murder Mate pages only (JS above is shared with lp_atlas.py, which patches it by exact string)
+CASE_JS = r'''
+/* the little case: four suspects, one mate */
+document.querySelectorAll(".case").forEach(function(c){
+  var vd=c.querySelector(".vd"),vk=c.querySelector(".vk");
+  c.querySelectorAll(".sus button").forEach(function(b){b.addEventListener("click",function(){
+    c.querySelectorAll(".sus button").forEach(function(x){x.setAttribute("aria-pressed",x===b);});
+    vd.innerHTML=b.getAttribute("data-t");
+    if(b.hasAttribute("data-ok")){b.classList.add("ok");vk.hidden=false;var r=c.querySelector("[data-sq=d3]"),t=c.querySelector("[data-sq=d8]"),k=c.querySelector("[data-sq=g8]");if(!t.innerHTML){t.innerHTML=r.innerHTML;r.innerHTML="";}t.classList.add("on");k.classList.add("dead");}
+  });});
+});
+'''
+
+HEAD_JS = '''(function(){var q=new URLSearchParams(location.search),v=q.get("v"),u=''' + json.dumps(UTM_V, separators=(',', ':')) + '''[q.get("utm_content")];if(u&&q.get("utm_source")==="meta")v=u;if(v&&/^[a-z]+$/.test(v))document.documentElement.setAttribute("data-v",v);})();'''
 
 
 def variant_css(keys):
@@ -339,6 +449,13 @@ def variant_css(keys):
     for k in keys:
         out += 'html[data-v="%s"] [data-show="d"]{display:none}html[data-v="%s"] [data-show="%s"]{display:block}' % (k, k, k)
     return out
+
+
+def frsp(t):
+    """French punctuation never starts a line."""
+    for c in '?!:;»':
+        t = t.replace(' ' + c, '\u00a0' + c)
+    return t.replace('« ', '«\u00a0')
 
 
 def doc(lang, title, desc, url, image, bg, acc, fg, body, variants, host='', alternates=None, preload=''):
@@ -362,7 +479,7 @@ def doc(lang, title, desc, url, image, bg, acc, fg, body, variants, host='', alt
 <meta name="theme-color" content="%s">
 <link rel="canonical" href="https://kobhouse.com%s">
 %s<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="%s">
+%s
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Anton-Regular.woff2" crossorigin>
 <script>%s</script>
 <style>%s</style>
@@ -372,8 +489,8 @@ def doc(lang, title, desc, url, image, bg, acc, fg, body, variants, host='', alt
 <script>%s</script>
 </body>
 </html>
-''' % (lang, E(title), E(desc), E(title), E(desc), image, url, bg, url, alt, preload or image, HEAD_JS, css,
-       (' data-host="%s"' % host) if host else '', body + consent(lang), JS.replace('@PRICES@', json.dumps(PRICES, ensure_ascii=False)).replace('@PIXEL@', PIXEL_ID))
+''' % (lang, E(title), E(desc), E(title), E(desc), image, url, bg, url, alt, '' if preload == ' ' else '<link rel="preload" as="image" href="%s">' % (preload or image), HEAD_JS, css,
+       (' data-host="%s"' % host) if host else '', frsp(body + consent(lang)) if lang == 'fr' else body + consent(lang), JS.replace('@PRICES@', json.dumps(PRICES, ensure_ascii=False)).replace('@PIXEL@', PIXEL_ID).replace('document.querySelector(".hero .btn")', 'document.querySelector(".hero .btn,.mh .btn")').replace('variant:Q.get("v")||"default"', 'variant:document.documentElement.getAttribute("data-v")||"default"') + CASE_JS)
 
 
 def top(fg_cta, asin, book, lang):
@@ -383,25 +500,26 @@ def top(fg_cta, asin, book, lang):
 
 
 def buy_btn(asin, book, place, lang, ink=False):
-    lab = 'Commander sur' if lang == 'fr' else 'Buy on'
+    lab = 'Acheter sur' if lang == 'fr' else 'Buy on'
     dom = 'amazon.fr' if lang == 'fr' else 'amazon.com'
-    return '<a class="btn%s" data-asin="%s" data-book="%s" data-place="%s" href="https://www.%s/dp/%s">%s %s <span class="mk">Amazon</span></a>' % (' ink' if ink else '', asin, book, place, dom, asin, CART, lab)
+    return '<a class="btn%s" data-asin="%s" data-book="%s" data-place="%s" href="https://www.%s/dp/%s">%s <span class="nw">%s <span class="mk">Amazon</span></span></a>' % (' ink' if ink else '', asin, book, place, dom, asin, CART, lab)
 
 
 def hero(eyebrow, variants, tags, asin, book, pkey, cover, cover_alt, sticker, note, lang, bare=False, what=''):
     """variants: list of (key, line1, line2, sub); first one is the default ('d')."""
-    hs = ''
+    hs = subs = ''
     for i, (k, l1, l2, sub) in enumerate(variants):
         key = 'd' if i == 0 else k
         tag = 'h1' if i == 0 else 'p'
-        hs += '<div data-show="%s"><%s class="d"><span>%s</span><span class="b">%s</span></%s>%s<p class="sub">%s</p></div>' % (key, tag, E(l1), E(l2), tag, ('<p class="what">%s</p>' % what) if what else '', sub)
+        hs += '<div data-show="%s"><%s class="d"><span>%s</span><span class="b">%s</span></%s></div>' % (key, tag, E(l1), E(l2), tag)
+        subs += '<p class="sub" data-show="%s">%s</p>' % (key, sub)
     tg = ''.join('<li>%s</li>' % E(t) for t in tags)
     return '''<section class="hero"><div class="wrap">
-<div><span class="mono eyebrow">%s</span>%s%s<ul class="tags">%s</ul>
-<div class="buy">%s<span class="price" data-price="%s"></span></div>
+<div><span class="mono eyebrow">%s</span>%s
+<div class="buy">%s<span class="price" data-price="%s"></span></div>%s<ul class="tags">%s</ul>
 <p class="note">%s</p></div>
 <div class="cover sticker%s"><span>%s</span><img src="%s" width="%s" height="%s" alt="%s" fetchpriority="high"></div>
-</div></section>''' % (E(eyebrow), hs, '', tg, buy_btn(asin, book, 'hero', lang), pkey, note, ' bare' if bare else '', E(sticker), cover, 422 if bare else 640, 572 if bare else 960, E(cover_alt))
+</div></section>''' % (E(eyebrow), hs, buy_btn(asin, book, 'hero', lang), pkey, subs, tg, note, ' bare' if bare else '', E(sticker), cover, 422 if bare else 640, 572 if bare else 960, E(cover_alt))
 
 
 def video_block(kind, lang, note='', addresses=''):
@@ -439,6 +557,8 @@ def proof(kind, lang, addresses=''):
     else:
         stats = [('3', 'murders per book'), ('2 h', 'of play per case'), (addresses, 'real addresses'), ('1', 'door left at the end')]
         badges = ['Printed and shipped by Amazon', 'Full solutions at the back', 'Just you and a pen']
+    if kind == 'mate':  # the figures are already in the three points beside the video
+        return '<ul class="badges">%s</ul>' % ''.join('<li>%s</li>' % (b if b.startswith('<a') else E(b)) for b in badges)
     st = ''.join('<div class="stat"><b>%s</b><span>%s</span></div>' % (E(a), E(b)) for a, b in stats)
     bd = ''.join('<li>%s</li>' % (b if b.startswith('<a') else E(b)) for b in badges)
     return '<div class="proof"><div class="stats">%s</div><ul class="badges">%s</ul></div>' % (st, bd)
@@ -479,11 +599,9 @@ def bar(cover, name, sub, asin, book, lang):
 
 
 def consent(lang):
-    if lang == 'fr':
-        return ('<div class="ck" id="ck" role="region" aria-label="Cookies" hidden><p>Avec votre accord, nous utilisons le pixel Meta (cookies) pour mesurer quelles publicités vous ont amené ici et lesquelles mènent vers Amazon. Sans accord, rien n\'est déposé. <a href="/legal.html">En savoir plus</a></p>'
-                '<div class="r"><button type="button" data-ck="no">Refuser</button><button type="button" data-ck="yes">Accepter</button></div></div>')
-    return ('<div class="ck" id="ck" role="region" aria-label="Cookies" hidden><p>With your consent we use the Meta pixel (cookies) to measure which ads brought you here and which ones lead to Amazon. Without it, nothing is stored. <a href="/legal.html">Learn more</a></p>'
-            '<div class="r"><button type="button" data-ck="no">Decline</button><button type="button" data-ck="yes">Accept</button></div></div>')
+    t, more, no, yes = {'fr': ('Acceptez-vous le pixel Meta (cookies) pour mesurer nos pubs ? Sans accord, rien n’est déposé.', 'En savoir plus', 'Refuser', 'Accepter'),
+                        'en': ('May we use the Meta pixel (cookies) to measure our ads? Without consent, nothing is stored.', 'Learn more', 'Decline', 'Accept')}[lang]
+    return '<div class="ck" id="ck" role="region" aria-label="Cookies" hidden><p>%s <a href="/legal.html">%s</a></p><div class="r"><button type="button" data-ck="no">%s</button><button type="button" data-ck="yes">%s</button></div></div>' % (t, more, no, yes)
 
 
 def footer(lang):
@@ -498,169 +616,219 @@ def write(path, content):
     open(full, 'w').write(content)
     return path
 
-# ------------------------------------------------------------------ Murder Mate EN
-WHAT_EN = '<b>A murder mystery played on a chessboard.</b> The chess pieces are the suspects, the black king is the victim. Find the killing move, then use the witness statements to unmask the one who did it.'
-WHAT_FR = '<b>Un polar qui se joue sur un échiquier.</b> Les pièces sont les suspects, le roi noir est la victime. Trouvez le coup fatal, puis servez-vous des témoignages pour démasquer le coupable.'
+# ------------------------------------------------------------------ Murder Mate, EN and FR (v2, 23/12/2026)
+# Photo of the real covers, headline of the ad, one line, button and price on the first phone screen; then a case to solve.
+MM_SPRITE = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gw" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#f6f6f6"/><stop offset=".63" stop-color="#dcdcdc"/><stop offset="1" stop-color="#d2d2d2"/></linearGradient><linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#6b6b6b"/><stop offset=".62" stop-color="#5a5a5a"/><stop offset=".63" stop-color="#3f3f3f"/><stop offset="1" stop-color="#383838"/></linearGradient><symbol id="wP" viewBox="0 0 100 100"><g fill="url(#gw)" stroke="#3a3a3a" stroke-width="3.6" stroke-linejoin="round"><circle cx="50" cy="29" r="13"/><rect x="36" y="42" width="28" height="9" rx="4"/><path d="M39 51 C39 61 34 69 28 76 L72 76 C66 69 61 61 61 51 Z"/><rect x="21" y="75" width="58" height="14" rx="6"/></g></symbol><symbol id="wR" viewBox="0 0 100 100"><g fill="url(#gw)" stroke="#3a3a3a" stroke-width="3.6" stroke-linejoin="round"><path d="M27 16 H38 V24 H45 V16 H55 V24 H62 V16 H73 V36 H27 Z"/><path d="M34 36 H66 L63 64 H37 Z"/><rect x="29" y="62" width="42" height="10" rx="3"/><rect x="21" y="75" width="58" height="14" rx="6"/></g><path d="M33 36 H67" fill="none" stroke="#3a3a3a" stroke-width="3.2" stroke-linecap="round"/></symbol><symbol id="wB" viewBox="0 0 100 100"><g fill="url(#gw)" stroke="#3a3a3a" stroke-width="3.6" stroke-linejoin="round"><circle cx="50" cy="13" r="6"/><path d="M50 19 C33 31 31 47 37 57 H63 C69 47 67 31 50 19 Z"/><rect x="33" y="55" width="34" height="9" rx="4"/><path d="M41 64 C41 70 35 73 29 76 H71 C65 73 59 70 59 64 Z"/><rect x="21" y="75" width="58" height="14" rx="6"/></g><path d="M55 30 L46 43" fill="none" stroke="#3a3a3a" stroke-width="3.2" stroke-linecap="round"/><path d="M50 7 V9" fill="none" stroke="#3a3a3a" stroke-width="3.2" stroke-linecap="round"/></symbol><symbol id="wN" viewBox="0 0 100 100"><g fill="url(#gw)" stroke="#3a3a3a" stroke-width="3.6" stroke-linejoin="round"><path d="M70 76 H31 C31 64 38 57 47 51 C42 49 36 50 31 54 C25 58 19 54 21 48 C23 41 34 35 38 29 C40 23 44 19 48 15 L51 7 L58 16 C71 20 78 33 78 48 C78 60 72 68 70 76 Z"/><rect x="21" y="75" width="58" height="14" rx="6"/></g><circle cx="46" cy="30" r="3.2" fill="#3a3a3a"/><path d="M58 18 C68 26 72 38 71 54" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".7"/></symbol><symbol id="wQ" viewBox="0 0 100 100"><g fill="url(#gw)" stroke="#3a3a3a" stroke-width="3.6" stroke-linejoin="round"><circle cx="18" cy="25" r="6"/><circle cx="34" cy="16" r="6"/><circle cx="50" cy="12" r="6"/><circle cx="66" cy="16" r="6"/><circle cx="82" cy="25" r="6"/><path d="M20 29 L30 60 H70 L80 29 L66 44 L65 21 L50 42 L35 21 L34 44 Z"/><rect x="27" y="58" width="46" height="9" rx="4"/><path d="M34 67 C34 71 30 74 26 76 H74 C70 74 66 71 66 67 Z"/><rect x="21" y="75" width="58" height="14" rx="6"/></g></symbol><symbol id="wK" viewBox="0 0 100 100"><g fill="url(#gw)" stroke="#3a3a3a" stroke-width="3.6" stroke-linejoin="round"><rect x="45.5" y="4" width="9" height="24" rx="2"/><rect x="39" y="9" width="22" height="9" rx="2"/><path d="M26 38 C21 22 41 20 50 33 C59 20 79 22 74 38 L67 60 H33 Z"/><rect x="28" y="58" width="44" height="9" rx="4"/><path d="M34 67 C34 71 30 74 26 76 H74 C70 74 66 71 66 67 Z"/><rect x="21" y="75" width="58" height="14" rx="6"/></g><path d="M50 34 V56" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".7"/></symbol><symbol id="bP" viewBox="0 0 100 100"><g fill="url(#gb)" stroke="#1f1f1f" stroke-width="3.6" stroke-linejoin="round"><circle cx="50" cy="29" r="13"/><rect x="36" y="42" width="28" height="9" rx="4"/><path d="M39 51 C39 61 34 69 28 76 L72 76 C66 69 61 61 61 51 Z"/><rect x="21" y="75" width="58" height="14" rx="6"/></g></symbol><symbol id="bR" viewBox="0 0 100 100"><g fill="url(#gb)" stroke="#1f1f1f" stroke-width="3.6" stroke-linejoin="round"><path d="M27 16 H38 V24 H45 V16 H55 V24 H62 V16 H73 V36 H27 Z"/><path d="M34 36 H66 L63 64 H37 Z"/><rect x="29" y="62" width="42" height="10" rx="3"/><rect x="21" y="75" width="58" height="14" rx="6"/></g><path d="M33 36 H67" fill="none" stroke="#1f1f1f" stroke-width="3.2" stroke-linecap="round"/></symbol><symbol id="bB" viewBox="0 0 100 100"><g fill="url(#gb)" stroke="#1f1f1f" stroke-width="3.6" stroke-linejoin="round"><circle cx="50" cy="13" r="6"/><path d="M50 19 C33 31 31 47 37 57 H63 C69 47 67 31 50 19 Z"/><rect x="33" y="55" width="34" height="9" rx="4"/><path d="M41 64 C41 70 35 73 29 76 H71 C65 73 59 70 59 64 Z"/><rect x="21" y="75" width="58" height="14" rx="6"/></g><path d="M55 30 L46 43" fill="none" stroke="#1f1f1f" stroke-width="3.2" stroke-linecap="round"/><path d="M50 7 V9" fill="none" stroke="#1f1f1f" stroke-width="3.2" stroke-linecap="round"/></symbol><symbol id="bN" viewBox="0 0 100 100"><g fill="url(#gb)" stroke="#1f1f1f" stroke-width="3.6" stroke-linejoin="round"><path d="M70 76 H31 C31 64 38 57 47 51 C42 49 36 50 31 54 C25 58 19 54 21 48 C23 41 34 35 38 29 C40 23 44 19 48 15 L51 7 L58 16 C71 20 78 33 78 48 C78 60 72 68 70 76 Z"/><rect x="21" y="75" width="58" height="14" rx="6"/></g><circle cx="46" cy="30" r="3.2" fill="#1f1f1f"/><path d="M58 18 C68 26 72 38 71 54" fill="none" stroke="#8c8c8c" stroke-width="3" stroke-linecap="round" opacity=".7"/></symbol><symbol id="bQ" viewBox="0 0 100 100"><g fill="url(#gb)" stroke="#1f1f1f" stroke-width="3.6" stroke-linejoin="round"><circle cx="18" cy="25" r="6"/><circle cx="34" cy="16" r="6"/><circle cx="50" cy="12" r="6"/><circle cx="66" cy="16" r="6"/><circle cx="82" cy="25" r="6"/><path d="M20 29 L30 60 H70 L80 29 L66 44 L65 21 L50 42 L35 21 L34 44 Z"/><rect x="27" y="58" width="46" height="9" rx="4"/><path d="M34 67 C34 71 30 74 26 76 H74 C70 74 66 71 66 67 Z"/><rect x="21" y="75" width="58" height="14" rx="6"/></g></symbol><symbol id="bK" viewBox="0 0 100 100"><g fill="url(#gb)" stroke="#1f1f1f" stroke-width="3.6" stroke-linejoin="round"><rect x="45.5" y="4" width="9" height="24" rx="2"/><rect x="39" y="9" width="22" height="9" rx="2"/><path d="M26 38 C21 22 41 20 50 33 C59 20 79 22 74 38 L67 60 H33 Z"/><rect x="28" y="58" width="44" height="9" rx="4"/><path d="M34 67 C34 71 30 74 26 76 H74 C70 74 66 71 66 67 Z"/><rect x="21" y="75" width="58" height="14" rx="6"/></g><path d="M50 34 V56" fill="none" stroke="#8c8c8c" stroke-width="3" stroke-linecap="round" opacity=".7"/></symbol></defs></svg>'''
+MM_FEN = '6k1/1Q3ppp/2r5/2n5/4N3/1B1R4/5PPP/6K1'  # new position, not in the books. Only 1.Rd8 mates (checked with python-chess).
+MM_NUM = {'b7': 1, 'd3': 2, 'b3': 3, 'e4': 4}
+MM_MH = {'persia': '71vw', 'uzbekistan': '70vw', 'gift': '70vw'}  # phone height of the photo, so that the whole cover shows
 
-MATE_STEPS = [('Set up the board', 'On a real chessboard, or scan the QR code on the case: the position opens on your phone, ready to play, with no engine.'),
-              ('Find every mate', 'Only one white piece gives mate, whatever Black tries. Several suspects can still pull it off. List them all.'),
-              ('Read the witnesses', 'The staff saw who went where. Each statement is one of three precise sentences. From Chief Inspector on, one witness is lying.'),
-              ('Name the killer', 'Who gave mate, in which room, and how. Exactly one answer per case, checked by an independent solver before printing.')]
+T_MM = {
+ 'en': dict(
+   what='A murder mystery played on a chessboard. Find the mate, name the piece that did it.',
+   note='Paperback, printed and shipped by Amazon', cover='Murder Mate: %s cover', of='The black king knocked over next to ',
+   ck='Case 00', ct='The king is dead. Who did it?', cl='White moved once and it was mate. Four suspects could give check. Only one could kill. Tap a suspect.',
+   sus=[('The queen', 'Not her. On the back rank the black rook steps in, and on f7 the king just walks away.', 0),
+        ('The rook', '<b>Guilty.</b> Rook to d8 is mate: the king is walled in by his own pawns, and nobody can block.', 1),
+        ('The bishop', 'Not him. He takes on f7 with check, and the king steps aside.', 0),
+        ('The knight', 'Not him. He checks on f6, and a pawn takes him.', 0)],
+   cw='Pick a suspect.', cn='That was an easy one. In the book, several suspects could have done it: the witnesses tell you who did. Then one of them starts lying.',
+   more='40 more cases on Amazon', ik='Inside the book', it='Two pages, one murder.',
+   steps=[('Set up the board', 'On a real set, or scan the QR code and play it on your phone.'), ('Find every mate', 'Several suspects can usually pull it off. List them all.'),
+          ('Read the witnesses', 'They saw who went where. In the harder cases, one is lying.'), ('Name the killer', 'Who, where and how. One answer per case, checked by an independent solver.')],
+   alt='A Murder Mate case: the board on the left page, the suspects and the witnesses on the right', band='Case 01 is waiting.',
+   lk='Four levels, one book', lt='Start easy. End at 1800.', cases='Cases', fk='Questions', ft='Before you buy.', fin='The king is dead. Which piece did it?'),
+ 'fr': dict(
+   what='Un polar qui se joue sur un échiquier. Trouvez le mat, démasquez la pièce qui a tué.',
+   note='Livre broché, en français, imprimé et livré par Amazon', cover='Couverture de Murder Mate : %s', of='Le roi noir renversé à côté de ',
+   ck='Affaire 00', ct='Le roi est mort. Qui l’a tué ?', cl='Les Blancs ont joué un coup, et c’était mat. Quatre suspects pouvaient donner échec. Un seul pouvait tuer. Touchez un suspect.',
+   sus=[('La dame', 'Pas elle. Sur la dernière rangée, la tour noire s’interpose, et sur f7 le roi s’en va.', 0),
+        ('La tour', '<b>Coupable.</b> Tour en d8, mat : le roi est enfermé par ses propres pions, et personne ne peut s’interposer.', 1),
+        ('Le fou', 'Pas lui. Il prend en f7 avec échec, et le roi fait un pas de côté.', 0),
+        ('Le cavalier', 'Pas lui. Il donne échec en f6, et un pion le capture.', 0)],
+   cw='Choisissez un suspect.', cn='Celle-ci était facile. Dans le livre, plusieurs suspects pouvaient tuer : ce sont les témoins qui désignent le coupable. Puis l’un d’eux se met à mentir.',
+   more='40 autres affaires sur Amazon', ik='Dans le livre', it='Deux pages, un meurtre.',
+   steps=[('Installez la position', 'Sur un vrai échiquier, ou scannez le QR code et jouez sur votre téléphone.'), ('Trouvez tous les mats', 'Plusieurs suspects en sont souvent capables. Listez-les tous.'),
+          ('Écoutez les témoins', 'Ils ont vu qui est passé où. Dans les affaires difficiles, l’un d’eux ment.'), ('Nommez le coupable', 'Qui, où et comment. Une seule réponse par affaire, vérifiée par un solveur indépendant.')],
+   alt='Une affaire de Murder Mate : l’échiquier sur la page de gauche, les suspects et les témoins à droite', band='L’affaire 01 vous attend.',
+   lk='Quatre niveaux, un seul livre', lt='Commencez par votre premier mat. Finissez à 1800.', cases='Affaires', fk='Questions', ft='Avant de commander.', fin='Le roi est mort. Quelle pièce a tué ?'),
+}
 
 
-def mate_who(pk):
-    return [('The chess player', 'Tactics with a story. Mate in one to mate in three, quiet first moves, decoys and one lying witness. The last cases are built for 1800+.', 'For'),
-            ('The gift buyer', 'A chess gift that is not another tactics manual. A paperback with 40 cases and full solutions, printed and shipped by Amazon.', 'For'),
-            ('The mystery fan', 'If you know how the pieces move, you can solve case 01 tonight. The witnesses do the rest, and the board does the lying.', 'For')]
+def mm_photo(n, alt, first):
+    return '<img src="/assets/lp/mm-%s.webp" srcset="/assets/lp/mm-%s-sm.webp 760w, /assets/lp/mm-%s.webp 1100w" sizes="(max-width:860px) 100vw, 50vw" width="1100" height="1100" alt="%s"%s style="--mh:%s">' % (n, n, n, E(alt), ' fetchpriority="high"' if first else ' loading="lazy"', MM_MH.get(n, '66vw'))
 
 
-def mate_faq(b):
-    f = [('How good at chess do I need to be?', 'You only need to know how the pieces move. Cases 01 to 08 are mate in one. The last cases are built for players around 1800 and above, so the book lasts.'),
-         ('Do I need a chessboard?', 'No. Every case has a printed diagram and a QR code that opens the position on your phone, ready to play, with no engine to spoil it. A real board is more fun.'),
-         ('Do I need to read the series in order?', 'No. Each book stands alone and adds its own chess rule to the crime. India is the classic one if you want to start at the start.'),
-         ('What if I get stuck?', 'Full solutions at the back, with the reasoning: who could mate, which witness rules them out, and who the liar was.'),
-         ('Is it a good gift?', 'It is made for it: a chess gift that is not another tactics manual, with a story, a palace and forty murders. It ships from Amazon like any other book.')]
-    if b.get('kindle'):
-        f.append(('Is there an ebook?', 'Yes, a Kindle edition exists too. The paperback is better: you can write your verdict on the page.'))
-    return f
+def mm_hero(L, variants, asin, book, pkey, note=''):
+    """variants: (key, line 1, line 2, longer text, photo, alt). The first one is the default."""
+    t, h, sb, ph = T_MM[L], '', '', ''
+    seen = {}
+    for i, (k, l1, l2, sub, im, alt) in enumerate(variants):
+        key, tag = ('d', 'h1') if i == 0 else (k, 'p')
+        h += '<div data-show="%s"><%s class="d%s"><span>%s</span><span class="b">%s</span></%s></div>' % (key, tag, ' long' if max(len(l1), len(l2)) > 19 else '', E(l1), E(l2), tag)
+        sb += '<p class="sub" data-show="%s">%s</p>' % (key, E(sub))
+        ph += '<div data-show="%s">%s</div>' % (key, mm_photo(im, alt, i == 0))
+    return ('<section class="mh"><div class="in"><div class="tx">%s<p class="wh">%s</p><div class="buy">%s<span class="price" data-price="%s"></span></div><p class="note">%s</p>%s</div><div class="ph">%s</div></div></section>'
+            % (h, E(t['what']), buy_btn(asin, book, 'hero', L), pkey, note or t['note'], sb, ph))
+
+
+def mm_case(L, asin, book):
+    t, cells = T_MM[L], ''
+    for r, row in enumerate(MM_FEN.split('/')):
+        f = 0
+        for ch in row:
+            if ch.isdigit():
+                for _ in range(int(ch)):
+                    cells += '<i%s data-sq="%s%d"></i>' % (' class="k"' if (r + f) % 2 else '', 'abcdefgh'[f], 8 - r); f += 1
+            else:
+                sq = '%s%d' % ('abcdefgh'[f], 8 - r)
+                cells += '<i%s data-sq="%s">%s<svg viewBox="0 0 100 100"><use href="#%s%s"/></svg></i>' % (' class="k"' if (r + f) % 2 else '', sq, ('<b>%d</b>' % MM_NUM[sq]) if sq in MM_NUM else '', 'w' if ch.isupper() else 'b', ch.upper()); f += 1
+    bs = ''.join('<button type="button" aria-pressed="false" data-t="%s"%s><b>%d</b>%s</button>' % (E(x), ' data-ok' if ok else '', i + 1, E(n)) for i, (n, x, ok) in enumerate(t['sus']))
+    dom = 'amazon.fr' if L == 'fr' else 'amazon.com'
+    return section(MM_SPRITE + '<div class="case"><div class="tt"><span class="mono kick">%s</span><h2 class="d">%s</h2><p class="lead">%s</p></div><div class="bd" role="img" aria-label="%s">%s</div><div class="qa"><div class="sus">%s</div><p class="vd" aria-live="polite">%s</p><div class="vk" hidden><p>%s</p><a class="btn" data-asin="%s" data-book="%s" data-place="case" href="https://www.%s/dp/%s">%s %s</a></div></div></div>'
+                   % (E(t['ck']), E(t['ct']), E(t['cl']), 'Blancs : roi g1, dame b7, tour d3, fou b3, cavalier e4, pions f2 g2 h2. Noirs : roi g8, tour c6, cavalier c5, pions f7 g7 h7.' if L == 'fr' else 'White: king g1, queen b7, rook d3, bishop b3, knight e4, pawns f2 g2 h2. Black: king g8, rook c6, knight c5, pawns f7 g7 h7.',
+                      cells, bs, E(t['cw']), E(t['cn']), asin, book, dom, asin, CART, E(t['more'])), white=True, sid='case')
+
+
+def mm_inside(L, img, asin, book):
+    t = T_MM[L]
+    w, h = (970, 600) if L == 'fr' else (1400, 866)
+    lis = ''.join('<li><b>%s</b>%s</li>' % (E(a), E(b)) for a, b in t['steps'])
+    return (section(head2(t['ik'], t['it']) + '<div class="how"><div class="fig"><img src="%s" width="%d" height="%d" alt="%s" loading="lazy"></div><ol>%s</ol></div>' % (img, w, h, E(t['alt']), lis), white=True)
+            + '<div class="band"><div class="wrap"><p class="d">%s</p>%s</div></div>' % (E(t['band']), buy_btn(asin, book, 'mid', L)))
+
+
+def mm_levels(L, lv):
+    t = T_MM[L]
+    return section(head2(t['lk'], t['lt']) + '<ul class="lvl">%s</ul>' % ''.join('<li><b>%s</b><span>%s</span><span class="mono">%s %s</span></li>' % (E(n), E(d), t['cases'], E(c)) for n, d, c in lv))
+
+
+def mm_twist(b, kick):
+    tw = b['twist']
+    return section(head2(kick, tw[1], E(b['blurb'])) + '<div class="tws">%s</div>' % ''.join('<div><b>%s</b><p>%s</p></div>' % (E(a), E(p)) for a, p in tw[2]), white=True)
+
+
+def mm_books(L, keys):
+    D, out = (MATE_FR if L == 'fr' else MATE), ''
+    for k in keys:
+        b = D[k]
+        url = ('/fr/go/murder-mate-%s/' if L == 'fr' else '/go/murder-mate-%s/') % k
+        out += '<div><a href="%s"><img src="%s" width="640" height="960" alt="%s" loading="lazy"></a><b>%s</b><p>%s<br>%s</p><a class="btn sm" data-asin="%s" data-book="%s%s" data-place="series" href="https://www.%s/dp/%s">%s %s</a></div>' % (
+            url, b.get('flat', b['cover']), E(T_MM[L]['cover'] % b['name']), E(b['name']), E(b['setting']), E(b['rule']), b['asin'], 'mate-fr-' if L == 'fr' else 'mate-', k, 'amazon.fr' if L == 'fr' else 'amazon.com', b['asin'], CART, 'Commander' if L == 'fr' else 'Buy')
+    return '<div class="bks%s">%s</div>' % (' two' if L == 'fr' else '', out)
+
+
+def mm_final(L, line, lead, asin, book, pkey):
+    return '<section class="s final"><div class="wrap"><h2 class="d" style="font-size:clamp(34px,6vw,60px)">%s</h2><p class="lead" style="margin:14px auto 26px">%s</p><div class="buy">%s<span class="price" data-price="%s"></span></div></div></section>' % (E(line), E(lead), buy_btn(asin, book, 'final', L, ink=True), pkey)
+
+
+def mm_faq(L, items):
+    f = faq(items).replace('<details>', '<details open>', 1)
+    return section(head2(T_MM[L]['fk'], T_MM[L]['ft']) + f)
+
+
+FAQ_EN = [('How good at chess do I need to be?', 'You only need to know how the pieces move. Cases 01 to 08 are mate in one. The last cases are built for players around 1800 and above, so the book lasts.'),
+          ('Do I need a chessboard?', 'No. Every case has a printed diagram and a QR code that opens the position on your phone, ready to play, with no engine to spoil it. A real board is more fun.'),
+          ('Is it a good gift?', 'It is made for it: a chess gift that is not another tactics manual, with a story and forty murders. It ships from Amazon like any other book.'),
+          ('What if I get stuck?', 'Full solutions at the back, with the reasoning: who could mate, which witness rules them out, and who the liar was.'),
+          ('Do I need to read the series in order?', 'No. Each book stands alone and adds its own chess rule to the crime. India is the classic one if you want to start at the start. The USA is the hardest.')]
+FAQ_FR = [('Faut-il bien jouer aux échecs ?', 'Il suffit de connaître la marche des pièces. Les affaires 01 à 08 sont des mats en un. Les dernières visent les joueurs autour de 1800 Elo et plus : le livre dure.'),
+          ('Le livre est-il en français ?', 'Oui, entièrement, avec la notation française (R, D, T, F, C). Les pages ouvertes par les QR codes sont en français aussi.'),
+          ('Faut-il un échiquier ?', 'Non. Chaque affaire a son diagramme imprimé et un QR code qui ouvre la position sur votre téléphone, prête à jouer, sans moteur pour gâcher le plaisir. Un vrai échiquier, c’est encore mieux.'),
+          ('C’est une bonne idée de cadeau ?', 'C’est fait pour : un cadeau d’échecs avec une histoire et quarante meurtres, pas un énième recueil d’exercices. Il est livré par Amazon comme n’importe quel livre.'),
+          ('Et si je bloque ?', 'Toutes les solutions sont à la fin, avec le raisonnement : qui pouvait mater, quel témoin l’innocente, et qui mentait.'),
+          ('Faut-il lire les livres dans l’ordre ?', 'Non. Chaque livre se lit seul et ajoute sa propre règle d’échecs au crime. L’Inde reprend les règles classiques.')]
+FREE_EN = 'Paperback, printed and shipped by Amazon. <a href="/murder-mate/free-case/">Try a full case free</a>'
+VNOTE_FR = 'Vidéo tournée avec l’édition anglaise : l’édition française a la même mise en page, entièrement en français.'
+for _k in MATE_FR:
+    MATE_FR[_k]['flat'] = '/assets/lp/cover-%s-fr-flat.webp' % _k
 
 
 def mate_page(key):
     b = MATE[key]
-    book = 'mate-' + key
-    slug = '/go/murder-mate-%s/' % key
-    variants = [('d', 'The Cluedo', 'of chess.', '%s: 40 cases, from mate in one to 1800+. If you know how the pieces move, you can solve the first one tonight.' % E(b['setting'])),
-                ('chess', 'It\'s not a blunder.', 'It\'s murder.', 'Forty cases built on real chess positions. Several suspects can give mate, the witnesses tell you which one did. From mate in one to 1800+.'),
-                ('gift', 'The gift for the chess player', 'who has everything.', 'Forty cases, from mate in one to 1800+. No board needed: every case opens on the phone with a QR code. Paperback, printed and shipped by Amazon.'),
-                ('mystery', 'Whodunit', 'meets checkmate.', 'If you know how the pieces move, you can solve the first case tonight. Then the witnesses start lying, and it gets hard.')]
-    others = [k for k in MATE if k != key]
-    series = ''.join('<a class="vol" href="/go/murder-mate-%s/"><img src="%s" width="640" height="960" alt="Murder Mate: %s cover" loading="lazy"><b>%s</b><span>%s</span><em>%s</em></a>' % (k, MATE[k]['cover'], MATE[k]['name'], MATE[k]['name'], MATE[k]['setting'], E(MATE[k]['rule'])) for k in others)
-    tw = b['twist']
-    body = top('', b['asin'], book, 'en')
-    body += hero('Murder Mate · %s · %s' % (b['name'], b['setting']), variants,
-                 ['40 cases', 'Mate in 1 to 3', '4 levels', 'Full solutions', 'Scan to play'],
-                 b['asin'], book, 'mate', b['cover'], 'Murder Mate: %s cover' % b['name'], '40 murders inside',
-                 'Paperback · printed and shipped by Amazon · <a href="/murder-mate/free-case/">try a free case first</a>', 'en', what=WHAT_EN)
-    body += video_block('mate', 'en')
-    body += section(head2('How a case works', 'The board is the crime scene. The black king is the victim.', 'Every case is a real chess position, and every square belongs to a room. The white pieces are the suspects, and all of them had a reason.') + cards(MATE_STEPS, 'grid4', numbered=True), white=True)
-    body += section(head2('Inside the book', 'Two pages, one murder.', 'The crime and the board on the left, the suspects, the witnesses and your verdict on the right.') + '<div class="fig"><img src="%s" width="1400" height="866" alt="A Murder Mate case, explained in seven points" loading="lazy"></div>' % b['anatomy'])
-    body += section(head2('The story', b['setting'], E(b['blurb'])))
-    body += section(head2(tw[0], tw[1]) + cards(tw[2], 'grid3', numbered=True), white=True)
-    body += section(head2('Four levels, one book', 'Start easy. End at 1800.', 'You only need to know how the pieces move.') + levels(b['levels'], 'en'))
-    body += section(head2('Who it is for', 'Made for three kinds of people.') + cards(mate_who('mate'), 'grid3'), white=True)
-    body += section(head2('Questions', 'Before you buy.') + faq(mate_faq(b)))
-    body += section(head2('The series', 'One chess country per book. One chess rule per crime.', 'Each book stands alone.') + '<div class="series">%s</div>' % series, white=True)
-    body += '<section class="s final"><div class="wrap"><h2 class="d" style="font-size:clamp(34px,6vw,60px)">%s %s</h2><p class="lead" style="margin:14px auto 26px">40 cases · full solutions · paperback</p><div class="buy">%s<span class="price" data-price="mate"></span></div></div></section>' % (E(b['hook'][0]), E(b['hook'][1]), buy_btn(b['asin'], book, 'final', 'en', ink=True))
-    body += footer('en') + bar(b['cover'], 'Murder Mate: ' + b['name'], '<span data-price="mate"></span> · Paperback', b['asin'], book, 'en')
-    alts = []
-    for fk, fb in MATE_FR.items():
-        if fb['en'] == key:
-            alts = [('en', slug), ('fr', '/fr/go/murder-mate-%s/' % fk)]
+    book, slug = 'mate-' + key, '/go/murder-mate-%s/' % key
+    al = T_MM['en']['of'] + 'Murder Mate: ' + b['name']
+    g = ('gift', 'Murder Mate: India, just unwrapped') if key == 'india' else (key, al)
+    vs = [('d', 'The Cluedo', 'of chess.', '%s: 40 cases, from mate in one to 1800+. If you know how the pieces move, you can solve the first one tonight.' % b['setting'], key, al),
+          ('chess', 'It’s not a blunder.', 'It’s murder.', 'Forty cases built on real chess positions, from mate in one to 1800+.', key, al),
+          ('gift', 'The gift for the chess player', 'who has everything.', 'Forty cases, from mate in one to 1800+. No board needed: every case opens on the phone with a QR code.') + g,
+          ('mystery', 'Check. Mate.', 'Murder.', 'If you know how the pieces move, you can solve the first case tonight. Then the witnesses start lying, and it gets hard.', key, al)]
+    body = top('', b['asin'], book, 'en') + mm_hero('en', vs, b['asin'], book, 'mate', FREE_EN)
+    body += mm_case('en', b['asin'], book) + video_block('mate', 'en') + mm_inside('en', b['anatomy'], b['asin'], book)
+    body += mm_levels('en', b['levels']) + mm_twist(b, b['setting'])
+    body += mm_faq('en', FAQ_EN + ([('Is there an ebook?', 'Yes, a Kindle edition exists too. The paperback is better: you can write your verdict on the page.')] if b.get('kindle') else []))
+    body += section(head2('The series', 'One country per book. One chess rule per crime.', 'Each book stands alone.') + mm_books('en', MATE), white=True)
+    body += mm_final('en', ' '.join(b['hook']), '40 cases, full solutions, paperback.', b['asin'], book, 'mate')
+    body += footer('en') + bar(b['cover'], 'Murder Mate: ' + b['name'], '<span data-price="mate"></span> Paperback', b['asin'], book, 'en')
+    alts = [x for fk, fb in MATE_FR.items() if fb['en'] == key for x in (('en', slug), ('fr', '/fr/go/murder-mate-%s/' % fk))]
     return write(slug, doc('en', 'Murder Mate: %s · Chess murder mysteries · Kob House' % b['name'],
                            'Murder Mate: %s. 40 chess murder mysteries: find every mate, then let the witnesses name the killer. From mate in one to 1800+. Paperback on Amazon.' % b['name'],
-                           slug, b['cover'], b['bg'], b['acc'], '#fff', body, ['chess', 'gift', 'mystery'], alternates=alts))
+                           slug, b['cover'], b['bg'], b['acc'], '#fff', body, ['chess', 'gift', 'mystery'], alternates=alts, preload=' '))
 
 
 def mate_series():
-    book = 'mate-series'
-    slug = '/go/murder-mate/'
-    first = MATE['india']
-    variants = [('d', 'The Cluedo', 'of chess.', 'Four books, four countries, 160 cases, from mate in one to 1800+. Each book stands alone.'),
-                ('gift', 'The gift for the chess player', 'who has everything.', 'Chess murder mysteries, from mate in one to 1800+. No board needed: every case opens on the phone with a QR code. Paperbacks, printed and shipped by Amazon.'),
-                ('chess', 'It\'s not a blunder.', 'It\'s murder.', 'Four books, 160 cases built on real chess positions, four levels in each. Start anywhere.'),
-                ('mystery', 'The Cluedo of chess.', 'Whodunit meets checkmate.', 'Four books, 160 cases. If you know how the pieces move, you can solve the first one tonight. Then it gets hard.')]
-    vols = ''
-    for k, b in MATE.items():
-        vols += '<div class="card" style="padding:14px"><a href="/go/murder-mate-%s/"><img src="%s" width="640" height="960" alt="Murder Mate: %s cover" loading="lazy" style="border:3px solid #000;margin-bottom:12px"></a><h3>%s</h3><p><b>%s</b><br>%s</p><p style="margin-top:12px"><a class="btn sm" data-asin="%s" data-book="mate-%s" data-place="series" href="https://www.amazon.com/dp/%s">%s Buy</a></p></div>' % (k, b['cover'], b['name'], b['name'], b['setting'], E(b['rule']), b['asin'], k, b['asin'], CART)
-    body = top('', first['asin'], 'mate-india', 'en')
-    body += hero('Murder Mate · chess murder mysteries', variants, ['4 books', '40 cases each', 'Mate in 1 to 3', 'Each book stands alone'],
-                 first['asin'], 'mate-india', 'mate', first['cover'], 'Murder Mate: India cover', 'Start with India: the classic rules.',
-                 'Paperback · printed and shipped by Amazon · <a href="/murder-mate/free-case/">try a free case first</a>', 'en', what=WHAT_EN)
-    body += video_block('mate', 'en')
-    body += section(head2('How a case works', 'The board is the crime scene. The black king is the victim.') + cards(MATE_STEPS, 'grid4', numbered=True), white=True)
-    body += section(head2('The four books', 'Pick a country. Each adds one chess rule.', 'India is the classic. Uzbekistan hides an impostor pawn, Persia an accomplice, the USA a pawn that runs past. The USA is the hardest.') + '<div class="grid4">%s</div>' % vols)
-    body += section(head2('Inside the book', 'Two pages, one murder.') + '<div class="fig"><img src="%s" width="1400" height="866" alt="A Murder Mate case, explained in seven points" loading="lazy"></div>' % first['anatomy'], white=True)
-    body += section(head2('Who it is for', 'Made for three kinds of people.') + cards(mate_who('mate'), 'grid3'))
-    body += section(head2('Questions', 'Before you buy.') + faq([('Which book should I start with?', 'Any of them: each book stands alone. India uses the classic rules. The USA is the hardest of the four.')] + mate_faq({})[:4]), white=True)
-    body += '<section class="s final"><div class="wrap"><h2 class="d" style="font-size:clamp(34px,6vw,60px)">The king is dead. Which piece did it?</h2><p class="lead" style="margin:14px auto 26px">Start with India, then pick your next country.</p><div class="buy">%s<span class="price" data-price="mate"></span></div></div></section>' % buy_btn(first['asin'], 'mate-india', 'final', 'en', ink=True)
-    body += footer('en') + bar(first['cover'], 'Murder Mate: India', '<span data-price="mate"></span> · Start here', first['asin'], 'mate-india', 'en')
+    slug, f = '/go/murder-mate/', MATE['india']
+    al = 'The four Murder Mate books on a detective’s desk, a black king knocked over in front'
+    vs = [('d', 'The Cluedo', 'of chess.', 'Four books, 160 cases, from mate in one to 1800+. Each book stands alone.', 'four', al),
+          ('mystery', 'Check. Mate.', 'Murder.', 'Four books, 160 cases. If you know how the pieces move, you can solve the first one tonight. Then it gets hard.', 'four', al),
+          ('gift', 'The gift for the chess player', 'who has everything.', 'From mate in one to 1800+. No board needed: every case opens on the phone with a QR code.', 'gift', 'Murder Mate: India, just unwrapped'),
+          ('chess', 'It’s not a blunder.', 'It’s murder.', 'Four books, 160 cases built on real chess positions, four levels in each. Start anywhere.', 'four', al),
+          ('elementary', 'Elementary,', 'my dear Bishop.', 'Four books, 160 cases. If you know how the pieces move, you can solve the first one tonight.', 'four', al),
+          ('matetwo', 'Mate in 2.', 'Killer in 3.', 'Four books, 160 cases, from mate in one to 1800+. Each book stands alone.', 'four', al),
+          ('defi', '40 murders.', 'Can you solve them all?', 'Forty cases per book, from mate in one to 1800+. Each book stands alone.', 'four', al),
+          ('soir', 'Tonight’s case:', 'the king is dead.', 'If you know how the pieces move, you can solve the first case tonight.', 'four', al)]
+    body = top('', f['asin'], 'mate-india', 'en') + mm_hero('en', vs, f['asin'], 'mate-india', 'mate', FREE_EN)
+    body += mm_case('en', f['asin'], 'mate-india') + video_block('mate', 'en')
+    body += section(head2('The four books', 'Pick a country. Each adds one chess rule.', 'New here? Start with India, the classic rules. The USA is the hardest.') + mm_books('en', MATE))
+    body += mm_inside('en', f['anatomy'], f['asin'], 'mate-india') + mm_faq('en', FAQ_EN)
+    body += mm_final('en', T_MM['en']['fin'], 'Start with India, then pick your next country.', f['asin'], 'mate-india', 'mate')
+    body += footer('en') + bar(f['cover'], 'Murder Mate: India', '<span data-price="mate"></span> Start here', f['asin'], 'mate-india', 'en')
     return write(slug, doc('en', 'Murder Mate · Chess murder mysteries · Kob House',
                            'Murder Mate: chess murder mysteries in India, Uzbekistan, Persia and the USA. 40 cases per book, from mate in one to 1800+. Paperbacks on Amazon.',
-                           slug, first['cover'], first['bg'], first['acc'], '#fff', body, ['gift', 'chess', 'mystery'], alternates=[('en', slug), ('fr', '/fr/go/murder-mate/')]))
-
-# ------------------------------------------------------------------ Murder Mate FR
-MATE_STEPS_FR = [('Installez la position', 'Sur un vrai échiquier, ou scannez le QR code de l\'affaire : la position s\'ouvre sur votre téléphone, prête à jouer, sans moteur.'),
-                 ('Trouvez tous les mats', 'Une seule pièce blanche donne le mat, quoi que fassent les Noirs. Plusieurs suspects en sont souvent capables. Listez-les tous.'),
-                 ('Écoutez les témoins', 'Le personnel a vu qui est passé où. Chaque témoignage est une phrase précise. À partir d\'Inspecteur principal, un témoin ment.'),
-                 ('Nommez le coupable', 'Qui a donné le mat, dans quelle pièce, et comment. Une seule réponse par affaire, vérifiée par un solveur indépendant avant impression.')]
-WHO_FR = [('Le joueur d\'échecs', 'De la tactique avec une histoire. Du mat en un au mat en trois, des premiers coups calmes, des leurres et un témoin qui ment. Les dernières affaires visent 1800 Elo et plus.', 'Pour'),
-          ('Celui qui offre', 'Un cadeau pour un joueur d\'échecs qui n\'est pas un énième recueil d\'exercices. Un livre broché, 40 affaires et toutes les solutions, imprimé et livré par Amazon.', 'Pour'),
-          ('L\'amateur d\'enquêtes', 'Si vous connaissez la marche des pièces, vous résolvez la première affaire ce soir. Les témoins font le reste.', 'Pour')]
-FAQ_FR = [('Faut-il bien jouer aux échecs ?', 'Il suffit de connaître la marche des pièces. Les affaires 01 à 08 sont des mats en un. Les dernières visent les joueurs autour de 1800 Elo et plus : le livre dure.'),
-          ('Faut-il un échiquier ?', 'Non. Chaque affaire a son diagramme imprimé et un QR code qui ouvre la position sur votre téléphone, prête à jouer, sans moteur pour gâcher le plaisir. Un vrai échiquier, c\'est encore mieux.'),
-          ('Le livre est-il en français ?', 'Oui, entièrement, avec la notation française (R, D, T, F, C). Les pages plateau des QR codes sont en français aussi.'),
-          ('Faut-il lire les livres dans l\'ordre ?', 'Non. Chaque livre se lit seul et ajoute sa propre règle d\'échecs au crime. L\'Inde reprend les règles classiques.'),
-          ('Et si je bloque ?', 'Toutes les solutions sont à la fin, avec le raisonnement : qui pouvait mater, quel témoin l\'innocente, et qui mentait.'),
-          ('C\'est une bonne idée de cadeau ?', 'C\'est fait pour : un cadeau d\'échecs avec une histoire, un palais et quarante meurtres. Il est livré par Amazon comme n\'importe quel livre.')]
+                           slug, f['cover'], f['bg'], f['acc'], '#fff', body, [v[0] for v in vs[1:]], alternates=[('en', slug), ('fr', '/fr/go/murder-mate/')], preload=' '))
 
 
 def mate_fr_page(key):
     b = MATE_FR[key]
-    book = 'mate-fr-' + key
-    slug = '/fr/go/murder-mate-%s/' % key
-    variants = [('d', 'Le Cluedo', 'des échecs.', '%s : 40 affaires, du mat en un à 1800 Elo. Si vous connaissez la marche des pièces, vous résolvez la première ce soir.' % E(b['setting'])),
-                ('cadeau', 'Le cadeau pour le joueur d\'échecs', 'qui a déjà tous les livres.', '40 affaires criminelles qui se résolvent aux échecs, du mat en un à 1800 Elo. Pas besoin d\'échiquier : chaque affaire s\'ouvre sur le téléphone grâce à un QR code. Livre broché, imprimé et livré par Amazon.'),
-                ('enquete', 'Le roi est mort.', 'Trouvez qui l\'a tué.', 'Si vous connaissez la marche des pièces, vous résolvez la première affaire ce soir. Ensuite les témoins se mettent à mentir, et ça se corse.'),
-                ('chess', 'Ce n\'est pas une gaffe.', 'C\'est un meurtre.', 'Quarante affaires bâties sur de vraies positions d\'échecs. Plusieurs suspects peuvent mater, les témoignages désignent le seul coupable.')]
-    others = [k for k in MATE_FR if k != key]
-    series = ''.join('<a class="vol" href="/fr/go/murder-mate-%s/"><img src="%s" width="422" height="572" alt="Couverture de Murder Mate : %s" loading="lazy" style="border:0;box-shadow:none"><b>%s</b><span>%s</span><em>%s</em></a>' % (k, MATE_FR[k]['cover'], MATE_FR[k]['name'], MATE_FR[k]['name'], MATE_FR[k]['setting'], E(MATE_FR[k]['rule'])) for k in others)
-    tw = b['twist']
-    body = top('', b['asin'], book, 'fr')
-    body += hero('Murder Mate · %s · %s' % (b['name'], b['setting']), variants,
-                 ['40 affaires', 'Mat en 1 à 3', '4 niveaux', 'Solutions complètes', 'En français'],
-                 b['asin'], book, 'matefr', b['cover'], 'Couverture de Murder Mate : %s' % b['name'], '40 meurtres à résoudre',
-                 'Livre broché · imprimé et livré par Amazon', 'fr', bare=True, what=WHAT_FR)
-    body += video_block('mate', 'fr', 'Vidéo tournée avec l\'édition anglaise : l\'édition française a la même mise en page, entièrement en français.')
-    body += section(head2('Comment ça marche', 'L\'échiquier est la scène de crime. Le roi noir est la victime.', 'Chaque affaire est une vraie position d\'échecs, et chaque case appartient à une pièce du palais. Les pièces blanches sont les suspects, et tous avaient une raison.') + cards(MATE_STEPS_FR, 'grid4', numbered=True), white=True)
-    body += section(head2('Dans le livre', 'Deux pages, une affaire.', 'Le crime et l\'échiquier à gauche, les suspects, les témoins et votre verdict à droite.') + '<div class="fig"><img src="%s" width="970" height="600" alt="Une affaire de Murder Mate expliquée en sept points" loading="lazy"></div>' % b['anatomy'])
-    body += section(head2('L\'histoire', b['setting'], E(b['blurb'])))
-    body += section(head2(tw[0], tw[1]) + cards(tw[2], 'grid3', numbered=True), white=True)
-    body += section(head2('Quatre niveaux, un seul livre', 'Commencez par votre premier mat. Finissez à 1800.', 'Il suffit de connaître la marche des pièces.') + levels(b['levels'], 'fr'))
-    body += section(head2('Pour qui', 'Fait pour trois sortes de gens.') + cards(WHO_FR, 'grid3'), white=True)
-    body += section(head2('Questions', 'Avant de commander.') + faq(FAQ_FR))
-    body += section(head2('L\'autre livre en français', 'Un pays d\'échecs par livre. Une règle d\'échecs par crime.', 'Chaque livre se lit seul.') + '<div class="series">%s</div>' % series, white=True)
-    body += '<section class="s final"><div class="wrap"><h2 class="d" style="font-size:clamp(34px,6vw,60px)">%s %s</h2><p class="lead" style="margin:14px auto 26px">40 affaires · solutions complètes · livre broché</p><div class="buy">%s<span class="price" data-price="matefr"></span></div></div></section>' % (E(b['hook'][0]), E(b['hook'][1]), buy_btn(b['asin'], book, 'final', 'fr', ink=True))
-    body += footer('fr') + bar(b['cover'], 'Murder Mate : ' + b['name'], 'Livre broché · <span data-price="matefr"></span>', b['asin'], book, 'fr')
-    en = '/go/murder-mate-%s/' % b['en']
+    book, slug = 'mate-fr-' + key, '/fr/go/murder-mate-%s/' % key
+    al = T_MM['fr']['of'] + 'Murder Mate : ' + b['name']
+    g = ('cadeau', 'Murder Mate : Inde, tout juste déballé') if key == 'inde' else (key, al)
+    vs = [('d', 'Le Cluedo', 'des échecs.', '%s : 40 affaires, du mat en un à 1800 Elo. Si vous connaissez la marche des pièces, vous résolvez la première ce soir.' % b['setting'], key, al),
+          ('enquete', 'Le roi est mort.', 'Qui l’a tué ?', 'Si vous connaissez la marche des pièces, vous résolvez la première affaire ce soir. Ensuite les témoins se mettent à mentir, et ça se corse.', key, al),
+          ('cadeau', 'Le cadeau pour le joueur', 'qui a déjà tous les livres.', '40 affaires criminelles qui se résolvent aux échecs, du mat en un à 1800 Elo. Pas besoin d’échiquier : chaque affaire s’ouvre sur le téléphone.') + g,
+          ('chess', 'Ce n’est pas une gaffe.', 'C’est un meurtre.', 'Quarante affaires bâties sur de vraies positions d’échecs, du mat en un à 1800 Elo.', key, al)]
+    body = top('', b['asin'], book, 'fr') + mm_hero('fr', vs, b['asin'], book, 'matefr')
+    body += mm_case('fr', b['asin'], book) + video_block('mate', 'fr', VNOTE_FR) + mm_inside('fr', b['anatomy'], b['asin'], book)
+    body += mm_levels('fr', b['levels']) + mm_twist(b, b['setting']) + mm_faq('fr', FAQ_FR)
+    body += section(head2('En français', 'Un pays par livre. Une règle d’échecs par crime.', 'Chaque livre se lit seul.') + mm_books('fr', MATE_FR), white=True)
+    body += mm_final('fr', ' '.join(b['hook']), '40 affaires, toutes les solutions, livre broché.', b['asin'], book, 'matefr')
+    body += footer('fr') + bar(b['flat'], 'Murder Mate : ' + b['name'], '<span data-price="matefr"></span>', b['asin'], book, 'fr')
     return write(slug, doc('fr', 'Murder Mate : %s · Enquêtes criminelles aux échecs · Kob House' % b['name'],
                            'Murder Mate : %s. 40 enquêtes criminelles aux échecs : trouvez le mat, démasquez le coupable. Du mat en un à 1800 Elo. Livre broché en français sur Amazon.fr.' % b['name'],
-                           slug, b['cover'], b['bg'], b['acc'], '#fff', body, ['cadeau', 'enquete', 'chess'], host='amazon.fr', alternates=[('fr', slug), ('en', en)]))
+                           slug, b['cover'], b['bg'], b['acc'], '#fff', body, ['enquete', 'cadeau', 'chess'], host='amazon.fr', alternates=[('fr', slug), ('en', '/go/murder-mate-%s/' % b['en'])], preload=' '))
 
 
 def mate_fr_series():
-    slug = '/fr/go/murder-mate/'
-    first = MATE_FR['inde']
-    variants = [('d', 'Le Cluedo', 'des échecs.', 'Deux livres en français, 80 affaires, du mat en un à 1800 Elo. Chaque livre se lit seul.'),
-                ('cadeau', 'Le cadeau pour le joueur d\'échecs', 'qui a déjà tous les livres.', 'Deux livres, 80 affaires criminelles qui se résolvent aux échecs, du mat en un à 1800 Elo. Pas besoin d\'échiquier : chaque affaire s\'ouvre sur le téléphone. Imprimés et livrés par Amazon.'),
-                ('enquete', 'Le Cluedo', 'des échecs.', 'Deux livres en français, 80 affaires. Si vous connaissez la marche des pièces, vous résolvez la première ce soir. Ensuite, ça se corse.')]
-    vols = ''
-    for k, b in MATE_FR.items():
-        vols += '<div class="card" style="padding:14px;background:%s;color:#fff"><a href="/fr/go/murder-mate-%s/"><img src="%s" width="422" height="572" alt="Couverture de Murder Mate : %s" loading="lazy" style="margin:0 auto 10px;max-width:260px"></a><h3>%s</h3><p><b>%s</b><br>%s</p><p style="margin-top:12px"><a class="btn sm" data-asin="%s" data-book="mate-fr-%s" data-place="series" href="https://www.amazon.fr/dp/%s">%s Commander</a></p></div>' % (b['bg'], k, b['cover'], b['name'], b['name'], b['setting'], E(b['rule']), b['asin'], k, b['asin'], CART)
-    body = top('', first['asin'], 'mate-fr-inde', 'fr')
-    body += hero('Murder Mate · enquêtes criminelles aux échecs', variants, ['2 livres en français', '40 affaires chacun', 'Mat en 1 à 3', 'Solutions complètes'],
-                 first['asin'], 'mate-fr-inde', 'matefr', first['cover'], 'Couverture de Murder Mate : Inde', 'Commencez par l\'Inde : les règles classiques.',
-                 'Livres brochés · imprimés et livrés par Amazon', 'fr', bare=True, what=WHAT_FR)
-    body += video_block('mate', 'fr', 'Vidéo tournée avec l\'édition anglaise : l\'édition française a la même mise en page, entièrement en français.')
-    body += section(head2('Comment ça marche', 'L\'échiquier est la scène de crime. Le roi noir est la victime.') + cards(MATE_STEPS_FR, 'grid4', numbered=True), white=True)
-    body += section(head2('Les deux livres', 'Choisissez votre pays.', 'L\'Inde reprend les règles classiques. En Ouzbékistan, un pion imposteur se cache parmi les gardes.') + '<div class="grid3" style="grid-template-columns:repeat(2,1fr)">%s</div>' % vols)
-    body += section(head2('Dans le livre', 'Deux pages, une affaire.') + '<div class="fig"><img src="%s" width="970" height="600" alt="Une affaire de Murder Mate expliquée en sept points" loading="lazy"></div>' % first['anatomy'], white=True)
-    body += section(head2('Pour qui', 'Fait pour trois sortes de gens.') + cards(WHO_FR, 'grid3'))
-    body += section(head2('Questions', 'Avant de commander.') + faq([('Par quel livre commencer ?', 'Par celui que vous voulez : chaque livre se lit seul. L\'Inde reprend les règles classiques, l\'Ouzbékistan ajoute la promotion.')] + FAQ_FR[:5]), white=True)
-    body += '<section class="s final"><div class="wrap"><h2 class="d" style="font-size:clamp(34px,6vw,60px)">Le roi est mort. Quelle pièce a tué ?</h2><p class="lead" style="margin:14px auto 26px">Commencez par l\'Inde, puis passez à l\'Ouzbékistan.</p><div class="buy">%s<span class="price" data-price="matefr"></span></div></div></section>' % buy_btn(first['asin'], 'mate-fr-inde', 'final', 'fr', ink=True)
-    body += footer('fr') + bar(first['cover'], 'Murder Mate : Inde', 'Livre broché · <span data-price="matefr"></span>', first['asin'], 'mate-fr-inde', 'fr')
+    slug, f = '/fr/go/murder-mate/', MATE_FR['inde']
+    al = 'Les deux Murder Mate en français dans un salon parisien, le roi noir renversé sur l’échiquier'
+    s0 = 'Deux livres en français, 80 affaires, du mat en un à 1800 Elo. Chaque livre se lit seul.'
+    vs = [('d', 'Le Cluedo', 'des échecs.', s0, 'frduo', al),
+          ('enquete', 'Le roi est mort.', 'Qui l’a tué ?', 'Deux livres en français, 80 affaires. Si vous connaissez la marche des pièces, vous résolvez la première ce soir. Ensuite, ça se corse.', 'frduo', al),
+          ('cadeau', 'Le cadeau pour le joueur', 'qui a déjà tous les livres.', 'Du mat en un à 1800 Elo. Pas besoin d’échiquier : chaque affaire s’ouvre sur le téléphone.', 'cadeau', 'Murder Mate : Inde, tout juste déballé'),
+          ('echec', 'Échec', 'et meurtre.', s0, 'frduo', al),
+          ('dame', 'La dame a un alibi.', 'Le cavalier, non.', s0, 'frduo', al),
+          ('defi', '40 meurtres.', 'À vous de jouer.', '40 affaires par livre, du mat en un à 1800 Elo.', 'frduo', al),
+          ('soir', 'Ce soir, pas de série.', 'Une enquête.', 'Si vous connaissez la marche des pièces, vous résolvez la première affaire ce soir.', 'frduo', al)]
+    body = top('', f['asin'], 'mate-fr-inde', 'fr') + mm_hero('fr', vs, f['asin'], 'mate-fr-inde', 'matefr')
+    body += mm_case('fr', f['asin'], 'mate-fr-inde') + video_block('mate', 'fr', VNOTE_FR)
+    body += section(head2('Les deux livres', 'Choisissez votre pays.', 'Pour commencer : l’Inde, avec les règles classiques. En Ouzbékistan, un pion imposteur se cache parmi les gardes.') + mm_books('fr', MATE_FR))
+    body += mm_inside('fr', f['anatomy'], f['asin'], 'mate-fr-inde') + mm_faq('fr', FAQ_FR)
+    body += mm_final('fr', T_MM['fr']['fin'], 'Commencez par l’Inde, puis passez à l’Ouzbékistan.', f['asin'], 'mate-fr-inde', 'matefr')
+    body += footer('fr') + bar(f['flat'], 'Murder Mate : Inde', '<span data-price="matefr"></span>', f['asin'], 'mate-fr-inde', 'fr')
     return write(slug, doc('fr', 'Murder Mate · Enquêtes criminelles aux échecs · Kob House',
                            'Murder Mate : enquêtes criminelles aux échecs, en français. Inde et Ouzbékistan, 40 affaires chacun, du mat en un à 1800 Elo. Livres brochés sur Amazon.fr.',
-                           slug, first['cover'], first['bg'], first['acc'], '#fff', body, ['cadeau', 'enquete'], host='amazon.fr', alternates=[('fr', slug), ('en', '/go/murder-mate/')]))
+                           slug, f['cover'], f['bg'], f['acc'], '#fff', body, [v[0] for v in vs[1:]], host='amazon.fr', alternates=[('fr', slug), ('en', '/go/murder-mate/')], preload=' '))
+
 
 # ------------------------------------------------------------------ Murder Map EN
 MAP_STEPS = [('Read the statement', 'Every witness gives you one fact. None of them lies. Each fact rules out part of the city.'),
