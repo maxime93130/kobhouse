@@ -17,8 +17,13 @@ T = D['tomes']
 T1 = T[0]
 OUT = [t for t in T if t.get('status') == 'out' and t.get('asin')]
 PRICES = {'atlas': {**D['prices'], 'amazon.fr': '22,99 €'}}
-# {"amazon.co.uk": {"atlas-07-en": "maas=...&ref_=aa_maas&tag=maas"}} : filled in when the Attribution tags exist
-ATTR = {}
+# {marketplace: {utm_content: tag}}. FR tags: Attribution campaign "KH Meta FR Opening Atlas 05-18/01" (585143974340468871)
+ATTR = {'amazon.fr': {
+    'atlas-26-fr': 'maas=maas_adg_12EB5758A1EEB1AAAC1F181A8097E18E_afap_abs&ref_=aa_maas&tag=maas',
+    'atlas-28-fr': 'maas=maas_adg_6C66AF82CE6312670830C79171D39B4E_afap_abs&ref_=aa_maas&tag=maas',
+    'atlas-29-fr': 'maas=maas_adg_5DA71F7FB767AC022C07AF78AED36BC8_afap_abs&ref_=aa_maas&tag=maas',
+    'atlas-33-fr': 'maas=maas_adg_C861B35694BD90B982CF402FC0B04469_afap_abs&ref_=aa_maas&tag=maas',
+}}
 A = '/assets/atlas/'
 SIZE = {'ad-lemons': (1300, 680), 'ad-socks': (1300, 844), 'ad-newyear': (1300, 923), 'ad-roses': (1300, 1016), 'ad-app': (1300, 737), 'ad-bed': (1300, 808), 'ad-linen': (1180, 1009),
         't01-shelf': (1080, 1350), 'l-travertin': (1080, 1350), 't01-hero': (1080, 1350), 't01-board': (1080, 1350), 'l-hands': (1080, 1350), 'l-terrace': (1080, 1350), 'l-two': (1080, 1350),

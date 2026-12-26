@@ -231,7 +231,7 @@ var host=FIXED||HOSTS[(Q.get("m")||"").toLowerCase()]||langHost();
 var PRICES={"atlas": {"amazon.com": "$24.99", "amazon.co.uk": "£19.99", "amazon.de": "€22.99", "amazon.fr": "22,99 €", "amazon.es": "€22.99", "amazon.it": "€22.99", "amazon.nl": "€22.99"}};
 var label=host.replace("amazon","Amazon");
 /* Amazon Attribution : tags appliqués seulement au trafic venu de la pub Meta (utm_source=meta, gardé pour la session) */
-var ATTR={};
+var ATTR={"amazon.fr": {"atlas-26-fr": "maas=maas_adg_12EB5758A1EEB1AAAC1F181A8097E18E_afap_abs&ref_=aa_maas&tag=maas", "atlas-28-fr": "maas=maas_adg_6C66AF82CE6312670830C79171D39B4E_afap_abs&ref_=aa_maas&tag=maas", "atlas-29-fr": "maas=maas_adg_5DA71F7FB767AC022C07AF78AED36BC8_afap_abs&ref_=aa_maas&tag=maas", "atlas-33-fr": "maas=maas_adg_C861B35694BD90B982CF402FC0B04469_afap_abs&ref_=aa_maas&tag=maas"}};
 var ad=(Q.get("utm_content")||"").toLowerCase();
 try{if(ad)sessionStorage.setItem("kh_ad",ad);else ad=sessionStorage.getItem("kh_ad")||"";}catch(e){}
 function attrQ(){var t=(ATTR[host]||{})[ad];return t?"?"+t:"";}
