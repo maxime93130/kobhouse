@@ -412,9 +412,9 @@ def gift_body(L):
       + faq('Before you give it', [('I don’t play chess. Can I still choose it?', 'Yes. If they play, they will meet this opening sooner or later. And if they already play it, they get the story, the famous games and a beautiful object.'),
              ('Is it too easy or too hard?', 'It is written for players who know how the pieces move and want to understand one opening. A strong club player will know most of the moves, less so the stories.'),
              ('Are the pages in colour?', 'No. The inside is black and white on cream paper, with vintage engravings and diagrams. Only the cover is in colour.'),
-             ('Is it part of a series?', 'Yes. Twelve openings are planned, one per book, each with its own colour. N° 01 is out now, the next volumes are coming.'),
+             ('Is it part of a series?', 'Yes. Twelve openings are planned, one per book, each with its own colour. N° 01, 02 and 03 are out now, the next volumes are coming.'),
              ('Where does it ship from?', 'Amazon prints and ships it. The delivery date and the return conditions are on the Amazon page.')])
-          + collection(L, 'Twelve books in all. This is the first.', 'An opening is how a game of chess begins, and each book tells the story of one. N° 01 is out now, the others are coming. Not sure which one they play? The Sicilian is a safe choice: every player meets it sooner or later.', 'For the player who would rather hit back than wait.')
+          + collection(L, 'Twelve books in all. This is the first.', 'An opening is how a game of chess begins, and each book tells the story of one. N° 01, 02 and 03 are out now, the others are coming. Not sure which one they play? The Sicilian is a safe choice: every player meets it sooner or later.', 'For the player who would rather hit back than wait.')
       + final(L, 'Skip the mug.', 'Give them their opening.', X[L]['note']))
     return (heroes(L, 'gift') + fit([('Pour qui connaît les règles', 'Il suffit de savoir déplacer les pièces.'), ('Pour qui veut un vrai plan', 'Une ouverture, un système simple, une idée par page.'), ('Pour qui aime les beaux livres', 'Des gravures anciennes, des histoires vraies et une couverture à laisser sortie.')])
       + '<section class="s dark"><div class="wrap"><div class="insd"><div class="pi">%s</div><div><h2>Et une fois ouvert ?</h2><p class="lead">Une idée par page, de grands diagrammes, et des histoires qui se lisent sans échiquier. Le texte est en anglais.</p>%s</div></div>%s</div></section>' % (pic('n-lemon', ALTS[L]['n-lemon']), ul('in2', [('L’histoire', 'Un prêtre sicilien, un livre imprimé en 1617, et la raison du citron sur la couverture.'), ('Les coups', 'Un seul système simple, un coup par page.'), ('Quatre pièges', 'À tendre, et à ne plus subir.'), ('Deux parties légendaires', 'Londres 1834 et Moscou 1985, racontées coup par coup.')]), pages(L, 'gift'))
@@ -427,9 +427,9 @@ def gift_body(L):
          ('Le livre est-il en français ?', 'Non, il est en anglais. Le texte est court et simple, avec de grands diagrammes pour suivre les coups. Les pièces sont notées à l’anglaise : K pour le roi, Q pour la dame, R pour la tour, B pour le fou, N pour le cavalier.'),
          ('Trop facile ou trop difficile ?', 'Il est écrit pour ceux qui savent déplacer les pièces et veulent comprendre une ouverture. Un bon joueur de club connaîtra la plupart des coups, moins les histoires.'),
          ('Les pages sont-elles en couleur ?', 'Non. L’intérieur est en noir et blanc sur papier crème, avec des gravures anciennes et des diagrammes. Seule la couverture est en couleur.'),
-         ('Est-ce une collection ?', 'Oui. Douze ouvertures sont prévues, une par livre, chacune avec sa couleur. Le N° 01 est disponible, les volumes suivants sont à paraître.'),
+         ('Est-ce une collection ?', 'Oui. Douze ouvertures sont prévues, une par livre, chacune avec sa couleur. Les N° 01, 02 et 03 sont disponibles, les volumes suivants sont à paraître.'),
          ('Qui l’expédie, et quand ?', 'Amazon l’imprime à la commande et l’expédie. La date de livraison et les conditions de retour sont indiquées sur la page Amazon.')])
-      + collection(L, 'Douze livres en tout. Voici le premier.', 'Une ouverture, ce sont les premiers coups d’une partie, et chaque livre en raconte une. Le N° 01 est disponible, les autres sont à paraître. Vous ne savez pas laquelle offrir ? La Sicilienne est un bon choix : tous les joueurs la croisent tôt ou tard.', 'Pour les joueurs qui rendent les coups.')
+      + collection(L, 'Douze livres en tout. Voici le premier.', 'Une ouverture, ce sont les premiers coups d’une partie, et chaque livre en raconte une. Les N° 01, 02 et 03 sont disponibles, les autres sont à paraître. Vous ne savez pas laquelle offrir ? La Sicilienne est un bon choix : tous les joueurs la croisent tôt ou tard.', 'Pour les joueurs qui rendent les coups.')
       + final(L, 'Le mug, c’est déjà fait.', 'Offrez-lui son ouverture.', X[L]['note']))
 
 
@@ -457,7 +457,7 @@ def play_body(L):
              ('Isn’t the Sicilian full of theory?', 'It can be. That is why the book sticks to one setup and explains the ideas, so you know what to do when the moves run out.'),
              ('Does it cover both sides?', 'It is written from the side that answers 1.e4, so for your games with the black pieces.'),
              ('Are the pages in colour?', 'No. Black and white on cream paper, with large diagrams and vintage engravings. Only the cover is in colour.')])
-          + collection(L, 'Twelve books in all. This is the first.', 'Learn them one at a time. N° 01 is out now, the next volumes are coming, and each one teaches a single opening.', 'One answer to 1.e4, one plan, and the story behind it.')
+          + collection(L, 'Twelve books in all. This is the first.', 'Learn them one at a time. N° 01, 02 and 03 are out now, the next volumes are coming, and each one teaches a single opening.', 'One answer to 1.e4, one plan, and the story behind it.')
       + final(L, 'Learn one.', 'Make it yours.', X[L]['note']))
     return (heroes(L, 'play')
       + '<section class="s dark"><div class="wrap"><h2>Aux Noirs de jouer. Trouvez le coup.</h2><p class="lead">Les premiers coups occupent douze pages, un coup par page. Viennent ensuite quatre variantes et quatre pièges, comme celui-ci. Cherchez le coup avant d’ouvrir la réponse. Le texte est en anglais.</p>%s%s</div></section>' % (puzzle(L), ul('in2', [('Les autres coups des Blancs', 'Quatre chapitres : le fou en c4, la famille c3, les lignes fermées et le fou en b5.'), ('Quatre pièges', 'À tendre, et à ne plus subir.'), ('Deux parties légendaires', 'Londres 1834 et Moscou 1985 : deux Siciliennes gagnées par les Noirs, dans d’autres variantes que la vôtre.'), ('Play It Tonight', 'Tout le système en quelques pages, à garder près de l’échiquier.')]))
@@ -473,7 +473,7 @@ def play_body(L):
          ('Faut-il déjà jouer la Sicilienne ?', 'Non. Le livre commence au premier coup.'),
          ('La Sicilienne, ce n’est pas trop de théorie ?', 'Ça peut l’être. C’est pour cela que le livre s’en tient à une seule mise en place et explique les idées : vous savez quoi faire quand les coups appris s’arrêtent.'),
          ('Les pages sont-elles en couleur ?', 'Non. Noir et blanc sur papier crème, avec de grands diagrammes et des gravures anciennes. Seule la couverture est en couleur.')])
-      + collection(L, 'Douze livres en tout. Voici le premier.', 'Apprenez-les une par une. Le N° 01 est disponible, les suivants sont à paraître, et chaque livre enseigne une seule ouverture.', 'Une réponse à 1.e4, un plan, et l’histoire qui va avec.')
+      + collection(L, 'Douze livres en tout. Voici le premier.', 'Apprenez-les une par une. Les N° 01, 02 et 03 sont disponibles, les suivants sont à paraître, et chaque livre enseigne une seule ouverture.', 'Une réponse à 1.e4, un plan, et l’histoire qui va avec.')
       + final(L, 'Apprenez-en une.', 'Faites-la vôtre.', X[L]['note']))
 
 

@@ -1,6 +1,6 @@
 # The Opening Atlas: collection page /opening-atlas/ and one page per published volume.
 # Executed by build_site.py (needs LOGO, HUB_NAV, H, D, json, os). Data: data/atlas.json.
-# Design "piste A, Atlas pure" validated by Maxime on 18/12/2026: cream paper, ink, flat volume colours,
+# Design "piste A, Atlas pure" approved on 18/12/2026: cream paper, ink, flat volume colours,
 # Atlas Display + DM Sans + DM Mono; site header and footer stay Kob House.
 import html as _html
 ATLAS = json.load(open(D + '/atlas.json'))
@@ -178,7 +178,9 @@ details p{margin:10px 0 0;max-width:38em}
 .excerpt h2{font-size:34px;margin:10px 0 18px}
 .excerpt p{font-size:18px}
 .excerpt h2 + p::first-letter{font-family:'Atlas Display',sans-serif;float:left;font-size:64px;line-height:.85;padding:6px 8px 0 0;color:var(--oc)}
+@media(min-width:901px){.mnav{display:none}}
 @media(max-width:900px){
+  .mnav{display:flex;gap:4px;justify-content:space-between;flex-wrap:wrap;padding:0 0 12px;margin-top:-6px}.mnav a{font-family:'Space Mono',monospace;font-weight:700;font-size:12px;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;color:#000;padding:6px 0}
   nav ul{display:none}
   main section{padding:64px 0}
   .hero{padding:36px 0 48px}
@@ -272,13 +274,13 @@ def atlas_shell(title, desc, url, og, body, jsonld, js=''):
 </head>
 <body>
 %(sprite)s
-<header><div class="wrap"><nav>%(logo)s<ul>%(nav)s</ul></nav></div></header>
+<header><div class="wrap"><nav>%(logo)s<ul>%(nav)s</ul></nav>%(mnav)s</div></header>
 <main>%(body)s</main>
 <footer><div class="wrap"><div>© 2026 Kob House · The Opening Atlas</div><div><a href="/legal.html">Legal notice</a> · <a href="mailto:contact@kobhouse.com">contact@kobhouse.com</a></div></div></footer>
 <script>%(js)s</script>
 </body>
 </html>
-''' % dict(t=_E(title), d=_E(desc), og=og, u=url, css=ATLAS_CSS, ld=ld, logo=LOGO, nav=nav, body=body, js=ATLAS_JS + js, sprite=ICON_SPRITE)
+''' % dict(t=_E(title), d=_E(desc), og=og, u=url, css=ATLAS_CSS, ld=ld, logo=LOGO, nav=nav, mnav=MNAV, body=body, js=ATLAS_JS + js, sprite=ICON_SPRITE)
 
 def _chip(t):
     return '<span class="chip out">Out now</span>' if t['status'] == 'out' else '<span class="chip">Coming soon</span>'
@@ -581,7 +583,7 @@ def atlas_collection():
 <section id="out" class="ink"><div class="wrap">
   <p class="sec-k">%(ic_lemon)s Out now and next</p>
   <h2>On the shelf now</h2>
-  <p class="lead">Start with the Sicilian, the answer the best players choose against 1.e4. Three more follow: the Italian Game and the Spanish for when you have the white pieces after 1.e4, and the Queen's Gambit for 1.d4.</p>
+  <p class="lead">Start with the Sicilian, the answer the best players choose against 1.e4. With the white pieces, take the Italian Game after 1.e4 or the Queen's Gambit after 1.d4. The Spanish Game comes next.</p>
   <div class="feat">%(feat)s</div>
 </div></section>
 <section class="statement"><div class="wrap">
@@ -676,7 +678,7 @@ def atlas_collection():
               {'@type': 'ListItem', 'position': 1, 'name': 'Kob House', 'item': 'https://kobhouse.com/'},
               {'@type': 'ListItem', 'position': 2, 'name': 'The Opening Atlas', 'item': 'https://kobhouse.com/opening-atlas/'}]}]
     return atlas_shell('The Opening Atlas · Illustrated hardcover chess opening books · Kob House',
-                       'One opening, one book. Small illustrated hardcovers on the great chess openings: the story, one system to play tonight, the traps and the legendary games. N° 01 Sicilian Defence out now.',
+                       "Illustrated hardcovers on the great chess openings. One opening, one book. Sicilian Defence, Italian Game and Queen's Gambit out now.",
                        '/opening-atlas/', '/assets/atlas/og-opening-atlas.png', body, ld, SHELF_JS)
 
 def atlas_volume(t):
@@ -762,12 +764,12 @@ for _t in PAGES:
 ATLAS_URLS = ['https://kobhouse.com/opening-atlas/'] + ['https://kobhouse.com' + _t['url'] for _t in PAGES]
 
 # hub: card in the hero and a band before "about"
-ATLAS_HUB_CARD = '<a class="coll atlascard" href="/opening-atlas/"><span class="atl-new">New</span><span class="mono">12 volumes · N° 01 out now</span><b>The Opening Atlas</b><span>One opening, one book. Illustrated hardcovers on the great chess openings.</span><span class="atl-sw">%s</span></a>' % ''.join('<i style="background:%s"></i>' % _t['bg'] for _t in AT)
+ATLAS_HUB_CARD = '<a class="coll atlascard" href="/opening-atlas/"><span class="atl-new">New</span><span class="mono">12 volumes · N° 01, 02 and 03 out now</span><b>The Opening Atlas</b><span>One opening, one book. Illustrated hardcovers on the great chess openings.</span><span class="atl-sw">%s</span></a>' % ''.join('<i style="background:%s"></i>' % _t['bg'] for _t in AT)
 _O1 = OUT[0]
 ATLAS_HUB_BAND = """%(sprite)s<section id="opening-atlas" class="atlhome" aria-labelledby="atlh-t"><div class="wrap">
   <div class="atlh-top">
     <div class="atlh-txt">
-      <p class="atlh-k"><span class="atlh-new">New collection</span> 12 volumes · N° 01 out now</p>
+      <p class="atlh-k"><span class="atlh-new">New collection</span> 12 volumes · N° 01, 02 and 03 out now</p>
       <h2 id="atlh-t">The Opening Atlas</h2>
       <p class="atlh-prom">One opening, one book.</p>
       <p class="atlh-lead">Chess books made to be displayed. Each volume is one opening, with its own colours, its own symbol and its own story, and one system you can play tonight. The opening you play says who you are: put it on the shelf.</p>
@@ -782,7 +784,7 @@ ATLAS_HUB_BAND = """%(sprite)s<section id="opening-atlas" class="atlhome" aria-l
       </div>
       <p class="atlh-more"><a href="/opening-atlas/#you">Which opening are you?</a> · <a href="/opening-atlas/">See the 12 volumes</a></p>
     </div>
-    <a class="atlh-hero" href="%(url)s"><img src="/assets/atlas/l-shelf.webp" width="1080" height="1350" alt="The Opening Atlas N° 01 Sicilian Defence and N° 02 Italian Game standing on a walnut shelf next to a chess pawn" loading="lazy"><span class="atlh-stk">N° 01<br>Out now</span></a>
+    <a class="atlh-hero" href="%(url)s"><img src="/assets/atlas/l-shelf.webp" width="1080" height="1350" alt="The Opening Atlas N° 01 Sicilian Defence and N° 02 Italian Game standing on a walnut shelf next to a chess pawn" loading="lazy"><span class="atlh-stk">3 volumes<br>Out now</span></a>
   </div>
   <div class="atlh-tiles">
     <a href="/opening-atlas/"><img src="/assets/atlas/l-pedestal-sm.webp" width="540" height="675" alt="A stack of Opening Atlas volumes, spines out, on a white plinth with a white king on top" loading="lazy"><span>Stack them. Crown them.</span></a>

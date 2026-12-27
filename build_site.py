@@ -14,7 +14,7 @@ PIN = '<svg class="pin" viewBox="0 0 48 60" style="left:%.1f%%;top:%.1f%%;width:
 # ------------------------------------------------------------------ books
 BOOKS = [
  dict(key='paris', slug='paris', city='Paris', bg='#1F6BED', acc='#F4FF1E', dark_on_acc=True,
-      asin='B0HKYJG39P', status='out', pages=156, addresses='14,400', statements='48',
+      asin='B0HKYJG39P', isbn='9798176420111', status='out', pages=156, addresses='14,400', statements='48',
       subtitle='A Deduction Puzzle Book for Adults: 3 Murder Cases, 14,400 Addresses, One Killer to Find',
       unit='arrondissements', unit_n='20', street_n='120', num_word='house numbers',
       hero_tags=['3 cases', 'Real streets', '6 hours of play', 'One solution'],
@@ -32,10 +32,10 @@ BOOKS = [
       cases=[('The Sourdough Martyr', 'A baker with a six-month waiting list, found on a Sunday morning. The bread came out. He did not.', '16 statements'),
              ('The Influencer Who Fell Off the Map', '2.3 million followers, one beige apartment, and a Monday with no post.', '16 statements'),
              ('Last Round at the Wine Bar', 'A founder, a natural wine bar, 140 guests and one missing host.', '16 statements')],
-      pages_list=[('page-title', 'Title page'), ('page-rules', 'How to play'), ('page-case', 'Case opener'), ('page-statements', 'Witness statements')],
+      pages_list=[('page-title', 'Title page'), ('page-rules', 'Case opener'), ('page-case', 'Witness statements'), ('page-statements', 'Street grid')],
       card_blurb='Inspector Marchetti retired to Biarritz and left you her notebook. Twenty arrondissements, one killer.'),
  dict(key='tokyo', slug='tokyo', city='Tokyo', bg='#F26A4B', acc='#D9F2E3', dark_on_acc=True,
-      asin='B0HLXV6W7W', status='out', pages=177, addresses='16,560', statements='47',
+      asin='B0HLXV6W7W', isbn='9798176592276', status='out', pages=177, addresses='16,560', statements='47',
       subtitle='A Deduction Puzzle Book for Adults: 3 Murder Cases, 16,560 Addresses, One Loop Line to Ride',
       unit='wards', unit_n='23', street_n='138', num_word='block numbers',
       hero_tags=['3 cases', '23 real wards', 'The Yamanote twist', 'One solution'],
@@ -57,7 +57,7 @@ BOOKS = [
       pages_list=[('page-case', 'Case opener'), ('page-map', 'The map'), ('page-twist', 'The loop'), ('page-statements', 'Witness statements')],
       card_blurb='Three case files in an unclaimed umbrella. Twenty-three wards, one loop line, and a station that is not on the map.'),
  dict(key='newyork', slug='new-york', city='New York', bg='#FBBA16', acc='#F7F1E1', dark_on_acc=True,
-      asin='B0HL6TNCSW', status='out', pages=185, addresses='17,280', statements='49',
+      asin='B0HL6TNCSW', isbn='9798177291093', status='out', pages=185, addresses='17,280', statements='49',
       subtitle='A Deduction Puzzle Book for Adults: 3 Murder Cases, 17,280 Manhattan Addresses, One Grid to Walk',
       unit='neighborhoods', unit_n='24', street_n='144', num_word='house numbers',
       hero_tags=['3 cases', '24 real neighborhoods', 'The grid twist', 'One solution'],
@@ -230,6 +230,22 @@ footer{background:#000;color:#fff;padding:40px 0;font-family:'Space Mono',monosp
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
 footer a{color:#fff}
 
+.mnav{display:none}
+@media(max-width:900px){.mnav{display:flex;gap:4px;justify-content:space-between;flex-wrap:wrap;padding:0 0 12px;margin-top:-6px}.mnav a{font-family:'Space Mono',monospace;font-weight:700;font-size:12px;letter-spacing:0;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;color:var(--hd,#000);padding:6px 0}}
+.price{font-family:'Anton',Impact,sans-serif;font-size:28px;line-height:1;align-self:center}
+.price:empty{display:none}
+.buyrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.txtlink{font-weight:700;font-size:16px;text-underline-offset:4px;align-self:center;padding:6px 0}
+.buybar{display:none}
+@media(max-width:900px){.buybar.show{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;color:#000;border-top:4px solid #000;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}.buybar b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:17px;line-height:1.1}.buybar .price{font-family:inherit;font-weight:700;font-size:15px}.buybar .btn{font-size:18px;padding:10px 16px;box-shadow:4px 4px 0 #000;white-space:nowrap}body.hasbar{padding-bottom:82px}}
+.two>*,.mmlevels>*,.rev-card>div{min-width:0}
+#twist{overflow:hidden}
+@media(max-width:420px){.mmlevels{grid-template-columns:1fr!important}.rev-card .btn{font-size:17px;padding:12px 14px}}
+.faq{max-width:820px;margin-top:32px}
+.faq details{background:#fff;color:#000;border:3px solid #000;box-shadow:6px 6px 0 #000;margin-bottom:16px}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;padding:16px 18px}
+.faq p{margin:0;padding:0 18px 18px;font-size:16px}
+
 /* motion: hero entrance, stamp, scroll reveals; all off with prefers-reduced-motion */
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes riseRot{from{opacity:0;transform:translateY(18px) rotate(-2deg)}to{opacity:1;transform:rotate(-2deg)}}
@@ -303,11 +319,52 @@ document.querySelectorAll("[data-amazon]").forEach(function(a){
   a.href=amazonUrl(asin,h==="auto"?null:h,q);
   if(h==="auto"){var s=a.querySelector(".mk"); if(s)s.textContent=market().replace("amazon","Amazon");}
 });
+// Prices: shown only for the stores where we know them.
+var PRICES={mate:{"amazon.com":"$11.99","amazon.co.uk":"£10.99"},map:{"amazon.com":"$13.99","amazon.co.uk":"£11.99"}};
+document.querySelectorAll("[data-price]").forEach(function(e){e.textContent=(PRICES[e.getAttribute("data-price")]||{})[market()]||"";});
+// Mobile buy bar: appears once the main button has scrolled away.
+(function(){
+  var bar=document.querySelector(".buybar"), b=document.querySelector(".hero .btn[data-amazon]");
+  if(!bar||!b)return;
+  function upd(){var on=b.getBoundingClientRect().bottom<0;bar.classList.toggle("show",on);document.body.classList.toggle("hasbar",on);}
+  addEventListener("scroll",upd,{passive:true}); upd();
+})();
 '''
+
+BOOK_ORG = {'@type': 'Organization', 'name': 'Kob House', 'url': 'https://kobhouse.com/'}
+def ld_script(o): return '<script type="application/ld+json">%s</script>' % json.dumps(o, ensure_ascii=False)
+def book_ld(name, series, url, image, isbn, asin, usd, gbp, desc, pages=None):
+    o = {'@context': 'https://schema.org', '@type': 'Book', 'name': name, 'url': 'https://kobhouse.com' + url, 'image': 'https://kobhouse.com' + image,
+         'isbn': isbn, 'bookFormat': 'https://schema.org/Paperback', 'inLanguage': 'en', 'author': BOOK_ORG, 'publisher': BOOK_ORG, 'description': desc,
+         'isPartOf': {'@type': 'BookSeries', 'name': series},
+         'offers': [{'@type': 'Offer', 'price': p, 'priceCurrency': c, 'availability': 'https://schema.org/InStock', 'url': 'https://www.%s/dp/%s' % (h, asin),
+                     'seller': {'@type': 'Organization', 'name': 'Amazon'}} for c, p, h in (('USD', usd, 'amazon.com'), ('GBP', gbp, 'amazon.co.uk'))]}
+    if pages: o['numberOfPages'] = pages
+    return ld_script(o)
+def faq_html(items, style=''):
+    return """
+<section id="faq" class="paper"%s><div class="wrap">
+  <span class="tag inv eyebrow">Questions</span>
+  <h2 class="display">Before you buy.</h2>
+  <div class="faq">%s</div>
+</div></section>
+""" % (style, ''.join('<details%s><summary>%s</summary><p>%s</p></details>' % (' open' if i == 0 else '', q, a) for i, (q, a) in enumerate(items)))
+def buybar(name, asin, price):
+    return '<div class="buybar"><div><b>%s</b><span class="price" data-price="%s"></span></div><a class="btn light" data-amazon="auto" data-asin="%s" href="#">Buy</a></div>' % (name, price, asin)
+# Murder Mate pages have dark grounds: white header and white text on the tinted sections
+DARK_CSS = '.mnav a,header .logo,header nav ul a{color:#fff}.tint{color:#fff}.tint .mmbuy{color:#000}'
+MNAV = '<div class="mnav"><a href="/#murder-mate">Murder Mate</a><a href="/#murder-map">Murder Map</a><a href="/opening-atlas/">Opening Atlas</a></div>'
+def static_links(h):
+    """Real Amazon addresses in the HTML, so the buttons work before (or without) JavaScript."""
+    def f(m):
+        t = m.group(0); k, host = re.search(r'data-(amazon|review)="([^"]+)"', t).groups(); asin = re.search(r'data-asin="([^"]+)"', t).group(1)
+        host = 'amazon.com' if host == 'auto' else host
+        return re.sub(r'href="#[^"]*"', 'href="https://www.%s/%s%s"' % (host, 'dp/' if k == 'amazon' else 'review/create-review?asin=', asin), t)
+    return re.sub(r'<a [^>]*data-(?:amazon|review)="[^>]*data-asin="[^"]+"[^>]*href="#[^"]*"[^>]*>', f, h)
 
 def page(title, desc, body, bg, acc, url, image, nav_items, extra_js=''):
     nav = ''.join('<li><a href="%s"%s>%s</a></li>' % (h, ' class="on"' if on else '', t) for h, t, on in nav_items)
-    return '''<!doctype html>
+    return static_links('''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -325,13 +382,13 @@ def page(title, desc, body, bg, acc, url, image, nav_items, extra_js=''):
 <style>%s</style>
 </head>
 <body>
-<header><div class="wrap"><nav>%s<ul>%s</ul></nav></div></header>
+<header><div class="wrap"><nav>%s<ul>%s</ul></nav>%s</div></header>
 %s
 <footer><div class="wrap"><div>© 2026 Kob House · Pen-and-paper mysteries with exactly one solution.</div><div><a href="/legal.html">Legal notice</a> · <a href="mailto:contact@kobhouse.com">contact@kobhouse.com</a></div></div></footer>
 <script>%s</script>
 </body>
 </html>
-''' % (title, desc, title, desc, image, url, bg, url, (CSS % (bg, acc, bg, acc)) + MM_CSS, LOGO, nav, body, AMAZON_JS + MOTION_JS + extra_js)
+''' % (title, desc, title, desc, image, url, bg, url, (CSS % (bg, acc, bg, acc)) + MM_CSS + (DARK_CSS if bg in (MM_BG, UZ_BG, FA_BG, US_BG) else ''), LOGO, nav, MNAV, body, AMAZON_JS + MOTION_JS + extra_js))
 
 
 WHY_HTML = '''
@@ -389,10 +446,10 @@ def book_page(b):
     body = '''
 <section class="hero"><div class="wrap">
   <div>
-    <div class="mm"><span class="m1">Murder</span><span class="m2">Map</span></div><br><span class="citytag">%s</span>
+    <h1 style="margin:0;font:inherit"><span class="mm"><span class="m1">Murder</span> <span class="m2">Map</span></span><br><span class="citytag">%s</span></h1>
     <div class="tagbox">%s addresses. Three crime scenes.<br><mark>Cross out the city</mark> until one door is left.</div>
-    <div class="tags">%s</div>
-    %s
+    <div class="buyrow" style="margin-bottom:30px">%s<span class="price" data-price="map"></span></div>
+    <div class="tags" style="margin-bottom:0">%s</div>
   </div>
   <div class="cover"><img src="%scover.png" width="1000" height="1500" alt="Murder Map: %s, paperback cover"><div class="sticker">%s</div></div>
 </div></section>
@@ -445,13 +502,21 @@ def book_page(b):
     <div class="series">%s</div>
   </div>
 </div></section>
-''' % (b['city'], b['addresses'], ''.join('<span class="tag">%s</span>' % t for t in b['hero_tags']), hero_cta(b), A, b['city'], sticker,
+''' % (b['city'], b['addresses'], hero_cta(b), ''.join('<span class="tag">%s</span>' % t for t in b['hero_tags']), A, b['city'], sticker,
        b['addresses'], b['how_lead'], steps, twist_html, WHY_HTML,
        b['real_title'], b['real_lead'], stats, silhouette(b),
        b['cases_title'], b['cases_lead'], cases, b['pages'], pages,
        b['city'], 'Paperback, printed on demand and shipped by Amazon. Pick your store.' if b['status'] == 'out' else 'The paperback is on its way to Amazon. Check back in a few days, or follow Kob House on Instagram.',
        buy_buttons(b), 'Also on Amazon.ca, .com.au, .it, .es, .nl and .co.jp' if b['status'] == 'out' else 'Same format as the other books: 6 × 9 inch paperback, printed on demand.',
        FROG, series)
+    faq = faq_html([
+        ('Do I need to know %s?' % b['city'], 'No. Everything you need is printed on the page: the map, the streets, the numbers and the clues.'),
+        ('Is it hard?', 'Yes, but the rules take two minutes. Allow about two hours per case. Every witness tells the truth, and each case has exactly one solution.'),
+        ('Do I need to play chess?', 'No. Murder Map is pure deduction: a map, a pen and the witness statements.'),
+        ('Do I need to read the series in order?', 'No. Paris, Tokyo and New York each stand alone.'),
+        ('What language is it in?', 'English.')])
+    body = body.replace('<section id="buy"', faq + '<section id="buy"', 1) + buybar('Murder Map: %s' % b['city'], b['asin'], 'map') \
+        + book_ld('Murder Map: %s' % b['city'], 'Murder Map', '/%s/' % b['slug'], A + 'cover.png', b['isbn'], b['asin'], '13.99', '11.99', b['subtitle'], b['pages'])
     return page('Murder Map: %s · Kob House' % b['city'], 'A deduction puzzle book set in the real %s: 3 murder cases, %s addresses, one killer to find. By Kob House.' % (b['city'], b['addresses']),
                 body, b['bg'], b['acc'], '/%s/' % b['slug'], A + 'cover.png', book_nav(b))
 
@@ -481,6 +546,8 @@ def _mmvol(k, n, c, t, w):
     cap = '<b>%s</b><span>%s</span><em>%s</em><span class="when">%s</span>' % (n, c, t, w)
     if k in MM_ASINS:
         cap += '<a class="mmbuy" data-amazon="auto" data-asin="%s" data-q="Murder Mate %s Kob House" href="#">Buy on Amazon &rarr;</a>' % (MM_ASINS[k], n)
+    if k in ('india', 'uzbekistan'):
+        cap += '<a class="mmfr" href="/fr/go/murder-mate-%s/" hreflang="fr">Also in French</a>' % {'india': 'inde', 'uzbekistan': 'ouzbekistan'}[k]
     img = '<img src="/assets/murdermate/covers/%s-sm.png" width="400" height="600" alt="Murder Mate: %s cover" loading="lazy">' % (k, n)
     if k in MM_PAGES:
         img = '<a href="%s">%s</a>' % (MM_PAGES[k], img)
@@ -550,6 +617,8 @@ MM_CSS = """
 @media(max-width:520px){.anat,.rules3{grid-template-columns:1fr}}
 
 .khtitle{font-size:clamp(46px,6.4vw,92px);margin:4px 0 18px;color:#000}
+.three{font-weight:700;font-size:17px;max-width:560px;margin:40px 0 0;scroll-margin-top:20px}
+@media(max-width:560px){.hero .stamp{margin-bottom:18px}.hero{padding:34px 0 60px}}
 .freecase{display:flex;align-items:center;gap:18px;margin-top:30px;flex-wrap:wrap}
 .freecase span{font-weight:700;font-size:15px;max-width:300px}
 .alsocoll{display:inline-flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:34px;background:#1F6BED;color:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:12px 16px;text-decoration:none;font-weight:700;font-size:15px}
@@ -560,20 +629,29 @@ MM_CSS = """
 .collections{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
 .coll{display:flex;flex-direction:column;gap:8px;background:var(--c);color:#fff;border:3px solid #000;box-shadow:8px 8px 0 #000;padding:18px;text-decoration:none;transition:transform .12s}
 .coll:hover{transform:translate(-2px,-2px)}
-.coll .mono{font-size:11px;color:var(--a)}
+.coll .mono{font-size:11px;color:#fff}
 .coll b{font-family:'Anton',Impact,sans-serif;font-size:32px;text-transform:uppercase;line-height:1;font-weight:400}
 .coll>span:not(.mono):not(.tag){font-weight:700;font-size:15px}
 .coll .tag{align-self:flex-start;margin-top:4px;display:inline-flex;align-items:center;gap:8px}
 .coll .tag svg{width:14px;height:14px}
 .colband{background:var(--c);color:#fff;border-top:4px solid #000;border-bottom:4px solid #000;padding:34px 0 30px}
 .colband .wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
-.colband .mono{font-family:'Space Mono',monospace;font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--a);flex-basis:100%;margin-bottom:-12px}
+.colband .mono{font-family:'Space Mono',monospace;font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#fff;flex-basis:100%;margin-bottom:-12px}
 .colband p{margin:0;font-weight:700;font-size:19px;max-width:420px}
 .colband .mm .m1{font-size:44px}
 .colband .mm .m2{font-size:72px;color:var(--a)}
 .mmate{font-family:'Anton',Impact,sans-serif;font-size:72px;line-height:.9;text-transform:uppercase}
 .mmate .l{color:var(--a)}
 @media(max-width:860px){.collections{grid-template-columns:1fr}.colband .mm .m2,.mmate{font-size:56px}}
+
+.mmtop{display:grid;grid-template-columns:320px 1fr!important;grid-template-rows:auto 1fr;column-gap:56px!important;row-gap:18px!important;align-items:start!important}
+.mmtop .mmcov{grid-row:1/3}
+.mmh{margin:0;font-weight:400;text-transform:uppercase;align-self:end}
+.mmname{display:inline-block;background:#fff;color:#000;border:3px solid #000;font-family:'Space Mono',monospace;font-weight:700;font-size:14px;letter-spacing:2px;padding:7px 12px 5px}
+.mmprom{display:block;font-family:'Anton',Impact,sans-serif;font-size:clamp(34px,6.4vw,84px);line-height:1;letter-spacing:.5px;margin-top:16px}
+.mmprom em{font-style:normal;display:block}
+.mmb .lead{margin:0}.mmb .mmcta{margin-top:22px}.mmstory{font-size:17px;max-width:640px;margin:26px 0 18px}
+@media(max-width:860px){.mmtop{grid-template-columns:104px 1fr!important;column-gap:20px!important;grid-template-rows:auto auto}.mmtop .mmcov{grid-row:1}.mmtop .mmcov img{box-shadow:6px 6px 0 #000}.mmh{align-self:center}.mmname{font-size:11px;letter-spacing:.5px;padding:5px 7px 4px}.mmprom{margin-top:10px}.mmb{grid-column:1/3}.mmb .lead{font-size:18px}.hero:has(.mmtop){padding:30px 0 48px}}
 
 .mmhub{display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:center}
 .mmcov img{border:3px solid #000;box-shadow:12px 12px 0 #000;transform:rotate(-2deg)}
@@ -591,7 +669,8 @@ MM_CSS = """
 .mmvol b{font-family:'Anton',Impact,sans-serif;font-size:24px;text-transform:uppercase;line-height:1;font-weight:400}
 .mmvol span{font-family:'Space Mono',monospace;font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase}
 .mmvol em{font-style:normal;font-weight:700;font-size:15px}
-.mmvol .when{color:#CDB8F5}
+.mmvol .when{color:#fff}
+.mmfr{align-self:flex-start;margin-top:8px;font-weight:700;font-size:14px;text-underline-offset:3px;color:inherit}
 .mmvol .mmbuy{align-self:flex-start;margin-top:8px;font-family:'Space Mono',monospace;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;background:#CDB8F5;color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:6px 10px;text-decoration:none}
 .mmvol .mmbuy:hover{transform:translate(-2px,-2px)}
 .mmc{border:3px solid #000;padding:14px 16px;color:#fff;box-shadow:6px 6px 0 #000}
@@ -599,6 +678,35 @@ MM_CSS = """
 .mmc span{font-family:'Space Mono',monospace;font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase}
 @media(max-width:860px){.mmhub{grid-template-columns:1fr;gap:32px}.mmcov{max-width:260px}.mmlevels,.mmseries{grid-template-columns:1fr 1fr}}
 """
+
+MM_FR = {'india': '/fr/go/murder-mate-inde/', 'uzbekistan': '/fr/go/murder-mate-ouzbekistan/'}
+MM_ISBN = {'india': '9798177271101', 'uzbekistan': '9798178813553', 'persia': '9798160647548', 'usa': '9798162306214'}
+def mm_hero(k, name, bg, acc, cover, story, tags, buy, stores):
+    fr = '<div class="mmstores"><a href="%s" hreflang="fr">Also available in French</a></div>' % MM_FR[k] if k in MM_FR else ''
+    return """
+<section class="hero" style="background:%s;color:#fff"><div class="wrap mmtop">
+  <div class="mmcov"><img src="%s" width="1000" height="1500" alt="Murder Mate: %s cover"></div>
+  <h1 class="mmh"><span class="mmname">Murder Mate: %s</span> <span class="mmprom">Find the mate. <em style="color:%s">Name the killer.</em></span></h1>
+  <div class="mmb">
+    <p class="lead" style="color:#fff">40 chess murder mysteries, from mate in one to 1800+. No board needed: every case opens on your phone.</p>
+    <div class="mmcta">%s<span class="price" data-price="mate"></span><a class="txtlink" href="/murder-mate/free-case/">Try a free case first</a></div>
+    %s
+    <div class="mmstores">Paperback on %s</div>
+    <p class="mmstory">%s</p>
+    <div class="tags">%s</div>
+  </div>
+</div></section>
+""" % (bg, cover, name, name, acc, buy, fr, stores, story, ''.join('<span class="tag">%s</span>' % t for t in tags))
+def mm_extra(k, name):
+    fr = ' This book also exists in French.' if k in MM_FR else ' India and Uzbekistan also exist in French.'
+    return faq_html([
+        ('How good at chess do I need to be?', 'You only need to know how the pieces move. Cases 01 to 08 are mate in one. The last ones are built for players around 1800.'),
+        ('Do I need a chessboard?', 'No. A QR code opens every case on your phone. A real board works too.'),
+        ('What if I get stuck?', 'Full solutions, with the reasoning, are at the back of the book.'),
+        ('Do I need to read the series in order?', 'No. Each book stands alone. India is the classic one to start with, and the USA is the hardest.'),
+        ('What language is it in?', 'English.' + fr)]) + buybar('Murder Mate: ' + name, MM_ASINS[k], 'mate') \
+        + book_ld('Murder Mate: ' + name, 'Murder Mate', MM_PAGES[k], '/assets/murdermate/cover.png' if k == 'india' else '/assets/murdermate/covers/%s.png' % k, MM_ISBN[k], MM_ASINS[k], '11.99', '10.99',
+                  'Chess murder mysteries: find the mate, name the killer. 40 cases, from mate in one to 1800+.')
 
 def murder_mate_page():
     levels = [(1, 'Rookie', 'Mate in one. Anyone who knows how the pieces move.', 'Cases 01-08 · 5-10 min'),
@@ -608,17 +716,7 @@ def murder_mate_page():
     lv = ''.join('<div class="mmlevel"><div class="k">%s</div><h3>%s</h3><p>%s</p><span class="mono">%s</span></div>' % ('&#x265A;&#xFE0E;' * n, t, d, m) for n, t, d, m in levels)
     se = MM_SERIES_HTML
     body = """
-<section class="hero" style="background:#0F7B5F;color:#fff"><div class="wrap mmhub">
-  <div class="mmcov"><img src="/assets/murdermate/cover.png" width="1000" height="1500" alt="Murder Mate: India cover"></div>
-  <div>
-    <span class="tag">Out now · Paperback on Amazon</span>
-    <h1 class="display" style="color:#fff;font-size:clamp(48px,8vw,96px);margin:18px 0 10px">Murder Mate: <span style="color:#CDB8F5">India</span></h1>
-    <p class="lead" style="color:#fff">Udaipur, 1932. The monsoon has cut the palace off from the world, the telephone line is down, and guests keep dying at a rate of roughly one per evening. Inspector Rao of the Bombay police was only supposed to stay for the weekend.</p>
-    <div class="tags"><span class="tag">40 cases</span><span class="tag">From your first mate to 1800+</span><span class="tag">Full solutions</span><span class="tag">Any board or app</span></div>
-    <div class="mmcta">@@MMBUY@@<a class="btn ghost" href="/murder-mate/free-case/">Play a free case online</a></div>
-    <div class="mmstores">Also on @@MMSTORES@@</div>
-  </div>
-</div></section>
+@@HERO_india@@
 
 <section id="how" class="paper"><div class="wrap">
   <span class="tag inv eyebrow">How it works</span>
@@ -685,6 +783,7 @@ def murder_mate_page():
 </div></section>
 """ % (MM_STEPS, lv, se)
     nav = [('/', 'Kob House', False), ('#how', 'How it works', False), ('#inside', 'Inside a case', False), ('#levels', 'The levels', False), ('#series', 'The series', False), ('/murder-mate/free-case/', 'Free case', False)]
+    body = body.replace('@@HERO_india@@', mm_hero('india', 'India', '#0F7B5F', '#CDB8F5', '/assets/murdermate/cover.png', 'Udaipur, 1932. The monsoon has cut the palace off from the world, the telephone line is down, and guests keep dying at a rate of roughly one per evening. Inspector Rao of the Bombay police was only supposed to stay for the weekend.', ['40 cases', 'From your first mate to 1800+', 'Full solutions', 'Any board or app'], '@@MMBUY@@', '@@MMSTORES@@'), 1) + mm_extra('india', 'India')
     return page('Murder Mate: India · Chess murder mysteries · Kob House',
                 'Murder Mate: chess murder mysteries. The board is the crime scene, the black king is the victim, every white piece is a suspect. 40 cases, from your first mate to 1800+. Out now on Amazon.',
                 body, MM_BG, MM_ACC, '/murder-mate/', '/assets/murdermate/cover.png', nav)
@@ -692,7 +791,6 @@ def murder_mate_page():
 UZ_BG, UZ_ACC, UZ_SHADE = '#0E6E8C', '#F6C28B', '#0A5068'
 UZ_CSS = """<style>
 .uz .rule,.uz .mmlevel{background:#F6C28B}
-.uz .mmvol .when{color:#F6C28B}
 .uz .mmvol .mmbuy{background:#F6C28B}
 .uzfig{margin:36px 0 0;border:3px solid #000;box-shadow:12px 12px 0 #000;background:#0E6E8C}
 .uzfig img{width:100%;height:auto;display:block}
@@ -720,17 +818,7 @@ def uzbekistan_page():
     rm = ''.join('<span class="tag">%s</span>' % r for r in rooms)
     body = UZ_CSS + """
 <div class="uz">
-<section class="hero" style="background:#0E6E8C;color:#fff"><div class="wrap mmhub">
-  <div class="mmcov"><img src="/assets/murdermate/covers/uzbekistan.png" width="1000" height="1500" alt="Murder Mate: Uzbekistan cover"></div>
-  <div>
-    <span class="tag">Out now · Paperback on Amazon</span>
-    <h1 class="display" style="color:#fff;font-size:clamp(44px,7.4vw,90px);margin:18px 0 10px">Murder Mate: <span style="color:#F6C28B">Uzbekistan</span></h1>
-    <p class="lead" style="color:#fff">Samarkand, 1403. The Emir has ridden to war and left behind a garden palace, a treasury and a mosque still in scaffolding. Muhtasib Karim, inspector of the markets, was asked to keep order until he returns. Then the guards started lying, and one of them was never a guard at all.</p>
-    <div class="tags"><span class="tag">40 cases</span><span class="tag">The impostor pawn</span><span class="tag">From your first mate to 1800+</span><span class="tag">Full solutions</span></div>
-    <div class="mmcta">@@UZBUY@@<a class="btn ghost" href="/murder-mate/free-case/">Play a free case online</a></div>
-    <div class="mmstores">Also on @@UZSTORES@@</div>
-  </div>
-</div></section>
+@@HERO_uzbekistan@@
 
 <section id="twist" class="paper"><div class="wrap">
   <span class="tag inv eyebrow">The twist · Promotion</span>
@@ -774,15 +862,15 @@ def uzbekistan_page():
 </div>
 """ % (rm, cs, lv, ARROW, MM_SERIES_HTML)
     nav = [('/', 'Kob House', False), ('/murder-mate/', 'Murder Mate', False), ('#twist', 'The twist', False), ('#inside', 'Inside a case', False), ('#levels', 'The levels', False), ('/murder-mate/free-case/', 'Free case', False)]
+    body = body.replace('@@HERO_uzbekistan@@', mm_hero('uzbekistan', 'Uzbekistan', '#0E6E8C', '#F6C28B', '/assets/murdermate/covers/uzbekistan.png', 'Samarkand, 1403. The Emir has ridden to war and left behind a garden palace, a treasury and a mosque still in scaffolding. Muhtasib Karim, inspector of the markets, was asked to keep order until he returns. Then the guards started lying, and one of them was never a guard at all.', ['40 cases', 'The impostor pawn', 'From your first mate to 1800+', 'Full solutions'], '@@UZBUY@@', '@@UZSTORES@@'), 1) + mm_extra('uzbekistan', 'Uzbekistan')
     html = page('Murder Mate: Uzbekistan · The Impostor Pawn · Kob House',
                 'Murder Mate: Uzbekistan. Chess murder mysteries in Samarkand, 1403: one of the guards is a suspect. 40 cases, from your first mate to 1800+. Out now on Amazon.',
                 body, UZ_BG, UZ_ACC, '/murder-mate/uzbekistan/', '/assets/murdermate/covers/uzbekistan.png', nav)
-    return html.replace('@@UZBUY@@', UZ_BUY).replace('@@UZSTORES@@', UZ_STORES)
+    return html.replace('@@UZBUY@@', static_links(UZ_BUY)).replace('@@UZSTORES@@', static_links(UZ_STORES))
 
 FA_BG, FA_ACC, FA_SHADE = '#243A8C', '#F4A3B8', '#1A2A66'
 FA_CSS = """<style>
 .fa .rule,.fa .mmlevel{background:#F4A3B8}
-.fa .mmvol .when{color:#F4A3B8}
 .fa .mmvol .mmbuy{background:#F4A3B8}
 .fafig{margin:36px 0 0;border:3px solid #000;box-shadow:12px 12px 0 #000;background:#fff}
 .fafig img{width:100%;height:auto;display:block}
@@ -812,17 +900,7 @@ def persia_page():
     rm = ''.join('<span class="tag">%s</span>' % r for r in rooms)
     body = FA_CSS + """
 <div class="fa">
-<section class="hero" style="background:#243A8C;color:#fff"><div class="wrap mmhub">
-  <div class="mmcov"><img src="/assets/murdermate/covers/persia.png" width="1000" height="1500" alt="Murder Mate: Persia cover"></div>
-  <div>
-    <span class="tag">New · @@FAWHEN@@ · Paperback on Amazon</span>
-    <h1 class="display" style="color:#fff;font-size:clamp(44px,7.4vw,90px);margin:18px 0 10px">Murder Mate: <span style="color:#F4A3B8">Persia</span></h1>
-    <p class="lead" style="color:#fff">Isfahan, 1611. The Shah is away at war, and his palace on the great square is full of envoys, merchants and relatives who must wait out the winter until he returns. Night after night, one of them dies. Darugha Farhad, chief of the city watch, has been left to keep order. This time, the killer may not have worked alone.</p>
-    <div class="tags"><span class="tag">40 cases</span><span class="tag">The accomplice</span><span class="tag">From your first mate to 1800+</span><span class="tag">Full solutions</span></div>
-    <div class="mmcta">@@FABUY@@<a class="btn ghost" href="/murder-mate/free-case/">Play a free case online</a></div>
-    <div class="mmstores">Also on @@FASTORES@@</div>
-  </div>
-</div></section>
+@@HERO_persia@@
 
 <section id="twist" class="paper"><div class="wrap">
   <span class="tag inv eyebrow">The twist · Discovered check</span>
@@ -868,15 +946,15 @@ def persia_page():
 </div>
 """ % (ARROW, rm, cs, lv, ARROW, MM_SERIES_HTML)
     nav = [('/', 'Kob House', False), ('/murder-mate/', 'Murder Mate', False), ('#twist', 'The twist', False), ('#inside', 'Inside a case', False), ('#levels', 'The levels', False), ('/murder-mate/free-case/', 'Free case', False)]
+    body = body.replace('@@HERO_persia@@', mm_hero('persia', 'Persia', '#243A8C', '#F4A3B8', '/assets/murdermate/covers/persia.png', 'Isfahan, 1611. The Shah is away at war, and his palace on the great square is full of envoys, merchants and relatives who must wait out the winter until he returns. Night after night, one of them dies. Darugha Farhad, chief of the city watch, has been left to keep order. This time, the killer may not have worked alone.', ['40 cases', 'The accomplice', 'From your first mate to 1800+', 'Full solutions'], '@@FABUY@@', '@@FASTORES@@'), 1) + mm_extra('persia', 'Persia')
     html = page('Murder Mate: Persia · The Accomplice · Kob House',
                 'Murder Mate: Persia. Chess murder mysteries in Isfahan, 1611: one piece moves, another kills. 40 cases, from your first mate to 1800+. Paperback on Amazon.',
                 body, FA_BG, FA_ACC, '/murder-mate/persia/', '/assets/murdermate/covers/persia.png', nav)
-    return html.replace('@@FABUY@@', FA_BUY).replace('@@FASTORES@@', FA_STORES).replace('@@FAWHEN@@', FA_WHEN)
+    return html.replace('@@FABUY@@', static_links(FA_BUY)).replace('@@FASTORES@@', static_links(FA_STORES)).replace('@@FAWHEN@@', FA_WHEN)
 
 US_BG, US_ACC, US_SHADE = '#4E5B31', '#FF7B61', '#37411F'
 US_CSS = """<style>
 .us .rule,.us .mmlevel{background:#FF7B61}
-.us .mmvol .when{color:#FF7B61}
 .us .mmvol .mmbuy{background:#FF7B61}
 .fafig{margin:36px 0 0;border:3px solid #000;box-shadow:12px 12px 0 #000;background:#fff}
 .fafig img{width:100%;height:auto;display:block}
@@ -906,17 +984,7 @@ def usa_page():
     rm = ''.join('<span class="tag">%s</span>' % r for r in rooms)
     body = US_CSS + """
 <div class="us">
-<section class="hero" style="background:#4E5B31;color:#fff"><div class="wrap mmhub">
-  <div class="mmcov"><img src="/assets/murdermate/covers/usa.png" width="1000" height="1500" alt="Murder Mate: USA cover"></div>
-  <div>
-    <span class="tag">New · @@USWHEN@@ · Paperback on Amazon</span>
-    <h1 class="display" style="color:#fff;font-size:clamp(44px,7.4vw,90px);margin:18px 0 10px">Murder Mate: <span style="color:#FF7B61">USA</span></h1>
-    <p class="lead" style="color:#fff">Reno, Nevada, 1985. Americans and Soviets play a friendship chess match under the casino lights of the Golden Pawn, a hotel on Virginia Street, and morning after morning somebody in the hotel misses breakfast for good. The FBI sent Special Agent Ruth Calder to keep the peace. She is running out of peace.</p>
-    <div class="tags"><span class="tag">40 cases</span><span class="tag">Just passing by</span><span class="tag">Built to be hard</span><span class="tag">From your first mate to 1800+</span></div>
-    <div class="mmcta">@@USBUY@@<a class="btn ghost" href="/murder-mate/free-case/">Play a free case online</a></div>
-    <div class="mmstores">Also on @@USSTORES@@</div>
-  </div>
-</div></section>
+@@HERO_usa@@
 
 <section id="twist" class="paper"><div class="wrap">
   <span class="tag inv eyebrow">The twist · En passant</span>
@@ -962,10 +1030,11 @@ def usa_page():
 </div>
 """ % (ARROW, rm, cs, lv, ARROW, MM_SERIES_HTML)
     nav = [('/', 'Kob House', False), ('/murder-mate/', 'Murder Mate', False), ('#twist', 'The twist', False), ('#inside', 'Inside a case', False), ('#levels', 'The levels', False), ('/murder-mate/free-case/', 'Free case', False)]
+    body = body.replace('@@HERO_usa@@', mm_hero('usa', 'USA', '#4E5B31', '#FF7B61', '/assets/murdermate/covers/usa.png', 'Reno, Nevada, 1985. Americans and Soviets play a friendship chess match under the casino lights of the Golden Pawn, a hotel on Virginia Street, and morning after morning somebody in the hotel misses breakfast for good. The FBI sent Special Agent Ruth Calder to keep the peace. She is running out of peace.', ['40 cases', 'Just passing by', 'Built to be hard', 'From your first mate to 1800+'], '@@USBUY@@', '@@USSTORES@@'), 1) + mm_extra('usa', 'USA')
     html = page('Murder Mate: USA · Just Passing By · Kob House',
                 'Murder Mate: USA. Chess murder mysteries in Reno, 1985: a pawn ran past, and one security agent may have stepped off post. 40 hard cases, from your first mate to 1800+. Paperback on Amazon.',
                 body, US_BG, US_ACC, '/murder-mate/usa/', '/assets/murdermate/covers/usa.png', nav)
-    return html.replace('@@USBUY@@', US_BUY).replace('@@USSTORES@@', US_STORES).replace('@@USWHEN@@', US_WHEN)
+    return html.replace('@@USBUY@@', static_links(US_BUY)).replace('@@USSTORES@@', static_links(US_STORES)).replace('@@USWHEN@@', US_WHEN)
 
 
 def hub():
@@ -986,19 +1055,21 @@ def hub():
 <section class="hero"><div class="wrap">
   <div>
     <div class="stamp">Kob House · Puzzle books</div>
-    <h1 class="display khtitle">Mysteries you solve with a pen.</h1>
-    <p class="lead">Two collections of paper murder cases: one on a chessboard, one in real cities. Every case has exactly one solution, checked by an independent solver before it goes to print.</p>
+    <h1 class="display khtitle">Every chess piece is a suspect.</h1>
+    <p class="lead">Murder mysteries you solve on a chessboard. If you know how the pieces move, you can play.</p>
+    <div class="buyrow" style="margin-top:24px"><a class="btn" href="/murder-mate/free-case/">%s Play a free case</a><a class="txtlink" href="#collections">See all the books</a></div>
+    <p class="three" id="collections">Three collections: chess murders, city murders and illustrated books on the great chess openings.</p>
     <div class="collections">
       <a class="coll" href="#murder-mate" style="--c:#0F7B5F;--a:#CDB8F5"><span class="mono">4 books · India, Uzbekistan, Persia, USA</span><b>Murder Mate</b><span>Chess murder mysteries. The weapon is a checkmate.</span><span class="tag">Out now %s</span></a>
       <a class="coll" href="#murder-map" style="--c:#1F6BED;--a:#F4FF1E"><span class="mono">3 books · Paris, Tokyo, New York</span><b>Murder Map</b><span>Deduction in real cities. Cross out the streets until one door is left.</span><span class="tag">Out now %s</span></a>
     </div>
-    <div class="freecase"><a class="btn" href="/murder-mate/free-case/" style="--acc:#0F7B5F">%s Play a free case</a><span>A Murder Mate mystery you can solve right here, in your browser. Five minutes, no book needed.</span></div>
+    <!--after-collections-->
   </div>
   <div class="fan">%s</div>
 </div></section>
 %s
 <div id="murder-map" class="colband" style="--c:#1F6BED;--a:#F4FF1E"><div class="wrap">
-  <span class="mono">Out now · Paris and New York · Tokyo soon</span>
+  <span class="mono">Out now · Paris, Tokyo and New York</span>
   <div class="mm"><span class="m1">Murder</span><span class="m2">Map</span></div>
   <p>A real city, three crime scenes. <b>Cross out the city</b> until one door is left.</p>
 </div></div>
@@ -1036,12 +1107,12 @@ def hub():
   <div>
     <h2 class="display">Kob House makes puzzle books you solve with a pen and a suspicious mind.</h2>
     <p class="lead">Every case is generated and then re-solved by an independent solver before it goes to print, which means the logic always holds: one solution, no guessing, no dead ends, no case that falls apart on page forty.</p>
-    <p class="lead">Paperbacks, 6 × 9 inches, printed on demand and shipped by Amazon worldwide.</p>
+    <p class="lead">Murder Mate and Murder Map are 6 × 9 inch paperbacks. The Opening Atlas is a 7 × 10 inch hardcover. Printed on demand and shipped by Amazon.</p>
     <div class="series"><a href="/murder-mate/">Murder Mate · India</a><a href="/murder-mate/uzbekistan/">Uzbekistan</a><a href="/murder-mate/persia/">Persia</a><a href="/murder-mate/usa/">USA</a><a href="/paris/">Murder Map · Paris</a><a href="/new-york/">New York</a><a href="/tokyo/">Tokyo</a></div>
   </div>
 </div></section>
 """ % (ARROW, ARROW, ARROW, fan, MURDER_MATE_HUB, cards, why, twists, FROG)
-    return page('Kob House · Murder Mate chess murder mysteries and Murder Map puzzle books', 'Murder Mate: chess murder mysteries where the weapon is a checkmate. 40 cases, from your first mate to 1800+. Also from Kob House, Murder Map: deduction in real cities. Pen-and-paper mysteries with exactly one solution.',
+    return page('Kob House · Murder Mate chess murder mysteries and Murder Map puzzle books', 'Murder Mate: chess murder mysteries where every piece is a suspect. Also Murder Map, deduction in real cities, and The Opening Atlas. Play a free case online.',
                 body, BRAND_BG, BRAND_ACC, '/', '/assets/murdermate/cover.png', HUB_NAV)
 
 # ------------------------------------------------------------------ legal + files
@@ -1050,11 +1121,11 @@ exec(open(D + '/_favicon.txt').read())
 
 def _mm(html):
     stores = ' · '.join('<a data-amazon="%s" data-asin="%s" href="#">%s</a>' % (h, MM_ASIN, h.replace('amazon', 'Amazon')) for h in ('amazon.com', 'amazon.co.uk', 'amazon.fr', 'amazon.de'))
-    return html.replace('@@MMBUY@@', MM_BUY % CART).replace('@@MMSTORES@@', stores)
+    return html.replace('@@MMBUY@@', static_links(MM_BUY % CART)).replace('@@MMSTORES@@', static_links(stores))
 # The Opening Atlas (data/atlas.json, code in data/_atlas.txt): /opening-atlas/ pages, hub card and band
 exec(open(D + '/_atlas.txt').read())
 def _hub_with_atlas(h):
-    for a, b in (('</div>\n    <div class="freecase">', ATLAS_HUB_CARD + '</div>\n    <div class="freecase">'),
+    for a, b in (('</div>\n    <!--after-collections-->', ATLAS_HUB_CARD + '</div>'),
                  ('<div id="murder-mate" class="colband"', ATLAS_HUB_BAND + '\n\n<div id="murder-mate" class="colband"'),
                  ('<a href="/tokyo/">Tokyo</a></div>', '<a href="/tokyo/">Tokyo</a><a href="/opening-atlas/">The Opening Atlas</a></div>'),
                  ('</style>', '</style>' + ATLAS_HUB_CSS)):
@@ -1074,6 +1145,12 @@ open(os.path.join(H, 'murder-mate', 'persia', 'index.html'), 'w').write(_mm(pers
 os.makedirs(os.path.join(H, 'murder-mate', 'usa'), exist_ok=True)
 open(os.path.join(H, 'murder-mate', 'usa', 'index.html'), 'w').write(_mm(usa_page()))
 open(H + '/legal.html', 'w').write(page('Legal notice · Kob House', 'Legal notice for kobhouse.com.', LEGAL, BRAND_BG, BRAND_ACC, '/legal.html', '/assets/paris/cover.png', HUB_NAV))
+open(H + '/404.html', 'w').write(page('Page not found · Kob House', 'This page does not exist.', '''<section><div class="wrap">
+  <span class="tag inv eyebrow">Error 404</span>
+  <h1 class="display" style="font-size:clamp(44px,7vw,84px);margin-bottom:20px">This page left no trace.</h1>
+  <p class="lead">The address is wrong, or the page has moved. The books and the free case are still here.</p>
+  <div class="mmcta"><a class="btn" href="/">See all the books</a><a class="btn ghost" href="/murder-mate/free-case/">Play a free case</a></div>
+</div></section>''', BRAND_BG, BRAND_ACC, '/404.html', '/assets/murdermate/cover.png', HUB_NAV).replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1))
 open(H + '/assets/favicon.svg', 'w').write(FAVICON)
 open(H + '/CNAME', 'w').write('kobhouse.com\n')
 open(H + '/.nojekyll', 'w').write('')
@@ -1121,8 +1198,8 @@ open(os.path.join(H, 'review', 'index.html'), 'w').write(review_page().replace('
 # ------------------------------------------------------------------ newsletter (Kit form 9972588)
 KIT_FORM = 'https://app.kit.com/forms/9972588/subscriptions'
 SIGNUP_HTML = '''<section class="kh-sign" id="newsletter"><div class="kh-sign-in">
-<div class="kh-sign-txt"><span class="kh-sign-k">The Casebook</span><h2>One free case a month.</h2><p>A new online mystery every month, plus first word on every new Kob House book. No spam, exactly one solution.</p></div>
-<form class="kh-sign-f" action="''' + KIT_FORM + '''" method="post" data-sv-form="9972588"><label class="kh-sr" for="kh-email">Email address</label><input id="kh-email" type="email" name="email_address" placeholder="your@email.com" required autocomplete="email"><button type="submit">Join the casebook</button><small>Unsubscribe in one click. We never share your address.</small></form>
+<div class="kh-sign-txt"><span class="kh-sign-k">The Casebook</span><h2>Get the next free case.</h2><p>New online mysteries and first word on every new Kob House book. No spam, exactly one solution.</p></div>
+<form class="kh-sign-f" action="''' + KIT_FORM + '''" method="post" data-sv-form="9972588"><label class="kh-sr" for="kh-email">Email address</label><input id="kh-email" type="email" name="email_address" placeholder="your@email.com" required autocomplete="email"><button type="submit">Join the casebook</button><small>By joining, you agree to receive Kob House emails about new cases and books. We send them with Kit, a US service. Unsubscribe in one click. <a href="/legal.html#casebook">How we use your email</a>.</small></form>
 </div></section>'''
 SIGNUP_CSS = '''<style>
 .kh-sign{background:#EFE8D6;border-top:3px solid #000;border-bottom:3px solid #000;padding:56px 20px;font-family:'Nunito',system-ui,sans-serif;color:#000}
@@ -1135,7 +1212,7 @@ SIGNUP_CSS = '''<style>
 .kh-sign-f input:focus{outline:3px solid #D8261C;outline-offset:2px}
 .kh-sign-f button{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:20px;letter-spacing:1px;background:#D8261C;color:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:14px 22px;cursor:pointer}
 .kh-sign-f button:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #000}
-.kh-sign-f small{grid-column:1/-1;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;opacity:.75}
+.kh-sign-f small{grid-column:1/-1;font-size:14px;line-height:1.45}
 .kh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:760px){.kh-sign-in{grid-template-columns:1fr}.kh-sign-f{grid-template-columns:1fr}}
 </style>'''
@@ -1157,16 +1234,17 @@ def simple_page(slug, title, eyebrow, h1, body_html):
 simple_page('subscribed', 'Check your inbox · Kob House', 'One more step', 'Check your inbox.',
  '<p class="lead">We just sent you an email. Click the button inside to confirm, and the casebook is yours. Nothing there? Look in your spam or promotions folder.</p><div class="mmcta" style="margin-top:28px"><a class="btn" href="/murder-mate/free-case/">Play the free case while you wait</a></div>')
 simple_page('welcome', 'Welcome to the casebook · Kob House', 'Case accepted', 'Welcome, detective.',
- '<p class="lead">You are in. A new free case lands in your inbox every month, and you will hear about new Kob House books before anyone else.</p><div class="mmcta" style="margin-top:28px;display:flex;gap:16px;flex-wrap:wrap"><a class="btn" href="/murder-mate/free-case/">Play the free case now</a><a class="btn light" href="/review/">Already solved one of our books? Leave a review</a></div>')
+ '<p class="lead">You are in. We will email you when the next free case opens, and you will hear about new Kob House books before anyone else.</p><div class="mmcta" style="margin-top:28px;display:flex;gap:16px;flex-wrap:wrap"><a class="btn" href="/murder-mate/free-case/">Play the free case now</a><a class="btn light" href="/review/">Already solved one of our books? Leave a review</a></div>')
 
 # add the signup block to every public page except utility pages
 import glob
 for f in glob.glob(H + '/**/index.html', recursive=True):
     rel = os.path.relpath(f, H)
-    if rel.split(os.sep)[0] in ('subscribed', 'welcome', 'review', 'mm', '_preview', '_to_delete_v2', 'opening-atlas'):
+    if rel.split(os.sep)[0] in ('subscribed', 'welcome', 'review', 'mm', '_preview', '_to_delete_v2', 'opening-atlas', 'd', 'duel', 'fr', 'go'):
         continue
     s = open(f).read()
-    if 'kh-sign' in s or '<footer' not in s:
+    s = re.sub(r'<style>\n\.kh-sign\{.*?</style><section class="kh-sign".*?</section>\n', '', s, flags=re.S)
+    if 'class="kh-sign"' in s or '<footer' not in s:
         continue
     s = s.replace('<footer', SIGNUP + '\n<footer', 1)
     open(f, 'w').write(s)
