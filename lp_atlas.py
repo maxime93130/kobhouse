@@ -23,6 +23,11 @@ ATTR = {'amazon.fr': {
     'atlas-28-fr': 'maas=maas_adg_6C66AF82CE6312670830C79171D39B4E_afap_abs&ref_=aa_maas&tag=maas',
     'atlas-29-fr': 'maas=maas_adg_5DA71F7FB767AC022C07AF78AED36BC8_afap_abs&ref_=aa_maas&tag=maas',
     'atlas-33-fr': 'maas=maas_adg_C861B35694BD90B982CF402FC0B04469_afap_abs&ref_=aa_maas&tag=maas',
+    # N° 02 et N° 03 (28/12) : pages /fr/go/opening-atlas-italian-game/ et -queens-gambit/
+    'atlas-37-fr': 'maas=maas_adg_65E34922D24AC45C1CA02DBFC32EFA5D_afap_abs&ref_=aa_maas&tag=maas',
+    'atlas-38-fr': 'maas=maas_adg_14B2B510E1B7017E2DDCA697C2C9C42B_afap_abs&ref_=aa_maas&tag=maas',
+    'atlas-39-fr': 'maas=maas_adg_10252D56BC0688D5B21C6FBDFED0C83C_afap_abs&ref_=aa_maas&tag=maas',
+    'atlas-40-fr': 'maas=maas_adg_E9CBFC17A0B66C0DDAD2DE71A4D076DC_afap_abs&ref_=aa_maas&tag=maas',
 }}
 A = '/assets/atlas/'
 SIZE = {'ad-lemons': (1300, 680), 'ad-socks': (1300, 844), 'ad-newyear': (1300, 923), 'ad-roses': (1300, 1016), 'ad-app': (1300, 737), 'ad-bed': (1300, 808), 'ad-linen': (1180, 1009),
