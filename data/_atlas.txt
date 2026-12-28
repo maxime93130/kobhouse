@@ -782,9 +782,10 @@ ATLAS_HUB_BAND = """%(sprite)s<section id="opening-atlas" class="atlhome" aria-l
         <a class="atlh-btn" data-atl-asin="%(asin)s" href="https://www.amazon.com/dp/%(asin)s" target="_blank" rel="noopener">Buy N° 01 on <span class="mk">Amazon</span></a>
         <span class="atlh-price"><b data-atl-price></b><span>N° 01 Sicilian Defence, hardcover</span></span>
       </div>
+      <p class="atlh-more">Also out: <a href="/opening-atlas/italian-game/">N° 02 Italian Game</a> · <a href="/opening-atlas/queens-gambit/">N° 03 Queen’s Gambit</a></p>
       <p class="atlh-more"><a href="/opening-atlas/#you">Which opening are you?</a> · <a href="/opening-atlas/">See the 12 volumes</a></p>
     </div>
-    <a class="atlh-hero" href="%(url)s"><img src="/assets/atlas/l-shelf.webp" width="1080" height="1350" alt="The Opening Atlas N° 01 Sicilian Defence and N° 02 Italian Game standing on a walnut shelf next to a chess pawn" loading="lazy"><span class="atlh-stk">3 volumes<br>Out now</span></a>
+    <a class="atlh-hero" href="/opening-atlas/"><img src="/assets/atlas/l-shelf.webp" width="1080" height="1350" alt="The Opening Atlas N° 01 Sicilian Defence and N° 02 Italian Game standing on a walnut shelf next to a chess pawn" loading="lazy"><span class="atlh-stk">3 volumes<br>Out now</span></a>
   </div>
   <div class="atlh-tiles">
     <a href="/opening-atlas/"><img src="/assets/atlas/l-pedestal-sm.webp" width="540" height="675" alt="A stack of Opening Atlas volumes, spines out, on a white plinth with a white king on top" loading="lazy"><span>Stack them. Crown them.</span></a>

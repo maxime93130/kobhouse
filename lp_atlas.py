@@ -296,10 +296,16 @@ X = {
 NAMES_FR = {'sicilian-defence': 'La Sicilienne', 'italian-game': 'L’Italienne', 'queens-gambit': 'Le gambit dame', 'spanish-game': 'L’Espagnole', 'caro-kann-defence': 'La Caro-Kann', 'french-defence': 'La Française', 'london-system': 'Le système de Londres', 'scandinavian-defence': 'La Scandinave', 'kings-indian-defence': 'L’Est-indienne', 'english-opening': 'L’Anglaise', 'scotch-game': 'L’Écossaise', 'vienna-game': 'La Viennoise'}
 
 
-def btn(L, place, cls=''):
-    x = X[L]
-    return ('<a class="btn%s" data-asin="%s" data-book="atlas-01" data-place="%s" href="https://www.%s/dp/%s"><img src="%samazon.webp" width="160" height="160" alt=""><span>%s</span></a>'
-            % (cls, T1['asin'], place, x['url'], T1['asin'], A, x['top'] if place in ('top', 'bar', 'volume', 'mid') else x['shop']))
+def btn(L, place, cls='', t=None):
+    x, t = X[L], t or T1
+    return ('<a class="btn%s" data-asin="%s" data-book="atlas-%s" data-place="%s" href="https://www.%s/dp/%s"><img src="%samazon.webp" width="160" height="160" alt=""><span>%s</span></a>'
+            % (cls, t['asin'], t['num'], place, x['url'], t['asin'], A, x['top'] if place in ('top', 'bar', 'volume', 'mid') else x['shop']))
+
+
+def lp_url(L, t):
+    """Landing page of a volume: N° 01 keeps /go/opening-atlas/, the others get /go/opening-atlas-<slug>/."""
+    s = 'opening-atlas' if t['num'] == '01' else 'opening-atlas-' + t['slug']
+    return ('/fr/go/%s/' if L == 'fr' else '/go/%s/') % s
 
 
 def price():
@@ -338,18 +344,23 @@ def puzzle(L):
             % (A, 'Page 60', 'Page 60 : aux Noirs de jouer.' if fr else 'Page 60: Black to play.', 'Voir la réponse, page 61' if fr else 'See the answer, page 61', A, 'Page 61 : 5...c4!' if fr else 'Page 61: 5...c4!'))
 
 
-def collection(L, title, lead, text):
-    """All twelve covers and the twelve spines that draw a king. Real covers, not generated."""
-    fr, x = L == 'fr', X[L]
+def collection(L, title, lead, text, v=None):
+    """All twelve covers and the twelve spines that draw a king. Real covers, not generated.
+    v: the volume the page sells (N° 01 by default). The other volumes on sale link to their own landing page."""
+    fr, x, v = L == 'fr', X[L], v or T1
     li = ''
     for t in T:
         on = t in OUT
-        li += ('<li><img src="%scover%s-sm.webp" width="450" height="642" alt="%s" loading="lazy">N° %s<b>%s</b>%s</li>'
-               % (A, t['num'], E(('Couverture de ' if fr else 'Cover of ') + t['name']), t['num'], E(NAMES_FR[t['slug']] if fr else t['name']), '<span class="on">%s</span>' % ('Disponible' if fr else 'Out now') if on else x['coming']))
+        im = '<img src="%scover%s-sm.webp" width="450" height="642" alt="%s" loading="lazy">' % (A, t['num'], E(('Couverture de ' if fr else 'Cover of ') + t['name']))
+        if on and t is not v:
+            im = '<a href="%s">%s</a>' % (lp_url(L, t), im)
+        li += ('<li>%sN° %s<b>%s</b>%s</li>'
+               % (im, t['num'], E(NAMES_FR[t['slug']] if fr else t['name']), '<span class="on">%s</span>' % ('Disponible' if fr else 'Out now') if on else x['coming']))
     sp = ''.join('<img src="%sspine%s.webp" width="80" height="1920" alt="" loading="lazy">' % (A, t['num']) for t in T)
     cap = 'Les douze dos alignés dessinent un roi.' if fr else 'Line up the twelve spines and they draw a king.'
-    return ('<section class="s col"><div class="wrap"><div class="colh"><div><h2>%s</h2><p class="lead">%s</p><div class="v1" style="margin-top:36px"><img src="%scover01.webp" width="900" height="1284" alt="%s" loading="lazy"><div><p class="h">N° 01<br>Sicilian Defence</p><p>%s</p><div class="buy">%s%s</div></div></div></div><figure><div class="shelf" role="img" aria-label="%s">%s</div><figcaption>%s</figcaption></figure></div><ul class="tw">%s</ul></div></section>'
-            % (title, lead, A, E(x['alt1']), text, btn(L, 'volume', ' lt'), price(), E(cap), sp, cap, li))
+    alt = ('Couverture de The Opening Atlas N° %s, %s' if fr else 'Front cover of The Opening Atlas N° %s, %s') % (v['num'], v['name'])
+    return ('<section class="s col"><div class="wrap"><div class="colh"><div><h2>%s</h2><p class="lead">%s</p><div class="v1" style="margin-top:36px"><img src="%scover%s.webp" width="900" height="1284" alt="%s" loading="lazy"><div><p class="h">N° %s<br>%s</p><p>%s</p><div class="buy">%s%s</div></div></div></div><figure><div class="shelf" role="img" aria-label="%s">%s</div><figcaption>%s</figcaption></figure></div><ul class="tw">%s</ul></div></section>'
+            % (title, lead, A, v['num'], E(alt), v['num'], E(v['name']), text, btn(L, 'volume', ' lt', v), price(), E(cap), sp, cap, li))
 
 
 PAGES = {
@@ -365,10 +376,10 @@ def pages(L, kind):
         '<li><img src="%spage%02d.webp" width="720" height="1028" alt="%s" loading="lazy">%s</li>' % (A, n, E('Page %d' % n), '%s %d<br>%s' % ('Page', n, f if fr else e)) for n, e, f in PAGES[kind]))
 
 
-def mid(L):
-    x, fr = X[L], L == 'fr'
-    return ('<section class="mid"><div class="wrap"><img src="%scover01-sm.webp" width="450" height="642" alt="" loading="lazy"><div><p class="h">Sicilian Defence</p><p>%s</p></div><div class="buy">%s%s</div></div></section>'
-            % (A, 'Livre relié, 96 pages, en anglais' if fr else 'Hardcover, 96 pages', btn(L, 'mid'), price()))
+def mid(L, t=None):
+    x, fr, t = X[L], L == 'fr', t or T1
+    return ('<section class="mid"><div class="wrap"><img src="%scover%s-sm.webp" width="450" height="642" alt="" loading="lazy"><div><p class="h">%s</p><p>%s</p></div><div class="buy">%s%s</div></div></section>'
+            % (A, t['num'], E(t['name']), 'Livre relié, 96 pages, en anglais' if fr else 'Hardcover, 96 pages', btn(L, 'mid', '', t), price()))
 
 
 def fit(items):
@@ -397,8 +408,8 @@ def faq(title, items):
     return '<section class="s"><div class="wrap"><h2>%s</h2><div class="faq">%s</div></div></section>' % (title, ''.join('<details%s><summary>%s</summary><p>%s</p></details>' % ((' open' if n == 0 else '',) + i) for n, i in enumerate(items)))
 
 
-def final(L, a, b, line):
-    return '<section class="s fin or"><div class="wrap"><h2>%s<br>%s</h2><div class="buy">%s%s</div><p class="note">%s</p></div></section>' % (a, '<em>%s</em>' % b, btn(L, 'final', ' lt'), price(), line)
+def final(L, a, b, line, t=None):
+    return '<section class="s fin or"><div class="wrap"><h2>%s<br>%s</h2><div class="buy">%s%s</div><p class="note">%s</p></div></section>' % (a, '<em>%s</em>' % b, btn(L, 'final', ' lt', t), price(), line)
 
 
 def gift_body(L):
@@ -477,19 +488,120 @@ def play_body(L):
       + final(L, 'Apprenez-en une.', 'Faites-la vôtre.', X[L]['note']))
 
 
+# ---------------------------------------------------------------------------
+# One landing page per volume after N° 01: /go/opening-atlas-<slug>/ and /fr/go/opening-atlas-<slug>/
+# ?v= (default) | gift | play. A volume gets its page as soon as it has an entry in VOL and is "out" in atlas.json.
+# hero tuple: (key, line 1, line 2, sub, photo)
+VOL = {
+ 'italian-game': {
+  'en': dict(heroes=[('d', 'Old school.', 'Still deadly.', 'One calm system for White, four traps and the story of an opening Greco was already playing in Rome around 1620.', 't02-hero'),
+                     ('gift', 'For the player who has everything.', 'Except a 400-year-old trap.', 'The story of the Italian Game, from Greco’s notebooks to today, with four traps to try on a friend. A cover worth leaving on the table.', 't02-shelf'),
+                     ('play', 'Play the Italian', 'tonight.', 'd3, c3, castle, Re1. One calm plan for White, one idea per page, then the traps.', 't02-board')],
+             what='A beautiful chess book on the Italian Game: one calm system for White, one move per page.',
+             inside=[('The story', 'Gioachino Greco, the boy from Calabria, his handwritten manuals and why there is a cypress on the cover.'), ('The moves', 'One calm system for White, one move per page, with an answer to the replies you will meet most.'), ('Four traps', 'To set, and to stop falling into.'), ('Two legendary games', 'Hastings 1895 and Riga 1995, told move by move.')],
+             story_h='Page 11: The Boy from Calabria', fits_h='Is it for you?',
+             faq=[('What level is it for?', 'You need to know how the pieces move and castle. It is written for improving players, not for masters looking for new theory.'), ('Which side does it cover?', 'White. The Italian starts 1.e4 e5 2.Nf3 Nc6 3.Bc4, and the book also covers the Two Knights and the other replies.'), ('Do I need N° 01 first?', 'No. Each volume stands alone and teaches a single opening.'), ('Are the pages in colour?', 'No. Black and white on cream paper, with large diagrams and vintage engravings. Only the cover is in colour.')]),
+  'fr': dict(heroes=[('d', 'Vieille école.', 'Toujours redoutable.', 'Un système calme pour les Blancs, quatre pièges et l’histoire d’une ouverture que Greco jouait déjà à Rome vers 1620.', 't02-hero'),
+                     ('gift', 'Pour qui a déjà tout.', 'Sauf un piège de 400 ans.', 'L’histoire de la partie italienne, des carnets de Greco à aujourd’hui, avec quatre pièges à essayer sur un ami. Une couverture qu’on laisse sur la table.', 't02-shelf'),
+                     ('play', 'Jouez l’Italienne', 'dès ce soir.', 'd3, c3, roque, tour en e1. Un plan calme pour les Blancs, une idée par page, puis les pièges.', 't02-board')],
+             what='Un beau livre d’échecs sur la partie italienne : un système calme pour les Blancs, un coup par page.',
+             inside=[('L’histoire', 'Gioachino Greco, le Calabrais, ses manuels écrits à la main, et pourquoi un cyprès sur la couverture.'), ('Les coups', 'Un système calme pour les Blancs, un coup par page, avec une réponse aux coups que vous rencontrerez le plus.'), ('Quatre pièges', 'À tendre, et à ne plus subir.'), ('Deux parties légendaires', 'Hastings 1895 et Riga 1995, racontées coup par coup.')],
+             story_h='Page 11 : le Calabrais', fits_h='C’est pour vous ?',
+             fits=['Vous jouez les Blancs et aimez un début calme et classique', 'Vous aimez avoir quelques pièges en réserve', 'Vous voulez un livre d’échecs qui a de l’allure sur la table'],
+             rules=['Construisez avant d’attaquer : d3, c3, roque, tour en e1.', 'Fou chassé ? Reculez en b3, et ne l’échangez jamais vous-même. La case c2 est son refuge.', 'Jouez h3 tôt : ni fou ni cavalier noir ne viendra en g4.', 'Poussez d4 quand vos pièces sont prêtes, pas avant.', 'Ne sautez jamais en g5 si la dame noire surveille la case.'],
+             story=['Gioachino Greco est né vers 1600 à Celico, un village des collines de Calabre, la pointe de la botte italienne. On l’appelait il Calabrese, le Calabrais. On ne sait presque rien de sa vie en dehors de ses carnets.', 'En 1620, il est à Rome et rédige à la main des manuels d’échecs pour de riches mécènes : l’un est daté de février 1620, un autre est destiné au cardinal Alessandro Orsini.', 'Son plan favori avec les Blancs était simple : fou en c4, pion en c3, puis d4 pour faire sauter le centre. Ses parties sont courtes, cruelles et pleines de pièges.'],
+             faq=[('Le livre est-il en français ?', 'Non, il est en anglais. Le texte est court et simple, avec de grands diagrammes pour suivre les coups. Les pièces sont notées à l’anglaise : K pour le roi, Q pour la dame, R pour la tour, B pour le fou, N pour le cavalier.'), ('Quel niveau faut-il ?', 'Il suffit de savoir déplacer les pièces et roquer. Le livre est écrit pour les joueurs qui progressent, pas pour les maîtres en quête de nouveautés.'), ('Quel camp le livre couvre-t-il ?', 'Les Blancs. L’Italienne commence par 1.e4 e5 2.Cf3 Cc6 3.Fc4, et le livre couvre aussi les Deux Cavaliers et les autres réponses.'), ('Faut-il avoir le N° 01 ?', 'Non. Chaque livre se lit seul et enseigne une seule ouverture.'), ('Les pages sont-elles en couleur ?', 'Non. Noir et blanc sur papier crème, avec de grands diagrammes et des gravures anciennes. Seule la couverture est en couleur.')])},
+ 'queens-gambit': {
+  'en': dict(heroes=[('d', 'White offers.', 'Black thinks twice.', 'One clear system for White, an answer to the Accepted, the Declined and the Slav, and five centuries of history.', 't03-hero'),
+                     ('gift', 'A chess gift with', 'five centuries behind it.', 'The story of the Queen’s Gambit, from a Latin manuscript to the world championship, with four traps to try on a friend.', 't03-shelf'),
+                     ('play', 'Play the Queen’s Gambit', 'tonight.', 'Take on d5, develop calmly, then roll your queenside pawns forward. One idea per page.', 't03-board')],
+             what='A beautiful chess book on the Queen’s Gambit: one clear system for White, one move per page.',
+             inside=[('The story', 'From a manuscript written around 1500 to Buenos Aires 1927, and why there is a crown on the cover.'), ('The moves', 'One clear system for White, with an answer to the Accepted, the Declined and the Slav.'), ('Four traps', 'To set, and to stop falling into.'), ('Two legendary games', 'Hastings 1895 and Reykjavik 1972, told move by move.')],
+             story_h='From a Latin manuscript to the world championship', fits_h='Is it for you?',
+             faq=[('What level is it for?', 'You need to know how the pieces move and castle. It is written for improving players, not for masters looking for new theory.'), ('Which side does it cover?', 'White. It starts 1.d4 d5 2.c4 and covers the Accepted, the Declined, the Slav and the other replies.'), ('Do I need N° 01 first?', 'No. Each volume stands alone and teaches a single opening.'), ('Are the pages in colour?', 'No. Black and white on cream paper, with large diagrams and vintage engravings. Only the cover is in colour.')]),
+  'fr': dict(heroes=[('d', 'Les Blancs offrent.', 'Les Noirs hésitent.', 'Un système clair pour les Blancs, une réponse au gambit accepté, au gambit refusé et à la Slave, et cinq siècles d’histoire.', 't03-hero'),
+                     ('gift', 'Un cadeau d’échecs', 'avec cinq siècles d’histoire.', 'L’histoire du gambit dame, d’un manuscrit latin au championnat du monde, avec quatre pièges à essayer sur un ami.', 't03-shelf'),
+                     ('play', 'Jouez le gambit dame', 'dès ce soir.', 'Prenez en d5, développez calmement, puis poussez vos pions de l’aile dame. Une idée par page.', 't03-board')],
+             what='Un beau livre d’échecs sur le gambit dame : un système clair pour les Blancs, un coup par page.',
+             inside=[('L’histoire', 'D’un manuscrit écrit vers 1500 à Buenos Aires en 1927, et pourquoi une couronne sur la couverture.'), ('Les coups', 'Un système clair pour les Blancs, avec une réponse au gambit accepté, au gambit refusé et à la Slave.'), ('Quatre pièges', 'À tendre, et à ne plus subir.'), ('Deux parties légendaires', 'Hastings 1895 et Reykjavik 1972, racontées coup par coup.')],
+             story_h='D’un manuscrit latin au championnat du monde', fits_h='C’est pour vous ?',
+             fits=['Vous jouez les Blancs et aimez un centre solide et classique', 'Vous voulez un seul plan qui marche contre la plupart des réponses', 'Vous voulez un livre d’échecs qui a de l’allure sur la table'],
+             rules=['Prenez en d5 au troisième coup. Pion déjà pris ? e3, puis le fou reprend en c4.', 'Cavalier en f6 ? Clouez-le avec le fou en g5. Pas de cavalier en f6 ? Fou en f4.', 'Ne prenez jamais le pion d5 sans compter ses défenseurs.', 'Deux pions en attaquent trois : b4, puis a4 avant b5.', 'Quand le fou blanc des Noirs quitte c8, regardez b7.'],
+             faq=[('Le livre est-il en français ?', 'Non, il est en anglais. Le texte est court et simple, avec de grands diagrammes pour suivre les coups. Les pièces sont notées à l’anglaise : K pour le roi, Q pour la dame, R pour la tour, B pour le fou, N pour le cavalier.'), ('Quel niveau faut-il ?', 'Il suffit de savoir déplacer les pièces et roquer. Le livre est écrit pour les joueurs qui progressent, pas pour les maîtres en quête de nouveautés.'), ('Quel camp le livre couvre-t-il ?', 'Les Blancs. Il commence par 1.d4 d5 2.c4 et couvre le gambit accepté, le gambit refusé, la Slave et les autres réponses.'), ('Faut-il avoir le N° 01 ?', 'Non. Chaque livre se lit seul et enseigne une seule ouverture.'), ('Les pages sont-elles en couleur ?', 'Non. Noir et blanc sur papier crème, avec de grands diagrammes et des gravures anciennes. Seule la couverture est en couleur.')])},
+}
+VOLS = [t for t in OUT if t['num'] != '01' and t['slug'] in VOL]
+PHOTO_FR = {'t02-hero': 'Le N° 02 Italian Game sur une pierre toscane, avec une branche d’olivier, un expresso et des pièces en bois', 't02-shelf': 'Le N° 02 Italian Game debout sur un buffet toscan, à côté d’une cruche en terre cuite et d’un roi en bois', 't02-hand': 'Le N° 02 Italian Game tenu sur une terrasse toscane, des cyprès derrière', 't02-board': 'Le N° 02 Italian Game posé sur un échiquier en pleine partie, à côté d’un expresso',
+            't03-hero': 'Le N° 03 Queen’s Gambit sur un bureau en chêne, avec un sous-main en cuir, une lampe en laiton et des pièces en bois', 't03-shelf': 'Le N° 03 Queen’s Gambit debout dans une bibliothèque de vieux livres reliés, à côté d’un roi en bois', 't03-hand': 'Le N° 03 Queen’s Gambit tenu dans la cour en pierre d’une vieille ville universitaire', 't03-board': 'Le N° 03 Queen’s Gambit posé sur un échiquier en pleine partie, sur un bureau en chêne',
+            'l-shelf': 'Les N° 01 Sicilian Defence et N° 02 Italian Game debout sur une étagère en noyer', 'l-table': 'Une pile de livres The Opening Atlas, le N° 03 dessus, sur une table basse en travertin'}
+
+
+def vol_note(L, t):
+    return ('N° %s d’une collection de 12. Livre relié, 96 pages, en anglais, imprimé et expédié par Amazon.' if L == 'fr' else 'N° %s of a series of 12. Hardcover, 96 pages, printed and shipped by Amazon.') % t['num']
+
+
+def vol_alt(L, t, n):
+    return PHOTO_FR.get(n, '') if L == 'fr' else dict(t['photos'] + t['gallery']).get(n, '')
+
+
+def vol_pic(L, t, n, extra=''):
+    return '<img src="%s%s.webp" srcset="%s%s-sm.webp 540w, %s%s.webp 1080w" sizes="(max-width:860px) 100vw, 55vw" width="1080" height="1350" alt="%s" loading="lazy"%s>' % (A, n, A, n, A, n, E(vol_alt(L, t, n)), extra)
+
+
+def vol_heroes(L, t):
+    c, fr, o = VOL[t['slug']][L], L == 'fr', ''
+    ac = t['fg'] if t['fg'].upper() != '#F6EEDC' else t['ac']
+    for k, l1, l2, sub, im in c['heroes']:
+        o += ('<div class="hv po" data-show="%s" style="--bg:%s;--fg:#F6EEDC;--ac:%s;--pos:50%% 50%%"><div class="in"><div class="tx"><p class="eb">The Opening Atlas · N° %s · %s</p><h1%s><span>%s</span><em>%s</em></h1><p class="what">%s</p><div class="buy">%s<span class="pl">%s%s</span></div><p class="sub">%s</p><p class="note">%s</p></div><div class="ph">%s</div></div></div>'
+              % (k, t['bg'], ac, t['num'], E(t['name']), ' class="long"' if len(l1) > 30 or len(l2) > 22 else '', E(l1), E(l2), c['what'], btn(L, 'hero', ' lt', t), price(), ('<span class="lang">%s</span>' % X[L]['lang']) if X[L]['lang'] else '', E(sub), vol_note(L, t), vol_pic(L, t, im, ' fetchpriority="high"' if k == 'd' else '')))
+    return '<div class="hero">%s</div>' % o
+
+
+def vol_body(L, t):
+    c, en, fr = VOL[t['slug']][L], VOL[t['slug']]['en'], L == 'fr'
+    fits = c.get('fits', t['fits'])
+    rules = c.get('rules', t['rules'])
+    if t.get('excerpt'):
+        ex = t['excerpt']
+        story = '<section class="s"><div class="wrap"><div class="insd"><div class="pi">%s</div><div><h2>%s</h2>%s</div></div></div></section>' % (
+            vol_pic(L, t, t['photos'][2][0]), E(c['story_h']), ''.join('<p class="lead">%s</p>' % E(p) for p in c.get('story', ex['paras'])))
+    else:
+        h, chap = t['story']
+        story = '<section class="s"><div class="wrap"><div class="insd"><div class="pi">%s</div><div><h2>%s</h2><p class="lead">%s</p>%s</div></div></div></section>' % (
+            vol_pic(L, t, t['photos'][2][0]), E(c['story_h']), E('Les chapitres de l’histoire, en anglais dans le livre :' if fr else 'The chapters of the story:'), '<ul class="in2" style="margin-top:20px">%s</ul>' % ''.join('<li>%s</li>' % E(x) for x in chap))
+    contents = '<ul class="in2">%s</ul>' % ''.join('<li><b>%s</b>page %d</li>' % (E(n), pg) for n, pg in t['contents'])
+    return (vol_heroes(L, t)
+      + fit([(E(f), '') for f in fits]).replace('<section class="s q"><div class="wrap">', '<section class="s q"><div class="wrap"><h2 class="h" style="font-size:28px;margin-bottom:22px">%s</h2>' % E(c['fits_h']), 1)
+      + '<section class="s dark"><div class="wrap"><div class="insd"><div class="pi">%s</div><div><h2>%s</h2><p class="lead">%s</p>%s</div></div></div></section>' % (vol_pic(L, t, t['photos'][1][0]), 'Ce qu’il y a dedans' if fr else 'What’s inside', E(t['lead']) if not fr else E(c['heroes'][0][3]), ul('in2', c['inside']))
+      + story
+      + mid(L, t)
+      + '<section class="s or"><div class="wrap"><h2>%s</h2><p class="lead">%s</p><ol class="rl">%s</ol></div></section>' % ('Cinq règles d’or' if fr else 'Five golden rules', 'Elles arrivent une par une au fil du livre. Les voici toutes, en français.' if fr else 'They turn up one by one through the book. Here are all five.', ''.join('<li><span>%d</span>%s</li>' % (i + 1, E(r)) for i, r in enumerate(rules)))
+      + '<section class="s"><div class="wrap"><h2>%s</h2><p class="lead">%s</p><div class="obj">%s%s%s</div>%s</div></section>' % ('Sommaire' if fr else 'Contents', 'Douze chapitres, 96 pages. Les titres sont en anglais, comme le livre.' if fr else 'Twelve chapters, 96 pages.', vol_pic(L, t, t['photos'][0][0]), vol_pic(L, t, t['photos'][3][0]), vol_pic(L, t, t['gallery'][4][0]), contents)
+      + (lexique() if fr else '')
+      + made(L)
+      + faq('Avant d’acheter' if fr else 'Before you buy', c['faq'])
+      + collection(L, ('Douze livres en tout. Voici le N° %s.' if fr else 'Twelve books in all. This is N° %s.') % t['num'], 'Apprenez-les une par une. Les N° 01, 02 et 03 sont disponibles, les suivants sont à paraître, et chaque livre enseigne une seule ouverture.' if fr else 'Learn them one at a time. N° 01, 02 and 03 are out now, the next volumes are coming, and each one teaches a single opening.', E(c['heroes'][0][1] + ' ' + c['heroes'][0][2]), t)
+      + final(L, *(('Apprenez-en une.', 'Faites-la vôtre.') if fr else ('Learn one.', 'Make it yours.')), vol_note(L, t), t))
+
+
 def consent(L):
     t, more, no, yes = {'fr': ('Acceptez-vous le pixel Meta (cookies) pour mesurer nos pubs ? Sans accord, rien n’est déposé.', 'En savoir plus', 'Refuser', 'Accepter'),
                         'en': ('May we use the Meta pixel (cookies) to measure our ads? Without consent, nothing is stored.', 'Learn more', 'Decline', 'Accept')}[L]
     return '<div class="ck" id="ck" role="region" aria-label="Cookies" hidden><p>%s <a href="/legal.html">%s</a></p><div class="r"><button type="button" data-ck="no">%s</button><button type="button" data-ck="yes">%s</button></div></div>' % (t, more, no, yes)
 
 
-def page(L, kind, base):
+def page(L, kind, base, t=None):
     x = X[L]
-    en, frp = {'gift': ('/go/opening-atlas/', '/fr/go/opening-atlas/'), 'play': ('/go/opening-atlas-play/', '/fr/go/opening-atlas-play/')}[kind]
+    if t:
+        en, frp = lp_url('en', t), lp_url('fr', t)
+        vs = [(k, '', l1, l2, sub, im) for k, l1, l2, sub, im in VOL[t['slug']][L]['heroes']]
+        title = ('The Opening Atlas N° %s %s : le livre d’échecs' if L == 'fr' else 'The Opening Atlas N° %s %s: the chess book') % (t['num'], t['name'])
+        desc = ('N° %s %s, livre en anglais. 96 pages reliées sur une ouverture d’échecs : l’histoire, les coups, les pièges et les parties légendaires.' if L == 'fr' else 'N° %s %s. A 96-page hardcover about one chess opening: the story, the moves, the traps and the legendary games.') % (t['num'], t['name'])
+    else:
+        en, frp = {'gift': ('/go/opening-atlas/', '/fr/go/opening-atlas/'), 'play': ('/go/opening-atlas-play/', '/fr/go/opening-atlas-play/')}[kind]
+        vs = (GIFT if kind == 'gift' else PLAY)[L]
+        title = {('en', 'gift'): 'The Opening Atlas: the chess gift that stays on the table', ('fr', 'gift'): 'The Opening Atlas : le cadeau d’échecs qu’on laisse sur la table', ('en', 'play'): 'The Opening Atlas: one opening, one book', ('fr', 'play'): 'The Opening Atlas : une ouverture, un livre'}[(L, kind)]
+        desc = {'en': 'N° 01 Sicilian Defence. A 96-page hardcover about one chess opening: the story, the moves, the traps and the legendary games.', 'fr': 'N° 01 Sicilian Defence, livre en anglais. 96 pages reliées sur une ouverture d’échecs : l’histoire, les coups, les pièges et les parties légendaires.'}[L]
     url = en if L == 'en' else frp
-    vs = (GIFT if kind == 'gift' else PLAY)[L]
-    title = {('en', 'gift'): 'The Opening Atlas: the chess gift that stays on the table', ('fr', 'gift'): 'The Opening Atlas : le cadeau d’échecs qu’on laisse sur la table', ('en', 'play'): 'The Opening Atlas: one opening, one book', ('fr', 'play'): 'The Opening Atlas : une ouverture, un livre'}[(L, kind)]
-    desc = {'en': 'N° 01 Sicilian Defence. A 96-page hardcover about one chess opening: the story, the moves, the traps and the legendary games.', 'fr': 'N° 01 Sicilian Defence, livre en anglais. 96 pages reliées sur une ouverture d’échecs : l’histoire, les coups, les pièges et les parties légendaires.'}[L]
     js = base['JS'].replace('@PRICES@', json.dumps(PRICES, ensure_ascii=False)).replace('@PIXEL@', base['PIXEL_ID'])
     # KDP does not sell hardcovers in Canada or Australia: send them to amazon.com
     js = js.replace('ca:"amazon.ca",au:"amazon.com.au"', 'ca:"amazon.com",au:"amazon.com"').replace('return "amazon.ca"', 'return "amazon.com"').replace('return "amazon.com.au"', 'return "amazon.com"')
@@ -503,9 +615,10 @@ def page(L, kind, base):
     imgs = {v[0]: A + v[5] + '.webp' for v in vs}
     # only the hero photo that will be shown is preloaded
     head = '(function(){var I=%s,v=new URLSearchParams(location.search).get("v");if(!I[v])v="d";document.documentElement.setAttribute("data-v",v);var l=document.createElement("link");l.rel="preload";l.as="image";l.href=I[v];l.setAttribute("imagesrcset",I[v].replace(".webp","-sm.webp")+" "+(/\\/(ad|n)-/.test(I[v])?720:540)+"w, "+I[v]+" "+(I[v].indexOf("ad-linen")>0?1180:/\\/(ad|n)-/.test(I[v])?1300:1080)+"w");l.setAttribute("imagesizes","(max-width:860px) 100vw, 55vw");document.head.appendChild(l);})();' % json.dumps(imgs)
-    body = ('<header class="nav"><a class="n" href="/opening-atlas/">The Opening Atlas</a>%s</header><main>%s</main>' % (btn(L, 'top', ' sm'), (gift_body if kind == 'gift' else play_body)(L))
+    main = vol_body(L, t) if t else (gift_body if kind == 'gift' else play_body)(L)
+    body = ('<header class="nav"><a class="n" href="%s">The Opening Atlas</a>%s</header><main>%s</main>' % ('/opening-atlas/%s/' % t['slug'] if t else '/opening-atlas/', btn(L, 'top', ' sm', t), main)
             + '<footer><div class="wrap"><div>%s</div><div><a href="/legal.html">%s</a> · <button type="button" class="cklink">Cookies</button> · <a href="mailto:contact@kobhouse.com">contact@kobhouse.com</a></div></div></footer>' % (x['foot'], x['legal'])
-            + '<div class="bar"><div class="t"><b>%s</b><span data-price="atlas"></span> · %s</div>%s</div>' % (x['bar'], x['hard'], btn(L, 'bar', ' sm')) + consent(L))
+            + '<div class="bar"><div class="t"><b>%s</b><span data-price="atlas"></span> · %s</div>%s</div>' % ('N° %s %s' % (t['num'], t['name']) if t else x['bar'], x['hard'], btn(L, 'bar', ' sm', t)) + consent(L))
     out = '''<!doctype html>
 <html lang="%s">
 <head>
@@ -517,7 +630,7 @@ def page(L, kind, base):
 <meta property="og:type" content="product">
 <meta property="og:title" content="%s">
 <meta property="og:description" content="%s">
-<meta property="og:image" content="https://kobhouse.com%sog-sicilian-defence.png">
+<meta property="og:image" content="https://kobhouse.com%s">
 <meta property="og:url" content="https://kobhouse.com%s">
 <meta name="theme-color" content="#F6EEDC">
 <link rel="canonical" href="https://kobhouse.com%s">
@@ -533,9 +646,9 @@ def page(L, kind, base):
 <script>%s</script>
 </body>
 </html>
-''' % (L, E(title), E(desc), E(title), E(desc), A, url, url, en, frp, 'atlas.woff2', head, CSS + show, kind, ' data-host="amazon.fr"' if L == 'fr' else '', body, js)
+''' % (L, E(title), E(desc), E(title), E(desc), A + ('og-%s.png' % t['slug'] if t and os.path.exists(os.path.join(ROOT, 'assets/atlas/og-%s.png' % t['slug'])) else 'og-opening-atlas.png' if t else 'og-sicilian-defence.png'), url, url, en, frp, 'atlas.woff2', head, CSS + show, kind if not t else 'tome', ' data-host="amazon.fr"' if L == 'fr' else '', body, js)
     return base['write'](url, out)
 
 
 def build(base):
-    return [page(L, k, base) for k in ('gift', 'play') for L in ('en', 'fr')]
+    return [page(L, k, base) for k in ('gift', 'play') for L in ('en', 'fr')] + [page(L, 'tome', base, t) for t in VOLS for L in ('en', 'fr')]
